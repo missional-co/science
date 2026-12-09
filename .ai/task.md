@@ -11,4 +11,6 @@
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
 - Follow-up: changed the homepage heading to the untranslated word “Discover”.
+- Follow-up: removed the German and English introductory lead paragraphs.
+- Follow-up: added an AGENTS.md content-restraint rule against AI-generated filler and over-explanation.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
