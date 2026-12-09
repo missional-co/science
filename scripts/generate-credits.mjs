@@ -87,7 +87,7 @@ if (missingProductionLicenses.length) {
 const manualAssets = assetCredits
   .map(
     (asset) =>
-      `<li>${escapeHtml(asset.name)} — ${escapeHtml(asset.creator ?? 'Creator unavailable — human review required')} — ${escapeHtml(asset.license ?? 'License unavailable — human review required')} — ${escapeHtml(asset.url ?? 'URL unavailable — human review required')}</li>`,
+      `<li><strong>${escapeHtml(asset.name)}</strong> — ${escapeHtml(asset.role ?? 'Attribution')} — ${escapeHtml(asset.creator ?? 'Creator unavailable — human review required')} — ${escapeHtml(asset.location ?? 'Location unavailable')} — ${escapeHtml(asset.license ?? 'License unavailable — human review required')} — ${escapeHtml(asset.url ?? 'URL unavailable — human review required')}</li>`,
   )
   .join('');
 const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credits | Science Lab</title><style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:2rem auto;max-width:60rem;padding:0 1rem}pre{max-height:20rem;overflow:auto;white-space:pre-wrap}li{margin:.75rem 0}</style></head><body><p><a href="/">Science Lab</a></p><h1>Credits / Quellen</h1><p>This page is generated from the lockfile and installed package metadata. Missing data is flagged for human review.</p>${renderSection('Production dependencies / Laufzeitabhängigkeiten', production)}${renderSection('Development dependencies / Entwicklungsabhängigkeiten', development)}<section><h2>Manual asset attributions / Manuelle Quellenangaben</h2><ul>${manualAssets || '<li>None registered.</li>'}</ul></section></body></html>`;

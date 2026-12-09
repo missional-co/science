@@ -33,7 +33,8 @@
     "Added moon/sun emojis to theme toggle labels",
     "Renamed the first stage display to Gravity and added concise introduction copy",
     "Combined Gravity reset and start into one button",
-    "Made the theme toggle emoji-only with accessible mode labels"
+    "Made the theme toggle emoji-only with accessible mode labels",
+    "Added Missional as the UK-based builder in generated credits"
   ],
   "validation": {
     "initialWorktreeClean": true,

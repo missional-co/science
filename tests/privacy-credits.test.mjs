@@ -28,5 +28,8 @@ assert.match(creditsHtml, /MIT/);
 assert.match(creditsHtml, /Development dependencies/);
 assert.match(creditsHtml, /@commitlint\/cli/);
 assert.match(creditsHtml, /manual asset attributions/i);
+assert.match(creditsHtml, /Missional/);
+assert.match(creditsHtml, /missional\.eu/);
+assert.match(creditsHtml, /United Kingdom/);
 
 console.log('Privacy and credits acceptance checks passed.');
