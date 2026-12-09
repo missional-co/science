@@ -1,12 +1,12 @@
 # Task handoff
 
-- ID: shared-navigation
-- Branch: task/shared-navigation
-- Objective: add JSON-driven shared navigation with a local MIT Font Awesome menu icon.
+- ID: gravity-countdown
+- Branch: task/gravity-countdown
+- Objective: add a short start countdown and a concise bilingual gravity-change tip to the Gravity stage.
 - Allowed files: `navigation.json`, `styleguide.md`, `index.html`, `stage-01.html`, `privacy.html`, `legal-notice.html`, `credits.html`, `src/scripts/**`, `src/styles/**`, `scripts/**`, `package.json`, lockfile, `tests/**`, `AGENTS.md`, `.ai/**`.
-- Acceptance: all current pages import shared navigation; future pages are added through `navigation.json`; hidden circular menu opens an accessible right-side overlay; Font Awesome is local and credited as MIT; tests/lint/build pass.
+- Acceptance: Reset & Start counts down before physics begins; countdown timers are cleaned up; the gravity-change tip appears in German and English; tests/lint/build pass.
 - Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4 is complete and committed; added JSON-driven navigation, local Font Awesome icons, shared overlay styles, and documentation.
+- Done: Phase 4 and shared navigation are complete; Gravity now delays Reset & Start with a three-second bilingual countdown and shows the requested bilingual tip.
 - Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: review the navigation on each page, then continue with the next approved phase.
+- Next exact action: review the countdown interaction in the browser, then continue with the next approved task.

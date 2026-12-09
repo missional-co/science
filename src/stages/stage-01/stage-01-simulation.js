@@ -24,6 +24,8 @@ export const createGravitySimulation = ({
   let running = false;
   let disposed = false;
   let objectCount = 0;
+  let countdownTimer = null;
+  let countdownRemaining = 0;
 
   const setStatus = (message) => {
     statusElement.textContent = message;
@@ -74,8 +76,20 @@ export const createGravitySimulation = ({
     setStatus('Läuft / Running');
   };
 
+  const clearCountdown = () => {
+    if (countdownTimer !== null) windowRef.clearTimeout(countdownTimer);
+    countdownTimer = null;
+    countdownRemaining = 0;
+  };
+
   const pause = () => {
-    if (disposed || !running) return;
+    if (disposed) return;
+    if (countdownTimer !== null) {
+      clearCountdown();
+      setStatus('Pausiert / Paused');
+      return;
+    }
+    if (!running) return;
     Matter.Runner.stop(runner);
     Matter.Render.stop(render);
     running = false;
@@ -85,9 +99,22 @@ export const createGravitySimulation = ({
   const resetAndStart = () => {
     if (disposed) return;
     if (running) pause();
+    clearCountdown();
     engine.gravity.y = Number(gravityInput.value);
     createWorld();
-    start();
+    countdownRemaining = 3;
+    const countdown = () => {
+      if (disposed) return;
+      if (countdownRemaining === 0) {
+        countdownTimer = null;
+        start();
+        return;
+      }
+      setStatus(`Start in ${countdownRemaining} / Starting in ${countdownRemaining}`);
+      countdownRemaining -= 1;
+      countdownTimer = windowRef.setTimeout(countdown, 1000);
+    };
+    countdown();
   };
 
   const updateGravity = () => {
@@ -100,6 +127,7 @@ export const createGravitySimulation = ({
 
   const dispose = () => {
     if (disposed) return;
+    clearCountdown();
     pause();
     pauseButton.removeEventListener('click', pause);
     resetStartButton.removeEventListener('click', resetAndStart);

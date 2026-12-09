@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "shared-navigation",
-  "branch": "task/shared-navigation",
+  "taskId": "gravity-countdown",
+  "branch": "task/gravity-countdown",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -40,13 +40,17 @@
     "Created task/shared-navigation",
     "Installed approved local Font Awesome package",
     "Added JSON-driven shared navigation and right-side menu overlay",
-    "Documented navigation and Font Awesome usage in styleguide.md and AGENTS.md"
+    "Documented navigation and Font Awesome usage in styleguide.md and AGENTS.md",
+    "Created task/gravity-countdown",
+    "Added countdown and bilingual gravity-tip acceptance expectations",
+    "Added a three-second countdown before Gravity starts",
+    "Added bilingual gravity-change tip and cleanup coverage"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped shared-navigation files plus ignored build output",
-    "commit": "a75016f"
+    "finalWorktree": "scoped Gravity countdown files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -72,5 +76,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review shared navigation, then define the next approved phase"
+  "nextEntryPoint": "review the countdown interaction in the browser, then continue with the next approved task"
 }
