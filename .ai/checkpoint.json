@@ -1,20 +1,22 @@
 {
   "schemaVersion": 1,
-  "taskId": "phase-0-bootstrap",
-  "branch": "task/phase-0-bootstrap",
-  "phase": "phase-0",
-  "status": "completed",
+  "taskId": "phase-1-foundation",
+  "branch": "task/phase-1-foundation",
+  "phase": "phase-1",
+  "status": "blocked",
   "completedMutations": [
     "Created task/phase-0-bootstrap",
     "Created .ai/task.md",
     "Created .ai/checkpoint.json",
-    "Audited repository tree and project entry points"
+    "Audited repository tree and project entry points",
+    "Created task/phase-1-foundation",
+    "Rebased task/phase-1-foundation onto updated main"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped .ai files only",
-    "commit": "phase-0 bootstrap committed as 24e6eb0"
+    "commit": "pending: handoff-only blocker checkpoint"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -23,5 +25,10 @@
     "browserMatrix": "unspecified",
     "approvedDependencies": ["matter-js", "vite", "sass", "eslint", "stylelint", "prettier", "@commitlint/cli", "@commitlint/config-conventional", "husky", "lint-staged"]
   },
-  "nextEntryPoint": "browser-matrix-decision"
+  "blockers": [
+    "Node.js/npm and all alternative package managers are unavailable",
+    "Approved dependencies cannot be installed or locked",
+    "Vite, Sass, lint, hook, and production-build checks cannot run"
+  ],
+  "nextEntryPoint": "environment-bootstrap"
 }
