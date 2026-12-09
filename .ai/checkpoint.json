@@ -7,13 +7,21 @@
   "completedMutations": [
     "Created task/phase-0-bootstrap",
     "Created .ai/task.md",
-    "Created .ai/checkpoint.json"
+    "Created .ai/checkpoint.json",
+    "Audited repository tree and project entry points"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped .ai files only",
-    "commit": "ready"
+    "commit": "phase-0 bootstrap committed as 24e6eb0"
   },
-  "nextEntryPoint": "phase-0-audit"
+  "audit": {
+    "trackedProjectFiles": 5,
+    "applicationSourcePresent": false,
+    "packageManifestPresent": false,
+    "browserMatrix": "unspecified",
+    "approvedDependencies": ["matter-js", "vite", "sass", "eslint", "stylelint", "prettier", "@commitlint/cli", "@commitlint/config-conventional", "husky", "lint-staged"]
+  },
+  "nextEntryPoint": "browser-matrix-decision"
 }
