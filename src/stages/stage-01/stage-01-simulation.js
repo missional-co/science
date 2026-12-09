@@ -1,0 +1,137 @@
+export const createGravitySimulation = ({
+  Matter,
+  canvas,
+  gravityInput,
+  pauseButton,
+  resetStartButton,
+  statusElement,
+  windowRef = globalThis.window,
+  documentRef = globalThis.document,
+}) => {
+  const engine = Matter.Engine.create();
+  const runner = Matter.Runner.create();
+  const render = Matter.Render.create({
+    canvas,
+    engine,
+    options: {
+      background: 'transparent',
+      height: 360,
+      pixelRatio: 1,
+      width: 640,
+      wireframes: false,
+    },
+  });
+  let running = false;
+  let disposed = false;
+  let objectCount = 0;
+
+  const setStatus = (message) => {
+    statusElement.textContent = message;
+  };
+
+  const resize = () => {
+    if (disposed) return;
+    const width = Math.max(280, Math.floor(canvas.getBoundingClientRect().width || 640));
+    const height = Math.min(480, Math.max(240, Math.round(width * 0.56)));
+    Matter.Render.setSize(render, width, height);
+  };
+
+  const createWorld = () => {
+    const width = render.options.width;
+    const height = render.options.height;
+    const thickness = 24;
+    const boundaries = [
+      Matter.Bodies.rectangle(width / 2, height + thickness / 2, width, thickness, {
+        isStatic: true,
+      }),
+      Matter.Bodies.rectangle(-thickness / 2, height / 2, thickness, height, { isStatic: true }),
+      Matter.Bodies.rectangle(width + thickness / 2, height / 2, thickness, height, {
+        isStatic: true,
+      }),
+    ];
+    const colors = ['#0f766e', '#f59e0b', '#2563eb', '#db2777', '#7c3aed', '#ea580c'];
+    const objects = colors.map((color, index) =>
+      Matter.Bodies.circle(
+        width * (0.25 + (index % 3) * 0.25),
+        48 + Math.floor(index / 3) * 54,
+        18,
+        {
+          restitution: 0.72,
+          render: { fillStyle: color },
+        },
+      ),
+    );
+    Matter.Composite.clear(engine.world, false);
+    Matter.Composite.add(engine.world, [...boundaries, ...objects]);
+    objectCount = objects.length;
+  };
+
+  const start = () => {
+    if (disposed || running) return;
+    Matter.Runner.run(runner, engine);
+    Matter.Render.run(render);
+    running = true;
+    setStatus('Läuft / Running');
+  };
+
+  const pause = () => {
+    if (disposed || !running) return;
+    Matter.Runner.stop(runner);
+    Matter.Render.stop(render);
+    running = false;
+    setStatus('Pausiert / Paused');
+  };
+
+  const resetAndStart = () => {
+    if (disposed) return;
+    if (running) pause();
+    engine.gravity.y = Number(gravityInput.value);
+    createWorld();
+    start();
+  };
+
+  const updateGravity = () => {
+    engine.gravity.y = Number(gravityInput.value);
+  };
+
+  const suspendWhenHidden = () => {
+    if (documentRef.hidden) pause();
+  };
+
+  const dispose = () => {
+    if (disposed) return;
+    pause();
+    pauseButton.removeEventListener('click', pause);
+    resetStartButton.removeEventListener('click', resetAndStart);
+    gravityInput.removeEventListener('input', updateGravity);
+    windowRef.removeEventListener('resize', resize);
+    documentRef.removeEventListener('visibilitychange', suspendWhenHidden);
+    Matter.Composite.clear(engine.world, true);
+    Matter.Engine.clear(engine);
+    render.canvas = null;
+    render.context = null;
+    canvas.width = 0;
+    canvas.height = 0;
+    objectCount = 0;
+    disposed = true;
+  };
+
+  pauseButton.addEventListener('click', pause);
+  resetStartButton.addEventListener('click', resetAndStart);
+  gravityInput.addEventListener('input', updateGravity);
+  windowRef.addEventListener('resize', resize);
+  documentRef.addEventListener('visibilitychange', suspendWhenHidden);
+  engine.gravity.y = Number(gravityInput.value);
+  createWorld();
+  resize();
+  setStatus('Bereit / Ready');
+
+  return Object.freeze({
+    start,
+    pause,
+    resetAndStart,
+    dispose,
+    isRunning: () => running,
+    getObjectCount: () => objectCount,
+  });
+};

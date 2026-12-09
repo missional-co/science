@@ -18,22 +18,16 @@
           class="site-header__theme-toggle"
           id="theme-toggle"
           type="button"
+          aria-label="Dunkelmodus / Dark mode"
           aria-pressed="false"
         >
-          Dunkelmodus / Dark mode
+          🌙
         </button>
       </header>
 
       <main class="site-main" id="main-content">
         <section class="intro" aria-labelledby="page-title">
-          <p class="intro__eyebrow">Bilingual learning / Zweisprachig lernen</p>
-          <h1 class="intro__title" id="page-title">Entdecke Naturwissenschaften.</h1>
-          <p class="intro__lead">
-            Eine ruhige, zugängliche Lernumgebung für Experimente, Beobachtungen und gute Fragen.
-          </p>
-          <p class="intro__lead" lang="en">
-            A calm, accessible learning space for experiments, observations, and good questions.
-          </p>
+          <h1 class="intro__title" id="page-title">Discover</h1>
         </section>
 
         <section class="welcome-card" aria-labelledby="welcome-title">
@@ -52,6 +46,10 @@
           </div>
         </section>
 
+        <p class="intro__action">
+          <a href="/stage-01.html">Gravity öffnen / Open Gravity</a>
+        </p>
+
         <details class="language-note">
           <summary>Mehr erfahren / Learn more</summary>
           <div class="language-note__content">
@@ -68,8 +66,11 @@
       </main>
 
       <footer class="site-footer">
-        <p>Science Lab · Ohne Tracking / No tracking</p>
-        <p>Für langsame Schulcomputer entwickelt / Designed for low-spec school computers</p>
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
       </footer>
     </div>
     <script type="module" src="/src/scripts/main.js"></script>

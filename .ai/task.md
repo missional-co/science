@@ -1,15 +1,23 @@
 # Task handoff
 
-- ID: phase-1-foundation-implementation
-- Branch: task/phase-1-foundation-implementation
-- Objective: create the minimal static Vite/Sass website foundation and Git automation.
-- Allowed files: `package.json`, lockfile, `index.html`, `src/**`, `public/**`, `netlify.toml`, `.github/**`, `.husky/**`, config files, scripts, `.ai/**`.
-- Acceptance: reproducible install/build; accessible bilingual homepage with themes and responsive Sass; staged-file hooks and CI checks; static Netlify output/caching configuration.
-- Constraints: approved dependencies only; no Matter.js or lesson simulations; no analytics, remote fonts, CDNs, polyfills, or unapproved services.
-- Done: verified Phase 0 complete; rebased onto updated `main`; installed exact approved dependencies; added Vite/Sass homepage, theme tokens, Netlify headers, hooks, CI, and validation scripts.
-- Decisions: documented baseline as Chrome/Edge 96+, Firefox 91 ESR+, Safari 15.4+; IE is unsupported; graceful degradation is preferred and no polyfills are included.
-- Modified: `package.json`, `package-lock.json`, `index.html`, `src/**`, `netlify.toml`, `.github/**`, `.husky/**`, lint/format configs, validation scripts, `.gitignore`, `.ai/**`.
-- Checks: format, checkpoint, dependency, JS/Sass lint, focused tests, production build, hook syntax, and valid/invalid commit messages passed.
-- Completed: committed the verified Phase 1 foundation as `c954d11`.
-- Remaining: Phase 2 must define the stage contract and lifecycle tests.
-- Next exact action: create a Phase 2 task branch and implement explicit stage IDs, valid transitions, and cleanup/BFCache tests.
+- ID: phase-4-privacy-credits
+- Branch: task/phase-4-privacy-credits
+- Objective: add privacy/legal information, empty-by-default consent architecture, and deterministic automatic credits.
+- Allowed files: `index.html`, `stage-01.html`, `privacy.html`, `legal-notice.html`, `credits-assets.json`, `src/privacy/**`, `scripts/generate-credits.mjs`, `scripts/**`, `package.json`, lockfile, `tests/**`, `.ai/**`.
+- Acceptance: no optional services or banner by default; accessible bilingual legal links/pages; consent tests; generated credits include production/dev packages and Matter.js license; build/tests/hooks pass.
+- Constraints: no analytics, tracking, external resources, consent library, legal compliance claim, or unrelated simulation changes.
+- Done: Phase 3 is complete and committed; added bilingual privacy/legal pages and footer links, empty-by-default consent manager, manual asset attribution manifest, lockfile/metadata-based credits generation, Matter.js MIT notice, README workflow, and acceptance tests.
+- Checks: privacy/credits, stage/lifecycle, dependency/checkpoint tests, formatting, JS/Sass lint, and production build passed; generated `dist/credits.html` contains 1 production and 190 development packages.
+- Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
+- Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
+- Follow-up: changed the homepage heading to the untranslated word “Discover”.
+- Follow-up: removed the German and English introductory lead paragraphs.
+- Follow-up: added an AGENTS.md content-restraint rule against AI-generated filler and over-explanation.
+- Follow-up: added moon/sun emojis to the theme toggle labels.
+- Follow-up: renamed the first stage display to Gravity and added concise bilingual introduction copy.
+- Follow-up: combined Gravity reset and start into one button; Pause remains separate.
+- Follow-up: made the theme toggle emoji-only with accessible mode labels.
+- Follow-up: added Missional as the UK-based builder in generated credits.
+- Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
+- Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
+- Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.

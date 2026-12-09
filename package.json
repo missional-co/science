@@ -4,14 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-credits.mjs",
     "dev": "vite",
     "lint": "npm run lint:js && npm run lint:styles",
     "lint:js": "eslint .",
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run validate:checkpoint && npm run validate:dependencies",
+    "test": "npm run validate:checkpoint && npm run validate:dependencies && node --test tests/*.test.mjs",
     "validate:checkpoint": "node scripts/checkpoint.mjs",
     "validate:dependencies": "node scripts/approved-dependencies.mjs",
     "prepare": "husky",
@@ -44,5 +44,8 @@
   "engines": {
     "node": ">=22.0.0",
     "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "matter-js": "0.20.0"
   }
 }

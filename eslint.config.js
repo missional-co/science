@@ -5,6 +5,7 @@ export default [
       ecmaVersion: 2020,
       globals: {
         document: 'readonly',
+        window: 'readonly',
         String: 'readonly',
       },
       sourceType: 'module',
