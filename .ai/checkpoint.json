@@ -26,7 +26,8 @@
     "Added privacy/legal pages and empty-by-default consent manager",
     "Added deterministic lockfile/package-metadata credits generation",
     "Validated privacy, credits, lint, tests, and production build",
-    "Removed the homepage bilingual eyebrow text"
+    "Removed the homepage bilingual eyebrow text",
+    "Changed the homepage heading to Discover"
   ],
   "validation": {
     "initialWorktreeClean": true,

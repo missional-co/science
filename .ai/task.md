@@ -10,4 +10,5 @@
 - Checks: privacy/credits, stage/lifecycle, dependency/checkpoint tests, formatting, JS/Sass lint, and production build passed; generated `dist/credits.html` contains 1 production and 190 development packages.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
+- Follow-up: changed the homepage heading to the untranslated word “Discover”.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
