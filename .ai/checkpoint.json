@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "taskId": "phase-0-bootstrap",
+  "branch": "task/phase-0-bootstrap",
+  "phase": "phase-0",
+  "status": "completed",
+  "completedMutations": [
+    "Created task/phase-0-bootstrap",
+    "Created .ai/task.md",
+    "Created .ai/checkpoint.json"
+  ],
+  "validation": {
+    "initialWorktreeClean": true,
+    "jsonSyntax": "valid",
+    "finalWorktree": "scoped .ai files only",
+    "commit": "ready"
+  },
+  "nextEntryPoint": "phase-0-audit"
+}
