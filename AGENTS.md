@@ -12,3 +12,22 @@ Project: a bilingual (de/en), static Netlify educational site for low-spec schoo
 6. **Security/privacy:** Safe DOM construction (`textContent`, DOM APIs); avoid untrusted `innerHTML`, `eval`, and unnecessary storage. No non-essential cookies, analytics, or third-party requests before affirmative consent. Keep optional analytics disabled until the service and legal basis are approved. Privacy text needs human/legal review.
 7. **Scope and quality:** Change only task-approved paths. Write/update focused tests first; run available lint, tests and build. Conventional Commits; hooks plus CI. Do not claim a check passed if not run. If blocked by a requirement or missing approval, stop and say exactly why.
 8. **Branch and handoff:** Never work directly on `main`. Use one `task/<kebab-case-id>` Git branch per task, preserve existing changes, and make small Conventional Commits. On completion, interruption, or context limit, update `.ai/checkpoint.json` (structured state) and `.ai/task.md` (brief resumable context) and commit them on the task branch. Never force-push, merge, delete branches, or bypass hooks. Push only with authorization; offline commits remain local. See `local-agents.md` at first setup or when resuming/handoffing; do not reread it unnecessarily.
+
+## Design system and UI
+
+Use the existing Sass/BEM design system. Never install Bootstrap, Material UI, Tailwind or another UI framework without explicit approval.
+
+Use a clean, Material-inspired appearance built with native HTML and CSS.
+
+Default color tokens:
+
+- Light: background `#f8fafc`, surface `#ffffff`, text `#10243a`, primary `#0f766e`.
+- Dark: background `#0b1220`, surface `#132238`, text `#eff6ff`, primary `#5eead4`.
+
+Centralize colors in Sass tokens and expose semantic CSS custom properties. Never scatter hardcoded colors across components. Define spacing, typography, border radius and interactive states consistently.
+
+Support `prefers-color-scheme`, accessible theme switching, keyboard focus, WCAG 2.2 AA contrast and reduced motion.
+
+Reuse existing components and browser-native controls. Do not rebuild controls already provided by HTML. Keep graphics lightweight and responsive, with landscape tablets prioritized.
+
+If Phase 1 already created a coherent design system, preserve it and fill only missing requirements.
