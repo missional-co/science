@@ -232,6 +232,12 @@ button {
   margin: 0;
 }
 
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+
 .simulation-card {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
