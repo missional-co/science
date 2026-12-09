@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "taskId": "phase-1-foundation-implementation",
-  "branch": "task/phase-1-foundation-implementation",
-  "phase": "phase-1",
+  "taskId": "phase-2-stage-contract",
+  "branch": "task/phase-2-stage-contract",
+  "phase": "phase-2",
   "status": "completed",
   "completedMutations": [
     "Created task/phase-0-bootstrap",
@@ -14,13 +14,16 @@
     "Installed exact approved Phase 1 dependencies",
     "Created Vite/Sass accessible homepage foundation",
     "Added Netlify static headers, Git hooks, CI, and validation scripts",
-    "Validated formatting, linting, hooks, tests, and production build"
+    "Validated formatting, linting, hooks, tests, and production build",
+    "Created task/phase-2-stage-contract",
+    "Added explicit stage manifest and independent stage-01 entry",
+    "Added mount/dispose and BFCache lifecycle tests"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped Phase 1 files plus ignored build output",
-    "commit": "c954d11 feat(core): add static website foundation"
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -41,5 +44,6 @@
     ]
   },
   "blockers": [],
-  "nextEntryPoint": "phase-2-stage-contract"
+  "blockers": [],
+  "nextEntryPoint": "phase-3-matterjs"
 }

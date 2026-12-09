@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import { canTransition, stageIds, stageManifest } from '../src/stages/stage-manifest.js';
+import { createStageLifecycle } from '../src/stages/stage-01/stage-01-lifecycle.js';
+
+class FakeEventTarget {
+  #listeners = new Map();
+
+  addEventListener(type, listener) {
+    const listeners = this.#listeners.get(type) ?? new Set();
+    listeners.add(listener);
+    this.#listeners.set(type, listeners);
+  }
+
+  removeEventListener(type, listener) {
+    this.#listeners.get(type)?.delete(listener);
+  }
+
+  dispatchEvent(event) {
+    for (const listener of this.#listeners.get(event.type) ?? []) listener(event);
+  }
+
+  listenerCount(type) {
+    return this.#listeners.get(type)?.size ?? 0;
+  }
+}
+
+const stageElement = { textContent: '' };
+const documentRef = {
+  querySelector: (selector) => (selector === '#stage-status' ? stageElement : null),
+};
+const windowRef = new FakeEventTarget();
+const lifecycle = createStageLifecycle({ documentRef, windowRef });
+
+assert.deepEqual(stageIds, ['stage-01']);
+assert.equal(stageManifest['stage-01'].page, '/stage-01.html');
+assert.equal(canTransition('stage-01', 'stage-01'), false);
+assert.equal(canTransition('stage-01', 'stage-02'), false);
+
+lifecycle.mount();
+lifecycle.mount();
+assert.equal(lifecycle.isMounted(), true);
+assert.equal(stageElement.textContent, 'Bereit / Ready');
+assert.equal(windowRef.listenerCount('pagehide'), 1);
+assert.equal(windowRef.listenerCount('pageshow'), 1);
+
+windowRef.dispatchEvent({ type: 'pagehide' });
+assert.equal(lifecycle.isMounted(), false);
+assert.equal(windowRef.listenerCount('pagehide'), 0);
+assert.equal(windowRef.listenerCount('pageshow'), 0);
+
+lifecycle.mount();
+windowRef.dispatchEvent({ type: 'pageshow', persisted: true });
+assert.equal(lifecycle.isMounted(), true);
+assert.equal(windowRef.listenerCount('pagehide'), 1);
+assert.equal(windowRef.listenerCount('pageshow'), 1);
+
+lifecycle.dispose();
+assert.equal(lifecycle.isMounted(), false);
+assert.equal(windowRef.listenerCount('pagehide'), 0);
+assert.equal(windowRef.listenerCount('pageshow'), 0);
+
+console.log('Stage contract and lifecycle tests passed.');

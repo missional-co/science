@@ -11,7 +11,7 @@
     "lint:styles": "stylelint \"src/**/*.scss\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "test": "npm run validate:checkpoint && npm run validate:dependencies",
+    "test": "npm run validate:checkpoint && npm run validate:dependencies && node --test tests/*.test.mjs",
     "validate:checkpoint": "node scripts/checkpoint.mjs",
     "validate:dependencies": "node scripts/approved-dependencies.mjs",
     "prepare": "husky",
