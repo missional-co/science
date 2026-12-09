@@ -2,9 +2,8 @@ export const createGravitySimulation = ({
   Matter,
   canvas,
   gravityInput,
-  startButton,
   pauseButton,
-  resetButton,
+  resetStartButton,
   statusElement,
   windowRef = globalThis.window,
   documentRef = globalThis.document,
@@ -83,14 +82,12 @@ export const createGravitySimulation = ({
     setStatus('Pausiert / Paused');
   };
 
-  const reset = () => {
+  const resetAndStart = () => {
     if (disposed) return;
-    const wasRunning = running;
-    if (wasRunning) pause();
+    if (running) pause();
     engine.gravity.y = Number(gravityInput.value);
     createWorld();
-    setStatus('Zurückgesetzt / Reset');
-    if (wasRunning) start();
+    start();
   };
 
   const updateGravity = () => {
@@ -104,9 +101,8 @@ export const createGravitySimulation = ({
   const dispose = () => {
     if (disposed) return;
     pause();
-    startButton.removeEventListener('click', start);
     pauseButton.removeEventListener('click', pause);
-    resetButton.removeEventListener('click', reset);
+    resetStartButton.removeEventListener('click', resetAndStart);
     gravityInput.removeEventListener('input', updateGravity);
     windowRef.removeEventListener('resize', resize);
     documentRef.removeEventListener('visibilitychange', suspendWhenHidden);
@@ -120,9 +116,8 @@ export const createGravitySimulation = ({
     disposed = true;
   };
 
-  startButton.addEventListener('click', start);
   pauseButton.addEventListener('click', pause);
-  resetButton.addEventListener('click', reset);
+  resetStartButton.addEventListener('click', resetAndStart);
   gravityInput.addEventListener('input', updateGravity);
   windowRef.addEventListener('resize', resize);
   documentRef.addEventListener('visibilitychange', suspendWhenHidden);
@@ -134,7 +129,7 @@ export const createGravitySimulation = ({
   return Object.freeze({
     start,
     pause,
-    reset,
+    resetAndStart,
     dispose,
     isRunning: () => running,
     getObjectCount: () => objectCount,

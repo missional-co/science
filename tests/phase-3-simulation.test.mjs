@@ -6,12 +6,7 @@ const stageEntry = readFileSync('src/stages/stage-01/stage-01.js', 'utf8');
 const simulationSource = readFileSync('src/stages/stage-01/stage-01-simulation.js', 'utf8');
 const homeHtml = readFileSync('index.html', 'utf8');
 
-for (const controlId of [
-  'start-simulation',
-  'pause-simulation',
-  'reset-simulation',
-  'gravity-control',
-]) {
+for (const controlId of ['reset-start-simulation', 'pause-simulation', 'gravity-control']) {
   assert.match(stageHtml, new RegExp(`id="${controlId}"`));
 }
 

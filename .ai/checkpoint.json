@@ -31,7 +31,8 @@
     "Removed the homepage introductory lead paragraphs",
     "Added AGENTS.md content-restraint rule",
     "Added moon/sun emojis to theme toggle labels",
-    "Renamed the first stage display to Gravity and added concise introduction copy"
+    "Renamed the first stage display to Gravity and added concise introduction copy",
+    "Combined Gravity reset and start into one button"
   ],
   "validation": {
     "initialWorktreeClean": true,

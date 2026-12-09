@@ -11,8 +11,7 @@ const lifecycle = createStageLifecycle({
       canvas: document.querySelector('#simulation-canvas'),
       gravityInput: document.querySelector('#gravity-control'),
       pauseButton: document.querySelector('#pause-simulation'),
-      resetButton: document.querySelector('#reset-simulation'),
-      startButton: document.querySelector('#start-simulation'),
+      resetStartButton: document.querySelector('#reset-start-simulation'),
       statusElement: document.querySelector('#simulation-status'),
     });
   },

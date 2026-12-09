@@ -15,4 +15,5 @@
 - Follow-up: added an AGENTS.md content-restraint rule against AI-generated filler and over-explanation.
 - Follow-up: added moon/sun emojis to the theme toggle labels.
 - Follow-up: renamed the first stage display to Gravity and added concise bilingual introduction copy.
+- Follow-up: combined Gravity reset and start into one button; Pause remains separate.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
