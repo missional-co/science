@@ -1,0 +1,11 @@
+# Task handoff
+- ID: phase-0-bootstrap
+- Branch: task/phase-0-bootstrap
+- Objective: complete Phase 0 governance, repository audit, and resumable checkpointing.
+- Scope: `.ai/task.md`, `.ai/checkpoint.json` only; no packages or website files.
+- Constraints: static bilingual Netlify site; vanilla HTML/JS, Vite, Sass, CSS variables, BEM; Matter.js only where needed; privacy-first; no unapproved dependencies or services.
+- Done: reviewed instructions; verified clean `main`; created branch; added handoff files; audited the tree.
+- Audit: only governance/docs and `.ai/` exist; no source, stages, assets, tests, package manifest/lockfile, Vite, Sass, or Netlify config exist.
+- Decisions/blockers: minimum browser/device versions remain unspecified; obtain that decision before compatibility fallbacks or polyfills.
+- Proposed tasks: confirm browser matrix; create minimal Vite/Sass foundation; add stage contract and lifecycle tests; add quality controls; add credits/consent docs; document deployment.
+- Next exact action: confirm the minimum supported browser/device matrix, then begin the approved Phase 1 foundation.
