@@ -51,18 +51,23 @@ export const createGravitySimulation = ({
         isStatic: true,
       }),
     ];
-    const colors = ['#0f766e', '#f59e0b', '#2563eb', '#db2777', '#7c3aed', '#ea580c'];
-    const objects = colors.map((color, index) =>
-      Matter.Bodies.circle(
-        width * (0.25 + (index % 3) * 0.25),
-        48 + Math.floor(index / 3) * 54,
-        18,
-        {
-          restitution: 0.72,
-          render: { fillStyle: color },
-        },
-      ),
-    );
+    const ballDefinitions = [
+      { radius: 18, mass: 1, position: 0.14, color: '#0f766e' },
+      { radius: 18, mass: 1, position: 0.28, color: '#f59e0b' },
+      { radius: 28, mass: 1, position: 0.46, color: '#2563eb' },
+      { radius: 9, mass: 1, position: 0.62, color: '#db2777' },
+      { radius: 18, mass: 2, position: 0.78, color: '#7c3aed' },
+      { radius: 18, mass: 0.5, position: 0.92, color: '#ea580c' },
+    ];
+    const objects = ballDefinitions.map((definition) => {
+      const body = Matter.Bodies.circle(width * definition.position, 48, definition.radius, {
+        frictionAir: 0,
+        restitution: 0.72,
+        render: { fillStyle: definition.color },
+      });
+      Matter.Body.setMass(body, definition.mass);
+      return body;
+    });
     Matter.Composite.clear(engine.world, false);
     Matter.Composite.add(engine.world, [...boundaries, ...objects]);
     objectCount = objects.length;

@@ -441,6 +441,63 @@ button {
   padding: var(--space-2) var(--space-4);
 }
 
+.simulation-card__legend {
+  border-top: 0.1rem solid var(--color-line);
+  padding: var(--space-4) var(--space-6) 0;
+}
+
+.simulation-card__legend-title {
+  font-weight: 700;
+  margin: 0 0 var(--space-3);
+}
+
+.simulation-card__legend-list {
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.simulation-card__legend-list li {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.simulation-card__legend-swatch {
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.simulation-card__legend-swatch--normal-one {
+  background: #0f766e;
+}
+
+.simulation-card__legend-swatch--normal-two {
+  background: #f59e0b;
+}
+
+.simulation-card__legend-swatch--large {
+  background: #2563eb;
+}
+
+.simulation-card__legend-swatch--tiny {
+  background: #db2777;
+}
+
+.simulation-card__legend-swatch--heavy {
+  background: #7c3aed;
+}
+
+.simulation-card__legend-swatch--light {
+  background: #ea580c;
+}
+
 .simulation-card__control {
   display: grid;
   gap: var(--space-2);
@@ -480,6 +537,10 @@ button {
 
   .simulation-card__status {
     text-align: left;
+  }
+
+  .simulation-card__legend-list {
+    grid-template-columns: 1fr;
   }
 
   .language-note__content,

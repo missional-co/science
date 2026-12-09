@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "lesson-cards",
-  "branch": "task/lesson-cards",
+  "taskId": "gravity-mass-variants",
+  "branch": "task/gravity-mass-variants",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -53,13 +53,17 @@
     "Created task/lesson-cards",
     "Added homepage lesson-card acceptance expectations",
     "Added responsive Gravity lesson card to the homepage",
-    "Documented the lesson-card pattern in styleguide.md"
+    "Documented the lesson-card pattern in styleguide.md",
+    "Created task/gravity-mass-variants",
+    "Added Gravity mass-variant acceptance expectations",
+    "Added six Gravity ball size and mass variants with zero air resistance",
+    "Added bilingual vacuum explanation and compact ball-weight legend"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped homepage lesson-card files plus ignored build output",
-    "commit": "6c68130"
+    "finalWorktree": "scoped Gravity mass-variant files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -85,5 +89,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review homepage lesson-card layout, then continue with the next approved task"
+  "nextEntryPoint": "review Gravity simulation in the browser, then continue with the next approved task"
 }

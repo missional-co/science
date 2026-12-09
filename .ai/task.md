@@ -1,12 +1,12 @@
 # Task handoff
 
-- ID: lesson-cards
-- Branch: task/lesson-cards
-- Objective: present available lessons on the homepage as cards matching the existing learning-path card.
-- Allowed files: `index.html`, `src/styles/main.scss`, `styleguide.md`, `tests/navigation.test.mjs`, `.ai/**`.
-- Acceptance: the homepage shows the Gravity lesson in a matching card with a clear link; the card pattern is documented; tests, lint, formatting, and build pass.
+- ID: gravity-mass-variants
+- Branch: task/gravity-mass-variants
+- Objective: add six clearly labelled Gravity balls with requested size and relative-mass variants in a vacuum.
+- Allowed files: `stage-01.html`, `src/stages/stage-01/stage-01-simulation.js`, `src/styles/main.scss`, `styleguide.md`, `tests/phase-3-simulation.test.mjs`, `.ai/**`.
+- Acceptance: two normal, one large/normal-mass, one tiny/normal-mass, one 2× mass, and one 0.5× mass ball appear; a legend and bilingual vacuum explanation are present; tests, lint, formatting, and build pass.
 - Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4, shared navigation, Gravity countdown, style-guide consolidation, and Credits attributions are complete; the homepage now presents Gravity in a matching lesson card and the pattern is documented.
+- Done: Phase 4, shared navigation, Gravity countdown, style-guide consolidation, Credits attributions, and lesson cards are complete; Gravity now has six requested mass/size variants, zero air resistance, a legend, and bilingual vacuum explanation.
 - Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: review the homepage lesson-card layout, then continue with the next approved task.
+- Next exact action: review the Gravity simulation in the browser, then continue with the next approved task.
