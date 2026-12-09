@@ -23,7 +23,7 @@
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped Phase 1 files plus ignored build output",
-    "commit": "pending"
+    "commit": "5b0c8a5 feat(core): add stage contract and lifecycle"
   },
   "audit": {
     "trackedProjectFiles": 5,
