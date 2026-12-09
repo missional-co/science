@@ -10,5 +10,6 @@
 - Decisions: documented baseline as Chrome/Edge 96+, Firefox 91 ESR+, Safari 15.4+; IE is unsupported; graceful degradation is preferred and no polyfills are included.
 - Modified: `package.json`, `package-lock.json`, `index.html`, `src/**`, `netlify.toml`, `.github/**`, `.husky/**`, lint/format configs, validation scripts, `.gitignore`, `.ai/**`.
 - Checks: format, checkpoint, dependency, JS/Sass lint, focused tests, production build, hook syntax, and valid/invalid commit messages passed.
-- Remaining: commit the verified Phase 1 foundation; Phase 2 must define the stage contract and lifecycle tests.
-- Next exact action: review the staged diff, commit this task, then begin Phase 2 with explicit stage IDs and cleanup/BFCache tests.
+- Completed: committed the verified Phase 1 foundation as `c954d11`.
+- Remaining: Phase 2 must define the stage contract and lifecycle tests.
+- Next exact action: create a Phase 2 task branch and implement explicit stage IDs, valid transitions, and cleanup/BFCache tests.

@@ -20,7 +20,7 @@
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped Phase 1 files plus ignored build output",
-    "commit": "pending"
+    "commit": "c954d11 feat(core): add static website foundation"
   },
   "audit": {
     "trackedProjectFiles": 5,
