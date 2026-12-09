@@ -2,6 +2,8 @@
 
 Static bilingual German/English learning site for low-spec school computers.
 
+Interface rules are maintained in [styleguide.md](./styleguide.md). `AGENTS.md` points agents to that single style source.
+
 ## Commands
 
 - `npm run dev` starts local development.

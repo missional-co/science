@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "gravity-countdown",
-  "branch": "task/gravity-countdown",
+  "taskId": "styleguide-consolidation",
+  "branch": "task/styleguide-consolidation",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -44,13 +44,15 @@
     "Created task/gravity-countdown",
     "Added countdown and bilingual gravity-tip acceptance expectations",
     "Added a three-second countdown before Gravity starts",
-    "Added bilingual gravity-change tip and cleanup coverage"
+    "Added bilingual gravity-change tip and cleanup coverage",
+    "Created task/styleguide-consolidation",
+    "Consolidated interface rules into styleguide.md and linked AGENTS.md and START.md"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Gravity countdown files plus ignored build output",
-    "commit": "5c793ba"
+    "finalWorktree": "scoped Markdown guidance files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -76,5 +78,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review the countdown interaction in the browser, then continue with the next approved task"
+  "nextEntryPoint": "review styleguide.md before the next UI change"
 }

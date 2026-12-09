@@ -1,12 +1,12 @@
 # Task handoff
 
-- ID: gravity-countdown
-- Branch: task/gravity-countdown
-- Objective: add a short start countdown and a concise bilingual gravity-change tip to the Gravity stage.
+- ID: styleguide-consolidation
+- Branch: task/styleguide-consolidation
+- Objective: make `styleguide.md` the single source for UI, naming, accessibility, responsive, content, navigation, and icon rules.
 - Allowed files: `navigation.json`, `styleguide.md`, `index.html`, `stage-01.html`, `privacy.html`, `legal-notice.html`, `credits.html`, `src/scripts/**`, `src/styles/**`, `scripts/**`, `package.json`, lockfile, `tests/**`, `AGENTS.md`, `.ai/**`.
-- Acceptance: Reset & Start counts down before physics begins; countdown timers are cleaned up; the gravity-change tip appears in German and English; tests/lint/build pass.
+- Acceptance: `AGENTS.md` points to `styleguide.md`; duplicate style rules are removed from other Markdown files; the style guide documents all current conventions; Markdown remains concise and valid.
 - Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4 and shared navigation are complete; Gravity now delays Reset & Start with a three-second bilingual countdown and shows the requested bilingual tip.
+- Done: Phase 4, shared navigation, and Gravity countdown are complete; consolidated interface guidance into `styleguide.md` and linked it from agent/setup documentation.
 - Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: review the countdown interaction in the browser, then continue with the next approved task.
+- Next exact action: review the single style source with the next agent before the next UI change.

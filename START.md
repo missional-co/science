@@ -5,11 +5,10 @@ Act as a conservative coding agent working **in this repository**. Read `AGENTS.
 ## Approved architecture
 
 - 100% static Netlify deployment, no production backend. Existing Matter.js is an approved runtime library; only load it on relevant stages.
-- Vanilla semantic HTML5 + JavaScript, Vite multipage build, SCSS compiled to CSS; native HTML controls before custom components. Responsive, landscape-optimized tablets/desktops; fully usable portrait/mobile.
+- Vanilla semantic HTML5 + JavaScript, Vite multipage build, SCSS compiled to CSS; native HTML controls before custom components. Apply [styleguide.md](./styleguide.md) for interface conventions and responsive behavior.
 - Full-page navigation between explicitly declared lesson states (`stage-01`, etc.). No SPA router. Separate page entry points isolate stage resources; cleanup still handles BFCache. Validate displayed transitions; acknowledge that direct static URLs are accessible.
-- Bilingual German/English explanations via `<details>` and `<summary>` and appropriate `lang` attributes; no JavaScript for accordion behavior.
-- Tokens sourced from `src/styles/tokens/_colors.scss` and other Sass partials; expose semantic CSS custom properties and system/light/dark modes. BEM for CSS classes; kebab-case for filenames/paths/IDs; normal JS camelCase.
-- Older school browsers are in scope, but **minimum versions are not yet specified**. First inventory devices/browsers; use progressive enhancement and lightweight fallbacks. Request approval before a legacy plugin or polyfill. Never silently drop support.
+- Bilingual German/English explanations, tokens, themes, naming, BEM, and accessibility rules are defined in [styleguide.md](./styleguide.md).
+- Older school browsers are in scope, but **minimum versions are not yet specified**. Follow the browser-support and fallback guidance in [styleguide.md](./styleguide.md). Request approval before a legacy plugin or polyfill.
 - Privacy-first: analytics and external embeds OFF. When an approved optional service requires consent, use an accessible, equally clear Accept/Reject/Preferences interface, block it before consent, permit later withdrawal, and record only necessary preference data. Prepare privacy/cookie documentation for human legal review, not a claim of automatic GDPR compliance.
 - Automatically generate static `/credits.html` during build from installed direct/transitive npm dependencies, including Matter.js, plus a small manual asset-credit manifest when needed. Show runtime versus dev dependencies, package/version/homepage/license, include required license notices, and fail/flag unknown licenses. Prefer built-in Node.js libraries; no browser-side license scanner.
 
