@@ -15,8 +15,8 @@ This is the single source for interface and presentation rules. Keep `AGENTS.md`
 
 - Use the existing Sass design system and central tokens in `src/styles/tokens/`.
 - Expose semantic CSS custom properties; do not scatter component color values.
-- Light tokens: background `#f8fafc`, surface `#ffffff`, text `#10243a`, primary `#0f766e`.
-- Dark tokens: background `#0b1220`, surface `#132238`, text `#eff6ff`, primary `#5eead4`.
+- Light tokens: background `#f7f5ef`, surface `#fffdf8`, text `#17212b`, primary `#d25b38`, deep accent `#91351f`.
+- Dark tokens: background `#17212b`, surface `#22313b`, text `#f6f1e7`, primary `#d25b38`, deep accent `#ffb59f`.
 - Support system, light, and dark modes with an accessible override.
 - Keep the appearance clean, lightweight, and native; do not add a UI framework.
 

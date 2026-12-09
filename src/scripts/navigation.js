@@ -54,6 +54,43 @@ export const mountNavigation = () => {
   close.setAttribute('aria-label', 'Menü schließen / Close menu');
   close.append(createIcon(documentRef, 'fa-xmark'));
 
+  const siteShell = documentRef.querySelector('.site-shell');
+  let previousFocusedElement = null;
+  let previousShellAriaHidden = null;
+
+  const getFocusableElements = () =>
+    [...panel.querySelectorAll('button:not([disabled]), a[href], summary, [tabindex]')].filter(
+      (element) =>
+        element.getAttribute('tabindex') !== '-1' &&
+        !element.closest('details:not([open]) .site-navigation__submenu'),
+    );
+
+  const setOpen = (isOpen) => {
+    overlay.classList.toggle('site-navigation--open', isOpen);
+    overlay.setAttribute('aria-hidden', String(!isOpen));
+    toggle.setAttribute('aria-expanded', String(isOpen));
+    documentRef.body.classList.toggle('site-shell--navigation-open', isOpen);
+    if (siteShell) {
+      if (isOpen) {
+        previousShellAriaHidden = siteShell.getAttribute('aria-hidden');
+        siteShell.setAttribute('aria-hidden', 'true');
+        siteShell.setAttribute('inert', '');
+        siteShell.inert = true;
+      } else {
+        siteShell.inert = false;
+        siteShell.removeAttribute('inert');
+        if (previousShellAriaHidden === null) siteShell.removeAttribute('aria-hidden');
+        else siteShell.setAttribute('aria-hidden', previousShellAriaHidden);
+      }
+    }
+    if (isOpen) close.focus();
+    else {
+      const returnTarget = previousFocusedElement?.isConnected ? previousFocusedElement : toggle;
+      previousFocusedElement = null;
+      returnTarget.focus();
+    }
+  };
+
   const list = documentRef.createElement('ul');
   list.className = 'site-navigation__list';
   const currentPath = getCurrentPath();
@@ -82,21 +119,38 @@ export const mountNavigation = () => {
     list.append(listItem);
   }
 
-  const setOpen = (isOpen) => {
-    overlay.classList.toggle('site-navigation--open', isOpen);
-    overlay.setAttribute('aria-hidden', String(!isOpen));
-    toggle.setAttribute('aria-expanded', String(isOpen));
-    documentRef.body.classList.toggle('site-shell--navigation-open', isOpen);
-    if (isOpen) close.focus();
-    else toggle.focus();
-  };
-
-  toggle.addEventListener('click', () => setOpen(true));
+  toggle.addEventListener('click', () => {
+    previousFocusedElement = documentRef.activeElement;
+    setOpen(true);
+  });
   close.addEventListener('click', () => setOpen(false));
   backdrop.addEventListener('click', () => setOpen(false));
   documentRef.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && overlay.classList.contains('site-navigation--open'))
+    if (!overlay.classList.contains('site-navigation--open')) return;
+    if (event.key === 'Escape') {
       setOpen(false);
+      return;
+    }
+    if (event.key !== 'Tab') return;
+    const focusable = getFocusableElements();
+    if (!focusable.length) {
+      event.preventDefault();
+      close.focus();
+      return;
+    }
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const activeElement = documentRef.activeElement;
+    if (!panel.contains(activeElement)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    } else if (event.shiftKey && activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   });
 
   panel.append(close, list);

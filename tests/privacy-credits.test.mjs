@@ -40,6 +40,8 @@ assert.match(creditsHtml, /MIT/);
 assert.match(creditsHtml, /Development dependencies/);
 assert.match(creditsHtml, /@commitlint\/cli/);
 assert.match(creditsHtml, /manual asset attributions/i);
+assert.match(creditsHtml, /site-main/);
+assert.match(creditsHtml, /assets\/.*\.css|--color-paper/);
 assert.match(creditsHtml, /Missional/);
 assert.match(creditsHtml, /GitHub/);
 assert.match(creditsHtml, /Netlify/);

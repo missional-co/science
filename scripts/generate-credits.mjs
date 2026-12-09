@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { compile } from 'sass';
 
 const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const packageJson = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
@@ -15,6 +16,18 @@ const escapeHtml = (value) =>
     .replaceAll('>', '&gt;')
     .replaceAll('"', '&quot;')
     .replaceAll("'", '&#39;');
+
+const assetsDir = join(rootDir, 'dist', 'assets');
+const cssFiles = existsSync(assetsDir)
+  ? readdirSync(assetsDir)
+      .filter((file) => file.endsWith('.css'))
+      .sort()
+  : [];
+const stylesheet = cssFiles.length
+  ? cssFiles
+      .map((file) => `<link rel="stylesheet" href="${escapeHtml(`/assets/${file}`)}">`)
+      .join('')
+  : `<style>${compile(join(rootDir, 'src/styles/main.scss')).css}</style>`;
 
 const packageNameFromKey = (key) =>
   key.slice(key.lastIndexOf('node_modules/') + 'node_modules/'.length);
@@ -90,7 +103,7 @@ const manualAssets = assetCredits
       `<li><strong>${escapeHtml(asset.name)}</strong> — ${escapeHtml(asset.role ?? 'Attribution')} — ${escapeHtml(asset.creator ?? 'Creator unavailable — human review required')} — ${escapeHtml(asset.location ?? 'Location unavailable')} — ${escapeHtml(asset.license ?? 'License unavailable — human review required')} — ${escapeHtml(asset.url ?? 'URL unavailable — human review required')}</li>`,
   )
   .join('');
-const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credits | Science Lab</title><style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:2rem auto;max-width:60rem;padding:0 1rem}pre{max-height:20rem;overflow:auto;white-space:pre-wrap}li{margin:.75rem 0}</style></head><body><p><a href="/">Science Lab</a></p><h1>Credits / Quellen</h1><p>This page is generated from the lockfile and installed package metadata. Missing data is flagged for human review.</p>${renderSection('Production dependencies / Laufzeitabhängigkeiten', production)}${renderSection('Development dependencies / Entwicklungsabhängigkeiten', development)}<section><h2>Manual asset attributions / Manuelle Quellenangaben</h2><ul>${manualAssets || '<li>None registered.</li>'}</ul></section></body></html>`;
+const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credits | Science Lab</title>${stylesheet}</head><body><div class="site-shell"><header class="site-header"><a class="site-header__brand" href="/">Science Lab</a></header><main class="site-main" id="main-content"><section class="intro" aria-labelledby="page-title"><p class="intro__eyebrow">Sources</p><h1 class="intro__title" id="page-title">Credits / Quellen</h1></section><p>This page is generated from the lockfile and installed package metadata. Missing data is flagged for human review.</p>${renderSection('Production dependencies / Laufzeitabhängigkeiten', production)}${renderSection('Development dependencies / Entwicklungsabhängigkeiten', development)}<section><h2>Manual asset attributions / Manuelle Quellenangaben</h2><ul>${manualAssets || '<li>None registered.</li>'}</ul></section></main><footer class="site-footer"><nav><a href="/">Home</a> <a href="/privacy.html">Datenschutz / Privacy</a></nav></footer></div></body></html>`;
 const outputPath = join(rootDir, 'dist', 'credits.html');
 mkdirSync(dirname(outputPath), { recursive: true });
 writeFileSync(outputPath, html);
