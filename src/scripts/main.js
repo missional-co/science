@@ -4,7 +4,11 @@ const themeToggle = document.querySelector('#theme-toggle');
 
 const updateThemeButton = (isDark) => {
   themeToggle.setAttribute('aria-pressed', String(isDark));
-  themeToggle.textContent = isDark ? '☀️ Hellmodus / Light mode' : '🌙 Dunkelmodus / Dark mode';
+  themeToggle.setAttribute(
+    'aria-label',
+    isDark ? 'Hellmodus / Light mode' : 'Dunkelmodus / Dark mode',
+  );
+  themeToggle.textContent = isDark ? '☀️' : '🌙';
 };
 
 if (themeToggle) {

@@ -16,4 +16,5 @@
 - Follow-up: added moon/sun emojis to the theme toggle labels.
 - Follow-up: renamed the first stage display to Gravity and added concise bilingual introduction copy.
 - Follow-up: combined Gravity reset and start into one button; Pause remains separate.
+- Follow-up: made the theme toggle emoji-only with accessible mode labels.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
