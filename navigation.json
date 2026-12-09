@@ -1,0 +1,7 @@
+[
+  { "href": "/", "label": "Discover" },
+  { "href": "/stage-01.html", "label": "Gravity" },
+  { "href": "/privacy.html", "label": "Privacy / Datenschutz" },
+  { "href": "/legal-notice.html", "label": "Legal notice / Impressum" },
+  { "href": "/credits.html", "label": "Credits / Quellen" }
+]

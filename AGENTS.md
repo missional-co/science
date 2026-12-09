@@ -13,6 +13,7 @@ Project: a bilingual (de/en), static Netlify educational site for low-spec schoo
 7. **Scope and quality:** Change only task-approved paths. Write/update focused tests first; run available lint, tests and build. Conventional Commits; hooks plus CI. Do not claim a check passed if not run. If blocked by a requirement or missing approval, stop and say exactly why.
 8. **Branch and handoff:** Never work directly on `main`. Use one `task/<kebab-case-id>` Git branch per task, preserve existing changes, and make small Conventional Commits. On completion, interruption, or context limit, update `.ai/checkpoint.json` (structured state) and `.ai/task.md` (brief resumable context) and commit them on the task branch. Never force-push, merge, delete branches, or bypass hooks. Push only with authorization; offline commits remain local. See `local-agents.md` at first setup or when resuming/handoffing; do not reread it unnecessarily.
 9. **Content restraint:** Do not add AI-generated filler, marketing slogans, unnecessary explanations, or invented educational copy. Use only text requested by the user or required by the acceptance criteria; keep interface copy concise and neutral. If content is unspecified, leave it out or use a short neutral placeholder.
+10. **Navigation and icons:** Generate page navigation from `navigation.json` through the shared navigation module on every page. Use the locally approved Font Awesome MIT package for menu icons; do not add remote icon fonts, new icon artwork, or page-specific navigation lists.
 
 ## Design system and UI
 

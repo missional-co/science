@@ -33,6 +33,7 @@ assert.match(cookieDocumentation, /science-lab-theme/);
 execFileSync(process.execPath, ['scripts/generate-credits.mjs'], { stdio: 'inherit' });
 const creditsHtml = readFileSync('dist/credits.html', 'utf8');
 assert.match(creditsHtml, /Matter\.js/);
+assert.match(creditsHtml, /fontawesome|Font Awesome/i);
 assert.match(creditsHtml, /MIT/);
 assert.match(creditsHtml, /Development dependencies/);
 assert.match(creditsHtml, /@commitlint\/cli/);
