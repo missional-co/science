@@ -52,7 +52,7 @@
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped Markdown guidance files plus ignored build output",
-    "commit": "pending"
+    "commit": "0793b3b"
   },
   "audit": {
     "trackedProjectFiles": 5,
