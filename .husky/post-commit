@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "Committed on $(git branch --show-current); checkpoint: $(git status --short .ai)"

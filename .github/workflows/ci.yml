@@ -1,0 +1,33 @@
+name: Quality checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run validate:dependencies
+      - run: npm run validate:checkpoint
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+
+  deployment-report:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Checks passed; Netlify deployment is managed externally and is not claimed here."
