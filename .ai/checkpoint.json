@@ -35,7 +35,8 @@
     "Combined Gravity reset and start into one button",
     "Made the theme toggle emoji-only with accessible mode labels",
     "Added Missional as the UK-based builder in generated credits",
-    "Persisted light/dark theme in the documented site-wide cookie"
+    "Persisted light/dark theme in the documented site-wide cookie",
+    "Added a distinct credits source page"
   ],
   "validation": {
     "initialWorktreeClean": true,

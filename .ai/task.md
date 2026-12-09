@@ -19,4 +19,5 @@
 - Follow-up: made the theme toggle emoji-only with accessible mode labels.
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
+- Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.

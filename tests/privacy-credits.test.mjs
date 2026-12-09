@@ -7,6 +7,7 @@ const homeHtml = readFileSync('index.html', 'utf8');
 const stageHtml = readFileSync('stage-01.html', 'utf8');
 const privacyHtml = readFileSync('privacy.html', 'utf8');
 const legalHtml = readFileSync('legal-notice.html', 'utf8');
+const creditsSource = readFileSync('credits.html', 'utf8');
 const themeSource = readFileSync('src/scripts/theme.js', 'utf8');
 const cookieDocumentation = readFileSync('cookie.md', 'utf8');
 
@@ -22,6 +23,8 @@ assert.match(homeHtml, /legal-notice\.html/);
 assert.match(privacyHtml, /Deutsch/);
 assert.match(privacyHtml, /English/);
 assert.match(legalHtml, /OWNER_NAME/);
+assert.match(creditsSource, /<title>Credits \| Science Lab<\/title>/);
+assert.match(creditsSource, /Missional/);
 assert.match(themeSource, /science-lab-theme/);
 assert.match(themeSource, /Path=\//);
 assert.match(themeSource, /SameSite=Lax/);
