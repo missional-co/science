@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "styleguide-consolidation",
-  "branch": "task/styleguide-consolidation",
+  "taskId": "credits-platforms",
+  "branch": "task/credits-platforms",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -46,13 +46,16 @@
     "Added a three-second countdown before Gravity starts",
     "Added bilingual gravity-change tip and cleanup coverage",
     "Created task/styleguide-consolidation",
-    "Consolidated interface rules into styleguide.md and linked AGENTS.md and START.md"
+    "Consolidated interface rules into styleguide.md and linked AGENTS.md and START.md",
+    "Created task/credits-platforms",
+    "Added GitHub and Netlify Credits acceptance expectations",
+    "Added GitHub and Netlify powered-by attributions to source and generated Credits"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Markdown guidance files plus ignored build output",
-    "commit": "0793b3b"
+    "finalWorktree": "scoped Credits attribution files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -78,5 +81,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review styleguide.md before the next UI change"
+  "nextEntryPoint": "review generated Credits, then continue with the next approved task"
 }

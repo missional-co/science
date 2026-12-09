@@ -25,6 +25,8 @@ assert.match(privacyHtml, /English/);
 assert.match(legalHtml, /OWNER_NAME/);
 assert.match(creditsSource, /<title>Credits \| Science Lab<\/title>/);
 assert.match(creditsSource, /Missional/);
+assert.match(creditsSource, /GitHub/);
+assert.match(creditsSource, /Netlify/);
 assert.match(themeSource, /science-lab-theme/);
 assert.match(themeSource, /Path=\//);
 assert.match(themeSource, /SameSite=Lax/);
@@ -39,6 +41,8 @@ assert.match(creditsHtml, /Development dependencies/);
 assert.match(creditsHtml, /@commitlint\/cli/);
 assert.match(creditsHtml, /manual asset attributions/i);
 assert.match(creditsHtml, /Missional/);
+assert.match(creditsHtml, /GitHub/);
+assert.match(creditsHtml, /Netlify/);
 assert.match(creditsHtml, /missional\.eu/);
 assert.match(creditsHtml, /United Kingdom/);
 
