@@ -9,4 +9,5 @@
 - Done: Phase 3 is complete and committed; added bilingual privacy/legal pages and footer links, empty-by-default consent manager, manual asset attribution manifest, lockfile/metadata-based credits generation, Matter.js MIT notice, README workflow, and acceptance tests.
 - Checks: privacy/credits, stage/lifecycle, dependency/checkpoint tests, formatting, JS/Sass lint, and production build passed; generated `dist/credits.html` contains 1 production and 190 development packages.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
+- Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.

@@ -25,7 +25,8 @@
     "Created task/phase-4-privacy-credits",
     "Added privacy/legal pages and empty-by-default consent manager",
     "Added deterministic lockfile/package-metadata credits generation",
-    "Validated privacy, credits, lint, tests, and production build"
+    "Validated privacy, credits, lint, tests, and production build",
+    "Removed the homepage bilingual eyebrow text"
   ],
   "validation": {
     "initialWorktreeClean": true,
