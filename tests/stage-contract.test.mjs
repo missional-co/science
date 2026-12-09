@@ -46,9 +46,8 @@ assert.equal(windowRef.listenerCount('pageshow'), 1);
 windowRef.dispatchEvent({ type: 'pagehide' });
 assert.equal(lifecycle.isMounted(), false);
 assert.equal(windowRef.listenerCount('pagehide'), 0);
-assert.equal(windowRef.listenerCount('pageshow'), 0);
+assert.equal(windowRef.listenerCount('pageshow'), 1);
 
-lifecycle.mount();
 windowRef.dispatchEvent({ type: 'pageshow', persisted: true });
 assert.equal(lifecycle.isMounted(), true);
 assert.equal(windowRef.listenerCount('pagehide'), 1);

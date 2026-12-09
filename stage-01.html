@@ -27,6 +27,52 @@
           </p>
           <p class="stage-intro__status" id="stage-status" role="status">Lädt / Loading</p>
         </section>
+        <section class="simulation-card" aria-labelledby="simulation-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="simulation-title">
+                Schwerkraft und Kollisionen
+              </h2>
+            </div>
+            <p
+              class="simulation-card__status"
+              id="simulation-status"
+              role="status"
+              aria-live="polite"
+            >
+              Bereit / Ready
+            </p>
+          </div>
+          <canvas class="simulation-card__canvas" id="simulation-canvas" width="640" height="360">
+            Deine Browser-Version unterstützt kein Canvas. / Your browser does not support canvas.
+          </canvas>
+          <div
+            class="simulation-card__controls"
+            aria-label="Simulationssteuerung / Simulation controls"
+          >
+            <button id="start-simulation" type="button">Start / Start</button>
+            <button id="pause-simulation" type="button">Pause / Pause</button>
+            <button id="reset-simulation" type="button">Zurücksetzen / Reset</button>
+            <label class="simulation-card__control" for="gravity-control">
+              <span>Schwerkraft / Gravity</span>
+              <input id="gravity-control" type="range" min="0" max="2" step="0.1" value="1" />
+            </label>
+          </div>
+        </section>
+        <details class="language-note">
+          <summary>Erklärung / Explanation</summary>
+          <div class="language-note__content">
+            <div lang="de">
+              <h2 class="language-note__title">Auf Deutsch</h2>
+              <p>Ziehe den Regler und beobachte, wie sich die Fallbewegung verändert.</p>
+            </div>
+            <div lang="en">
+              <h2 class="language-note__title">In English</h2>
+              <p>Move the slider and observe how the falling motion changes.</p>
+            </div>
+          </div>
+        </details>
         <p><a href="/">Zur Startseite / Back home</a></p>
       </main>
     </div>

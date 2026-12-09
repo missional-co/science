@@ -1,15 +1,22 @@
 export const createStageLifecycle = ({
   documentRef = document,
   windowRef = globalThis.window,
+  onMount = () => {},
+  onDispose = () => {},
 } = {}) => {
   let mounted = false;
+  let pageShowAttached = false;
   let pagehideHandler;
   let pageshowHandler;
 
-  const dispose = () => {
+  const dispose = ({ preservePageShow = false } = {}) => {
     if (!mounted) return;
     windowRef.removeEventListener('pagehide', pagehideHandler);
-    windowRef.removeEventListener('pageshow', pageshowHandler);
+    if (!preservePageShow) {
+      windowRef.removeEventListener('pageshow', pageshowHandler);
+      pageShowAttached = false;
+    }
+    onDispose();
     mounted = false;
   };
 
@@ -19,12 +26,18 @@ export const createStageLifecycle = ({
     if (!statusElement) return;
 
     statusElement.textContent = 'Bereit / Ready';
-    pagehideHandler = () => dispose();
-    pageshowHandler = (event) => {
-      if (event.persisted) mount();
-    };
+    if (!pagehideHandler) pagehideHandler = () => dispose({ preservePageShow: true });
+    if (!pageshowHandler) {
+      pageshowHandler = (event) => {
+        if (event.persisted) mount();
+      };
+    }
     windowRef.addEventListener('pagehide', pagehideHandler);
-    windowRef.addEventListener('pageshow', pageshowHandler);
+    if (!pageShowAttached) {
+      windowRef.addEventListener('pageshow', pageshowHandler);
+      pageShowAttached = true;
+    }
+    onMount();
     mounted = true;
   };
 

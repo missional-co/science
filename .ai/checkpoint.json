@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "taskId": "phase-2-stage-contract",
-  "branch": "task/phase-2-stage-contract",
-  "phase": "phase-2",
+  "taskId": "phase-3-matterjs",
+  "branch": "task/phase-3-matterjs",
+  "phase": "phase-3",
   "status": "completed",
   "completedMutations": [
     "Created task/phase-0-bootstrap",
@@ -17,13 +17,17 @@
     "Validated formatting, linting, hooks, tests, and production build",
     "Created task/phase-2-stage-contract",
     "Added explicit stage manifest and independent stage-01 entry",
-    "Added mount/dispose and BFCache lifecycle tests"
+    "Added mount/dispose and BFCache lifecycle tests",
+    "Created task/phase-3-matterjs",
+    "Installed approved Matter.js",
+    "Added gravity/collision simulation with controls and cleanup",
+    "Verified controls and BFCache remount in a browser"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Phase 1 files plus ignored build output",
-    "commit": "5b0c8a5 feat(core): add stage contract and lifecycle"
+    "finalWorktree": "scoped Phase 3 files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -44,6 +48,5 @@
     ]
   },
   "blockers": [],
-  "blockers": [],
-  "nextEntryPoint": "phase-3-matterjs"
+  "nextEntryPoint": "phase-4-privacy-credits"
 }
