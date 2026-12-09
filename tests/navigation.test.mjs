@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 const navigation = JSON.parse(readFileSync('navigation.json', 'utf8'));
 const navigationSource = readFileSync('src/scripts/navigation.js', 'utf8');
 const stageSource = readFileSync('src/stages/stage-01/stage-01.js', 'utf8');
+const homeSource = readFileSync('index.html', 'utf8');
 
 assert.equal(navigation.length, 5);
 assert.deepEqual(
@@ -15,6 +16,9 @@ assert.match(navigationSource, /fa-bars/);
 assert.match(navigationSource, /fa-xmark/);
 assert.match(navigationSource, /site-navigation--open/);
 assert.match(stageSource, /navigation\.js/);
+assert.match(homeSource, /lesson-grid/);
+assert.match(homeSource, /lesson-card/);
+assert.match(homeSource, /Gravity öffnen \/ Open Gravity/);
 
 for (const page of [
   'index.html',

@@ -29,6 +29,13 @@ This is the single source for interface and presentation rules. Keep `AGENTS.md`
 - Reuse native controls instead of rebuilding browser functionality.
 - Keep graphics, scripts, and network requests small.
 
+## Lesson cards
+
+- Present available lessons in a responsive `.lesson-grid`.
+- Use one `.lesson-card` per lesson, matching the existing welcome-card surface, border, radius, and spacing.
+- Keep each card concise: bilingual lesson label, title, short summary, and one clear link.
+- Add future lesson cards without changing the shared card styling.
+
 ## Content
 
 - Keep interface copy concise and neutral.

@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "credits-platforms",
-  "branch": "task/credits-platforms",
+  "taskId": "lesson-cards",
+  "branch": "task/lesson-cards",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -49,13 +49,17 @@
     "Consolidated interface rules into styleguide.md and linked AGENTS.md and START.md",
     "Created task/credits-platforms",
     "Added GitHub and Netlify Credits acceptance expectations",
-    "Added GitHub and Netlify powered-by attributions to source and generated Credits"
+    "Added GitHub and Netlify powered-by attributions to source and generated Credits",
+    "Created task/lesson-cards",
+    "Added homepage lesson-card acceptance expectations",
+    "Added responsive Gravity lesson card to the homepage",
+    "Documented the lesson-card pattern in styleguide.md"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Credits attribution files plus ignored build output",
-    "commit": "e03cf5a"
+    "finalWorktree": "scoped homepage lesson-card files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -81,5 +85,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review generated Credits, then continue with the next approved task"
+  "nextEntryPoint": "review homepage lesson-card layout, then continue with the next approved task"
 }

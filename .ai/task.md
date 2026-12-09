@@ -1,12 +1,12 @@
 # Task handoff
 
-- ID: credits-platforms
-- Branch: task/credits-platforms
-- Objective: add GitHub and Netlify as powered-by attributions to the Credits page and generated credits.
-- Allowed files: `credits.html`, `credits-assets.json`, `tests/privacy-credits.test.mjs`, `.ai/**`.
-- Acceptance: visible Credits source and generated output include linked GitHub and Netlify attributions; existing credits tests and build pass.
+- ID: lesson-cards
+- Branch: task/lesson-cards
+- Objective: present available lessons on the homepage as cards matching the existing learning-path card.
+- Allowed files: `index.html`, `src/styles/main.scss`, `styleguide.md`, `tests/navigation.test.mjs`, `.ai/**`.
+- Acceptance: the homepage shows the Gravity lesson in a matching card with a clear link; the card pattern is documented; tests, lint, formatting, and build pass.
 - Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4, shared navigation, Gravity countdown, and style-guide consolidation are complete; Credits now shows GitHub and Netlify as powered-by attributions in source and generated output.
+- Done: Phase 4, shared navigation, Gravity countdown, style-guide consolidation, and Credits attributions are complete; the homepage now presents Gravity in a matching lesson card and the pattern is documented.
 - Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: review the generated Credits page, then continue with the next approved task.
+- Next exact action: review the homepage lesson-card layout, then continue with the next approved task.
