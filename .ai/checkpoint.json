@@ -29,7 +29,8 @@
     "Removed the homepage bilingual eyebrow text",
     "Changed the homepage heading to Discover",
     "Removed the homepage introductory lead paragraphs",
-    "Added AGENTS.md content-restraint rule"
+    "Added AGENTS.md content-restraint rule",
+    "Added moon/sun emojis to theme toggle labels"
   ],
   "validation": {
     "initialWorktreeClean": true,

@@ -13,4 +13,5 @@
 - Follow-up: changed the homepage heading to the untranslated word “Discover”.
 - Follow-up: removed the German and English introductory lead paragraphs.
 - Follow-up: added an AGENTS.md content-restraint rule against AI-generated filler and over-explanation.
+- Follow-up: added moon/sun emojis to the theme toggle labels.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
