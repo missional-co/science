@@ -31,7 +31,7 @@
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
     "finalWorktree": "scoped Phase 4 files plus ignored build output",
-    "commit": "6ac2205 feat(core): add privacy and generated credits"
+    "commit": "6ac2205 feat(core): add privacy and generated credits; e20a54b fix(core): include legal page build inputs"
   },
   "audit": {
     "trackedProjectFiles": 5,
