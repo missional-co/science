@@ -1,0 +1,99 @@
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const rootDir = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const packageJson = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8'));
+const lockfile = JSON.parse(readFileSync(join(rootDir, 'package-lock.json'), 'utf8'));
+const assetCredits = JSON.parse(readFileSync(join(rootDir, 'credits-assets.json'), 'utf8'));
+const packageEntries = lockfile.packages ?? {};
+
+const escapeHtml = (value) =>
+  String(value ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+
+const packageNameFromKey = (key) =>
+  key.slice(key.lastIndexOf('node_modules/') + 'node_modules/'.length);
+
+const resolvePackageKey = (name, parentKey = '') => {
+  let current = parentKey;
+  while (current) {
+    const candidate = `${current}/node_modules/${name}`;
+    if (packageEntries[candidate]) return candidate;
+    const parentIndex = current.lastIndexOf('/node_modules/');
+    current = parentIndex === -1 ? '' : current.slice(0, parentIndex);
+  }
+  const rootCandidate = `node_modules/${name}`;
+  return packageEntries[rootCandidate] ? rootCandidate : null;
+};
+
+const collectPackages = (roots) => {
+  const collected = new Map();
+  const queue = roots.map((name) => ({ name, parentKey: '' }));
+  while (queue.length) {
+    const { name, parentKey } = queue.shift();
+    const key = resolvePackageKey(name, parentKey);
+    if (!key || collected.has(key)) continue;
+    const lockEntry = packageEntries[key];
+    collected.set(key, { key, name: packageNameFromKey(key), lockEntry });
+    for (const dependencyName of Object.keys(lockEntry.dependencies ?? {})) {
+      queue.push({ name: dependencyName, parentKey: key });
+    }
+  }
+  return [...collected.values()].sort((left, right) => left.name.localeCompare(right.name));
+};
+
+const readMetadata = ({ name, key, lockEntry }) => {
+  const packagePath = join(rootDir, key, 'package.json');
+  const fallbackPath = join(rootDir, 'node_modules', name, 'package.json');
+  const metadataPath = existsSync(packagePath) ? packagePath : fallbackPath;
+  const metadata = existsSync(metadataPath) ? JSON.parse(readFileSync(metadataPath, 'utf8')) : {};
+  const license =
+    typeof metadata.license === 'string' ? metadata.license : (lockEntry.license ?? null);
+  const homepage = metadata.homepage ?? metadata.repository?.url ?? null;
+  const packageDir = dirname(metadataPath);
+  const licenseFile = readdirSync(packageDir, { withFileTypes: true }).find(
+    (entry) => entry.isFile() && /^licen[cs]e(?:\.|$)/i.test(entry.name),
+  );
+  const notice = licenseFile ? readFileSync(join(packageDir, licenseFile.name), 'utf8') : null;
+  return { name, version: metadata.version ?? lockEntry.version, license, homepage, notice };
+};
+
+const renderPackage = (item) => {
+  const displayName = item.name === 'matter-js' ? 'Matter.js' : item.name;
+  return `<li><strong>${escapeHtml(displayName)}</strong> ${escapeHtml(item.version)} — ${escapeHtml(item.license ?? 'Unknown license — human review required')} — ${item.homepage ? `<a href="${escapeHtml(item.homepage)}">Project</a>` : 'Project URL unavailable — human review required'}${item.notice ? `<details><summary>License notice</summary><pre>${escapeHtml(item.notice)}</pre></details>` : ''}</li>`;
+};
+
+const renderSection = (title, items) =>
+  `<section><h2>${escapeHtml(title)}</h2><ul>${items.map(renderPackage).join('')}</ul></section>`;
+const production = collectPackages(Object.keys(packageJson.dependencies ?? {})).map(
+  ({ name, key, lockEntry }) => readMetadata({ name, key, lockEntry }),
+);
+const productionKeys = new Set(production.map((item) => item.name));
+const development = collectPackages(Object.keys(packageJson.devDependencies ?? {}))
+  .map(({ name, key, lockEntry }) => readMetadata({ name, key, lockEntry }))
+  .filter((item) => !productionKeys.has(item.name));
+const missingProductionLicenses = production.filter((item) => !item.license);
+if (missingProductionLicenses.length) {
+  throw new Error(
+    `Missing production license metadata: ${missingProductionLicenses.map((item) => item.name).join(', ')}`,
+  );
+}
+
+const manualAssets = assetCredits
+  .map(
+    (asset) =>
+      `<li>${escapeHtml(asset.name)} — ${escapeHtml(asset.creator ?? 'Creator unavailable — human review required')} — ${escapeHtml(asset.license ?? 'License unavailable — human review required')} — ${escapeHtml(asset.url ?? 'URL unavailable — human review required')}</li>`,
+  )
+  .join('');
+const html = `<!doctype html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Credits | Science Lab</title><style>body{font-family:system-ui,sans-serif;line-height:1.5;margin:2rem auto;max-width:60rem;padding:0 1rem}pre{max-height:20rem;overflow:auto;white-space:pre-wrap}li{margin:.75rem 0}</style></head><body><p><a href="/">Science Lab</a></p><h1>Credits / Quellen</h1><p>This page is generated from the lockfile and installed package metadata. Missing data is flagged for human review.</p>${renderSection('Production dependencies / Laufzeitabhängigkeiten', production)}${renderSection('Development dependencies / Entwicklungsabhängigkeiten', development)}<section><h2>Manual asset attributions / Manuelle Quellenangaben</h2><ul>${manualAssets || '<li>None registered.</li>'}</ul></section></body></html>`;
+const outputPath = join(rootDir, 'dist', 'credits.html');
+mkdirSync(dirname(outputPath), { recursive: true });
+writeFileSync(outputPath, html);
+console.log(
+  `Generated ${relative(rootDir, outputPath)} with ${production.length} production and ${development.length} development packages.`,
+);

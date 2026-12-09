@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "taskId": "phase-3-matterjs",
-  "branch": "task/phase-3-matterjs",
-  "phase": "phase-3",
+  "taskId": "phase-4-privacy-credits",
+  "branch": "task/phase-4-privacy-credits",
+  "phase": "phase-4",
   "status": "completed",
   "completedMutations": [
     "Created task/phase-0-bootstrap",
@@ -21,13 +21,17 @@
     "Created task/phase-3-matterjs",
     "Installed approved Matter.js",
     "Added gravity/collision simulation with controls and cleanup",
-    "Verified controls and BFCache remount in a browser"
+    "Verified controls and BFCache remount in a browser",
+    "Created task/phase-4-privacy-credits",
+    "Added privacy/legal pages and empty-by-default consent manager",
+    "Added deterministic lockfile/package-metadata credits generation",
+    "Validated privacy, credits, lint, tests, and production build"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Phase 3 files plus ignored build output",
-    "commit": "bb3aa2e feat(stage-01): add matter gravity simulation"
+    "finalWorktree": "scoped Phase 4 files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -48,5 +52,9 @@
     ]
   },
   "blockers": [],
-  "nextEntryPoint": "phase-4-privacy-credits"
+  "reviewItems": [
+    "Replace legal owner, contact, address, and hosting placeholders",
+    "Human review of deployment-specific GDPR/TDDDG treatment"
+  ],
+  "nextEntryPoint": "phase-5-deployment"
 }

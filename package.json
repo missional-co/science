@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "build": "vite build",
+    "build": "vite build && node scripts/generate-credits.mjs",
     "dev": "vite",
     "lint": "npm run lint:js && npm run lint:styles",
     "lint:js": "eslint .",
@@ -36,7 +36,6 @@
     "eslint": "10.16.0",
     "husky": "9.1.7",
     "lint-staged": "17.7.0",
-    "matter-js": "^0.20.0",
     "prettier": "3.10.2",
     "sass": "1.109.0",
     "stylelint": "18.2.0",
@@ -45,5 +44,8 @@
   "engines": {
     "node": ">=22.0.0",
     "npm": ">=10.0.0"
+  },
+  "dependencies": {
+    "matter-js": "0.20.0"
   }
 }
