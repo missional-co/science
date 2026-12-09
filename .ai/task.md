@@ -18,4 +18,5 @@
 - Follow-up: combined Gravity reset and start into one button; Pause remains separate.
 - Follow-up: made the theme toggle emoji-only with accessible mode labels.
 - Follow-up: added Missional as the UK-based builder in generated credits.
+- Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.

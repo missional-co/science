@@ -34,7 +34,8 @@
     "Renamed the first stage display to Gravity and added concise introduction copy",
     "Combined Gravity reset and start into one button",
     "Made the theme toggle emoji-only with accessible mode labels",
-    "Added Missional as the UK-based builder in generated credits"
+    "Added Missional as the UK-based builder in generated credits",
+    "Persisted light/dark theme in the documented site-wide cookie"
   ],
   "validation": {
     "initialWorktreeClean": true,

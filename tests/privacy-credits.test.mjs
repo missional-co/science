@@ -7,6 +7,8 @@ const homeHtml = readFileSync('index.html', 'utf8');
 const stageHtml = readFileSync('stage-01.html', 'utf8');
 const privacyHtml = readFileSync('privacy.html', 'utf8');
 const legalHtml = readFileSync('legal-notice.html', 'utf8');
+const themeSource = readFileSync('src/scripts/theme.js', 'utf8');
+const cookieDocumentation = readFileSync('cookie.md', 'utf8');
 
 assert.deepEqual(optionalServices, []);
 const manager = createConsentManager({ services: optionalServices });
@@ -20,6 +22,10 @@ assert.match(homeHtml, /legal-notice\.html/);
 assert.match(privacyHtml, /Deutsch/);
 assert.match(privacyHtml, /English/);
 assert.match(legalHtml, /OWNER_NAME/);
+assert.match(themeSource, /science-lab-theme/);
+assert.match(themeSource, /Path=\//);
+assert.match(themeSource, /SameSite=Lax/);
+assert.match(cookieDocumentation, /science-lab-theme/);
 
 execFileSync(process.execPath, ['scripts/generate-credits.mjs'], { stdio: 'inherit' });
 const creditsHtml = readFileSync('dist/credits.html', 'utf8');
