@@ -24,6 +24,8 @@ export const createGravitySimulation = ({
   let running = false;
   let disposed = false;
   let objectCount = 0;
+  let boundaryBodies = [];
+  let objects = [];
   let countdownTimer = null;
   let countdownRemaining = 0;
 
@@ -36,13 +38,22 @@ export const createGravitySimulation = ({
     const width = Math.max(280, Math.floor(canvas.getBoundingClientRect().width || 640));
     const height = Math.min(480, Math.max(240, Math.round(width * 0.56)));
     Matter.Render.setSize(render, width, height);
+    if (!boundaryBodies.length) return;
+    createBoundaries(width, height);
+    for (const object of objects) {
+      const radius = object.circleRadius ?? 0;
+      const position = object.position;
+      Matter.Body.setPosition(object, {
+        x: Math.max(radius, Math.min(width - radius, position.x)),
+        y: Math.max(radius, Math.min(height - radius, position.y)),
+      });
+    }
   };
 
-  const createWorld = () => {
-    const width = render.options.width;
-    const height = render.options.height;
+  const createBoundaries = (width, height) => {
     const thickness = 24;
-    const boundaries = [
+    for (const boundary of boundaryBodies) Matter.Composite.remove(engine.world, boundary);
+    boundaryBodies = [
       Matter.Bodies.rectangle(width / 2, height + thickness / 2, width, thickness, {
         isStatic: true,
       }),
@@ -51,6 +62,12 @@ export const createGravitySimulation = ({
         isStatic: true,
       }),
     ];
+    Matter.Composite.add(engine.world, boundaryBodies);
+  };
+
+  const createWorld = () => {
+    const width = render.options.width;
+    const height = render.options.height;
     const ballDefinitions = [
       { radius: 18, mass: 1, position: 0.14, color: '#0f766e' },
       { radius: 18, mass: 1, position: 0.28, color: '#f59e0b' },
@@ -59,7 +76,10 @@ export const createGravitySimulation = ({
       { radius: 18, mass: 2, position: 0.78, color: '#7c3aed' },
       { radius: 18, mass: 0.5, position: 0.92, color: '#ea580c' },
     ];
-    const objects = ballDefinitions.map((definition) => {
+    Matter.Composite.clear(engine.world, false);
+    boundaryBodies = [];
+    createBoundaries(width, height);
+    objects = ballDefinitions.map((definition) => {
       const body = Matter.Bodies.circle(width * definition.position, 48, definition.radius, {
         frictionAir: 0,
         restitution: 0.72,
@@ -68,8 +88,7 @@ export const createGravitySimulation = ({
       Matter.Body.setMass(body, definition.mass);
       return body;
     });
-    Matter.Composite.clear(engine.world, false);
-    Matter.Composite.add(engine.world, [...boundaries, ...objects]);
+    Matter.Composite.add(engine.world, objects);
     objectCount = objects.length;
   };
 
@@ -146,6 +165,8 @@ export const createGravitySimulation = ({
     canvas.width = 0;
     canvas.height = 0;
     objectCount = 0;
+    boundaryBodies = [];
+    objects = [];
     disposed = true;
   };
 
@@ -166,5 +187,6 @@ export const createGravitySimulation = ({
     dispose,
     isRunning: () => running,
     getObjectCount: () => objectCount,
+    getBoundaryCount: () => boundaryBodies.length,
   });
 };

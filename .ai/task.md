@@ -1,12 +1,12 @@
 # Task handoff
 
-- ID: checkpoint-ci-branch
-- Branch: task/checkpoint-ci-branch
-- Objective: make checkpoint validation work in detached GitHub Actions pull-request checkouts.
-- Allowed files: `scripts/checkpoint.mjs`, `tests/**`, `.ai/**`.
-- Acceptance: local branches still validate; PR branch names use `GITHUB_HEAD_REF`; push checkouts use `GITHUB_REF_NAME`; completed checkpoints tolerate the main branch name; tests pass.
+- ID: six-verified-fixes
+- Branch: task/six-verified-fixes
+- Objective: fix exactly the six verified issues covering Gravity resizing, dark contrast, navigation focus, Gravity theme control, style-guide tokens, and generated Credits styling.
+- Allowed files: `src/stages/stage-01/stage-01-simulation.js`, `src/scripts/navigation.js`, `src/styles/tokens/_colors.scss`, `src/styles/tokens/_theme.scss`, `stage-01.html`, `src/stages/stage-01/stage-01.js`, `styleguide.md`, `scripts/generate-credits.mjs`, `tests/**`, `.ai/**`.
+- Acceptance: each issue has focused regression coverage; existing tests, lint, formatting, and build pass; no unrelated feature changes.
 - Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4, shared navigation, Gravity countdown, style-guide consolidation, Credits attributions, lesson cards, Gravity mass variants, and navigation dropdowns are complete; checkpoint validation now supports detached GitHub Actions PR checkouts and complete checkpoints.
+- Done: Phase 4 is present and validated on `main`; created the six-fixes branch and added the task scope.
 - Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: rerun the pull-request quality workflow, then continue with the next approved task.
+- Next exact action: add focused regression assertions, then implement the six verified fixes.

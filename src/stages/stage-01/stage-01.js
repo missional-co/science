@@ -1,11 +1,11 @@
 import '../../styles/main.scss';
 import * as Matter from 'matter-js';
-import { applySavedTheme } from '../../scripts/theme.js';
+import { initializeThemeToggle } from '../../scripts/theme.js';
 import '../../scripts/navigation.js';
 import { createStageLifecycle } from './stage-01-lifecycle.js';
 import { createGravitySimulation } from './stage-01-simulation.js';
 
-applySavedTheme();
+initializeThemeToggle();
 let simulation;
 const lifecycle = createStageLifecycle({
   onMount: () => {

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "checkpoint-ci-branch",
-  "branch": "task/checkpoint-ci-branch",
+  "taskId": "six-verified-fixes",
+  "branch": "task/six-verified-fixes",
   "phase": "phase-5",
-  "status": "complete",
+  "status": "in-progress",
   "completedMutations": [
     "Created task/phase-0-bootstrap",
     "Created .ai/task.md",
@@ -63,13 +63,15 @@
     "Added Home, Explore, and Others navigation groups",
     "Added native details submenus and built cookie.html page",
     "Created task/checkpoint-ci-branch",
-    "Added GitHub Actions branch-name fallbacks and complete-status handling"
+    "Added GitHub Actions branch-name fallbacks and complete-status handling",
+    "Created task/six-verified-fixes",
+    "Verified Phase 4 commits are present on main"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped checkpoint validator files plus ignored build output",
-    "commit": "1ca42fe"
+    "finalWorktree": "scoped six-verified-fixes files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -95,5 +97,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "rerun the pull-request quality workflow"
+  "nextEntryPoint": "six-verified-fixes-implementation"
 }
