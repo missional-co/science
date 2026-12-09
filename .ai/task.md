@@ -1,13 +1,13 @@
 # Task handoff
 
-- ID: phase-4-privacy-credits
-- Branch: task/phase-4-privacy-credits
-- Objective: add privacy/legal information, empty-by-default consent architecture, and deterministic automatic credits.
-- Allowed files: `index.html`, `stage-01.html`, `privacy.html`, `legal-notice.html`, `credits-assets.json`, `src/privacy/**`, `scripts/generate-credits.mjs`, `scripts/**`, `package.json`, lockfile, `tests/**`, `.ai/**`.
-- Acceptance: no optional services or banner by default; accessible bilingual legal links/pages; consent tests; generated credits include production/dev packages and Matter.js license; build/tests/hooks pass.
-- Constraints: no analytics, tracking, external resources, consent library, legal compliance claim, or unrelated simulation changes.
-- Done: Phase 3 is complete and committed; added bilingual privacy/legal pages and footer links, empty-by-default consent manager, manual asset attribution manifest, lockfile/metadata-based credits generation, Matter.js MIT notice, README workflow, and acceptance tests.
-- Checks: privacy/credits, stage/lifecycle, dependency/checkpoint tests, formatting, JS/Sass lint, and production build passed; generated `dist/credits.html` contains 1 production and 190 development packages.
+- ID: checkpoint-ci-branch
+- Branch: task/checkpoint-ci-branch
+- Objective: make checkpoint validation work in detached GitHub Actions pull-request checkouts.
+- Allowed files: `scripts/checkpoint.mjs`, `tests/**`, `.ai/**`.
+- Acceptance: local branches still validate; PR branch names use `GITHUB_HEAD_REF`; push checkouts use `GITHUB_REF_NAME`; completed checkpoints tolerate the main branch name; tests pass.
+- Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
+- Done: Phase 4, shared navigation, Gravity countdown, style-guide consolidation, Credits attributions, lesson cards, Gravity mass variants, and navigation dropdowns are complete; checkpoint validation now supports detached GitHub Actions PR checkouts and complete checkpoints.
+- Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
 - Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
 - Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
 - Follow-up: changed the homepage heading to the untranslated word “Discover”.
@@ -20,4 +20,4 @@
 - Follow-up: added Missional as the UK-based builder in generated credits.
 - Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
 - Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: Phase 5 deployment documentation and final release checks; do not add more consent services without approval.
+- Next exact action: rerun the pull-request quality workflow, then continue with the next approved task.

@@ -30,7 +30,7 @@
             <div>
               <p class="welcome-card__label">Experiment / Experiment</p>
               <h2 class="simulation-card__title" id="simulation-title">
-                Schwerkraft und Kollisionen
+                Schwerkraft und Kollisionen im Vakuum / Gravity and collisions in a vacuum
               </h2>
             </div>
             <p
@@ -58,17 +58,76 @@
               <input id="gravity-control" type="range" min="0" max="2" step="0.1" value="1" />
             </label>
           </div>
+          <div class="simulation-card__legend" aria-label="Balllegende / Ball legend">
+            <p class="simulation-card__legend-title">Bälle und Gewicht / Balls and weight</p>
+            <ul class="simulation-card__legend-list">
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--normal-one"
+                  aria-hidden="true"
+                ></span>
+                Normal 1 — 1× Normalgewicht / normal weight
+              </li>
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--normal-two"
+                  aria-hidden="true"
+                ></span>
+                Normal 2 — 1× Normalgewicht / normal weight
+              </li>
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--large"
+                  aria-hidden="true"
+                ></span>
+                Groß / Large — 1× Normalgewicht / normal weight
+              </li>
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--tiny"
+                  aria-hidden="true"
+                ></span>
+                Klein / Tiny — 1× Normalgewicht / normal weight
+              </li>
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--heavy"
+                  aria-hidden="true"
+                ></span>
+                Schwer / Heavy — 2× Normalgewicht / normal weight
+              </li>
+              <li>
+                <span
+                  class="simulation-card__legend-swatch simulation-card__legend-swatch--light"
+                  aria-hidden="true"
+                ></span>
+                Leicht / Light — 0.5× Normalgewicht / normal weight
+              </li>
+            </ul>
+          </div>
+          <p class="simulation-card__tip">
+            Ändere die Schwerkraft, während die Bälle fallen. / Change the gravity while the balls
+            fall.
+          </p>
         </section>
         <details class="language-note">
           <summary>Erklärung / Explanation</summary>
           <div class="language-note__content">
             <div lang="de">
               <h2 class="language-note__title">Auf Deutsch</h2>
-              <p>Ziehe den Regler und beobachte, wie sich die Fallbewegung verändert.</p>
+              <p>
+                Das Experiment findet im Vakuum statt. Ohne Luftwiderstand beschleunigen alle Körper
+                gleich schnell, unabhängig von ihrem Gewicht. Die Sprünge unterscheiden sich durch
+                Größe, Masse und natürliche Kollisionen.
+              </p>
             </div>
             <div lang="en">
               <h2 class="language-note__title">In English</h2>
-              <p>Move the slider and observe how the falling motion changes.</p>
+              <p>
+                The experiment takes place in a vacuum. Without air resistance, all objects
+                accelerate at the same rate regardless of their weight. Their bounces differ through
+                size, mass, and natural collisions.
+              </p>
             </div>
           </div>
         </details>

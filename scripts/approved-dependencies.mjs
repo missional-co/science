@@ -12,6 +12,7 @@ const approved = new Set([
   '@commitlint/config-conventional',
   'husky',
   'lint-staged',
+  '@fortawesome/fontawesome-free',
 ]);
 const dependencies = Object.keys(packageJson.dependencies ?? {});
 const devDependencies = Object.keys(packageJson.devDependencies ?? {});

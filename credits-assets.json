@@ -6,5 +6,21 @@
     "location": "United Kingdom",
     "license": "Not applicable",
     "url": "https://missional.eu"
+  },
+  {
+    "name": "GitHub",
+    "role": "Powered by",
+    "creator": "GitHub, Inc.",
+    "location": "Source hosting",
+    "license": "Service attribution — no software license claimed",
+    "url": "https://github.com"
+  },
+  {
+    "name": "Netlify",
+    "role": "Powered by",
+    "creator": "Netlify, Inc.",
+    "location": "Static hosting",
+    "license": "Service attribution — no software license claimed",
+    "url": "https://www.netlify.com"
   }
 ]

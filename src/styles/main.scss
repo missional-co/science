@@ -1,4 +1,6 @@
 @use 'tokens/theme';
+@import '@fortawesome/fontawesome-free/css/fontawesome.css';
+@import '@fortawesome/fontawesome-free/css/solid.css';
 
 * {
   box-sizing: border-box;
@@ -94,6 +96,143 @@ button {
   padding: var(--space-2) var(--space-3);
 }
 
+.site-header__navigation-toggle {
+  align-items: center;
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-flex;
+  height: 2.5rem;
+  justify-content: center;
+  padding: 0;
+  width: 2.5rem;
+}
+
+.site-shell--navigation-open {
+  overflow: hidden;
+}
+
+.site-navigation {
+  inset: 0;
+  pointer-events: none;
+  position: fixed;
+  visibility: hidden;
+  z-index: 1000;
+}
+
+.site-navigation--open {
+  pointer-events: auto;
+  visibility: visible;
+}
+
+.site-navigation__backdrop {
+  background: rgb(16 36 58 / 55%);
+  border: 0;
+  inset: 0;
+  position: absolute;
+}
+
+.site-navigation__panel {
+  background: var(--color-surface);
+  border-left: 0.1rem solid var(--color-line);
+  bottom: 0;
+  max-width: 24rem;
+  padding: var(--space-6);
+  position: absolute;
+  right: 0;
+  top: 0;
+  transform: translateX(100%);
+  transition: transform 160ms ease-out;
+  width: min(86vw, 24rem);
+}
+
+.site-navigation--open .site-navigation__panel {
+  transform: translateX(0);
+}
+
+.site-navigation__close {
+  align-items: center;
+  background: transparent;
+  border: 0.1rem solid var(--color-line);
+  border-radius: 50%;
+  color: var(--color-ink);
+  cursor: pointer;
+  display: inline-flex;
+  float: right;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+
+.site-navigation__list {
+  clear: both;
+  display: grid;
+  gap: var(--space-3);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-12) 0 0;
+}
+
+.site-navigation__link {
+  border-bottom: 0.1rem solid var(--color-line);
+  display: block;
+  font-size: 1.15rem;
+  padding: var(--space-3) 0;
+  text-decoration: none;
+}
+
+.site-navigation__link[aria-current='page'] {
+  color: var(--color-accent-deep);
+  font-weight: 700;
+}
+
+.site-navigation__dropdown {
+  border-bottom: 0.1rem solid var(--color-line);
+}
+
+.site-navigation__summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.15rem;
+  justify-content: space-between;
+  list-style: none;
+  padding: var(--space-3) 0;
+}
+
+.site-navigation__summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-navigation__summary .fa-chevron-down {
+  transition: transform 160ms ease-out;
+}
+
+.site-navigation__dropdown[open] .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.site-navigation__submenu {
+  border-top: 0.1rem solid var(--color-line);
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-3) var(--space-4);
+}
+
+.site-navigation__submenu .site-navigation__link {
+  border-bottom: 0;
+  font-size: 1rem;
+  padding: var(--space-2) 0;
+}
+
+.simulation-card__tip {
+  color: var(--color-muted);
+  margin: var(--space-4) 0 0;
+}
+
 .site-main {
   flex: 1;
   padding: var(--space-8) 0 var(--space-16);
@@ -187,6 +326,59 @@ button {
   height: 8rem;
   left: 34%;
   width: 8rem;
+}
+
+.lesson-grid {
+  margin-top: var(--space-12);
+}
+
+.lesson-grid__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 400;
+  margin: 0 0 var(--space-6);
+}
+
+.lesson-grid__items {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+}
+
+.lesson-card {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  min-height: 15rem;
+  padding: clamp(var(--space-6), 4vw, var(--space-8));
+}
+
+.lesson-card__label {
+  color: var(--color-accent-deep);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-3);
+  text-transform: uppercase;
+}
+
+.lesson-card__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  margin: 0;
+}
+
+.lesson-card__summary {
+  color: var(--color-muted);
+  margin: var(--space-4) 0 var(--space-8);
+}
+
+.lesson-card__link {
+  font-weight: 700;
+  margin-top: auto;
 }
 
 .language-note {
@@ -290,6 +482,63 @@ button {
   padding: var(--space-2) var(--space-4);
 }
 
+.simulation-card__legend {
+  border-top: 0.1rem solid var(--color-line);
+  padding: var(--space-4) var(--space-6) 0;
+}
+
+.simulation-card__legend-title {
+  font-weight: 700;
+  margin: 0 0 var(--space-3);
+}
+
+.simulation-card__legend-list {
+  display: grid;
+  gap: var(--space-2) var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.simulation-card__legend-list li {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.simulation-card__legend-swatch {
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+  height: 0.9rem;
+  width: 0.9rem;
+}
+
+.simulation-card__legend-swatch--normal-one {
+  background: #0f766e;
+}
+
+.simulation-card__legend-swatch--normal-two {
+  background: #f59e0b;
+}
+
+.simulation-card__legend-swatch--large {
+  background: #2563eb;
+}
+
+.simulation-card__legend-swatch--tiny {
+  background: #db2777;
+}
+
+.simulation-card__legend-swatch--heavy {
+  background: #7c3aed;
+}
+
+.simulation-card__legend-swatch--light {
+  background: #ea580c;
+}
+
 .simulation-card__control {
   display: grid;
   gap: var(--space-2);
@@ -329,6 +578,10 @@ button {
 
   .simulation-card__status {
     text-align: left;
+  }
+
+  .simulation-card__legend-list {
+    grid-template-columns: 1fr;
   }
 
   .language-note__content,
