@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "taskId": "gravity-mass-variants",
-  "branch": "task/gravity-mass-variants",
+  "taskId": "navigation-dropdown",
+  "branch": "task/navigation-dropdown",
   "phase": "phase-5",
   "status": "complete",
   "completedMutations": [
@@ -57,13 +57,17 @@
     "Created task/gravity-mass-variants",
     "Added Gravity mass-variant acceptance expectations",
     "Added six Gravity ball size and mass variants with zero air resistance",
-    "Added bilingual vacuum explanation and compact ball-weight legend"
+    "Added bilingual vacuum explanation and compact ball-weight legend",
+    "Created task/navigation-dropdown",
+    "Added dropdown navigation acceptance expectations",
+    "Added Home, Explore, and Others navigation groups",
+    "Added native details submenus and built cookie.html page"
   ],
   "validation": {
     "initialWorktreeClean": true,
     "jsonSyntax": "valid",
-    "finalWorktree": "scoped Gravity mass-variant files plus ignored build output",
-    "commit": "871e307"
+    "finalWorktree": "scoped navigation dropdown files plus ignored build output",
+    "commit": "pending"
   },
   "audit": {
     "trackedProjectFiles": 5,
@@ -89,5 +93,5 @@
     "Replace legal owner, contact, address, and hosting placeholders",
     "Human review of deployment-specific GDPR/TDDDG treatment"
   ],
-  "nextEntryPoint": "review Gravity simulation in the browser, then continue with the next approved task"
+  "nextEntryPoint": "review dropdown navigation on each page, then continue with the next approved task"
 }

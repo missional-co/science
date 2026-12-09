@@ -51,7 +51,9 @@ This is the single source for interface and presentation rules. Keep `AGENTS.md`
 ## Navigation and icons
 
 - Every HTML page imports the shared navigation module.
-- The module reads [navigation.json](./navigation.json); add future pages there instead of hardcoding page links.
+- The module reads [navigation.json](./navigation.json); add future pages and lesson links there instead of hardcoding page links.
+- Use direct Home, Explore, and Others entries. Put lessons under Explore and legal/support pages under Others.
+- Use native `<details>` and `<summary>` for navigation submenus; keep them keyboard and touch accessible.
 - The menu is a circular control beside the theme control where available. It opens a right-side overlay with keyboard-close support, a backdrop, focusable links, and a high stacking order.
 - Use the locally installed Font Awesome Free solid icons `fa-bars` and `fa-xmark`. Preserve its generated license notices.
 - Do not add remote icon fonts, new icon artwork, or page-specific navigation lists.

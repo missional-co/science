@@ -187,6 +187,47 @@ button {
   font-weight: 700;
 }
 
+.site-navigation__dropdown {
+  border-bottom: 0.1rem solid var(--color-line);
+}
+
+.site-navigation__summary {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  font-size: 1.15rem;
+  justify-content: space-between;
+  list-style: none;
+  padding: var(--space-3) 0;
+}
+
+.site-navigation__summary::-webkit-details-marker {
+  display: none;
+}
+
+.site-navigation__summary .fa-chevron-down {
+  transition: transform 160ms ease-out;
+}
+
+.site-navigation__dropdown[open] .fa-chevron-down {
+  transform: rotate(180deg);
+}
+
+.site-navigation__submenu {
+  border-top: 0.1rem solid var(--color-line);
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: var(--space-2) 0 var(--space-3) var(--space-4);
+}
+
+.site-navigation__submenu .site-navigation__link {
+  border-bottom: 0;
+  font-size: 1rem;
+  padding: var(--space-2) 0;
+}
+
 .simulation-card__tip {
   color: var(--color-muted);
   margin: var(--space-4) 0 0;
