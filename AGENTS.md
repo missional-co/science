@@ -1,14 +1,16 @@
-# AGENTS.md - small, always-on agent contract
+# Agent guide
 
-Project: a bilingual (de/en), static Netlify educational site for low-spec school computers. Follow [styleguide.md](./styleguide.md) for all interface, naming, accessibility, responsive, content, navigation, and icon conventions. Use semantic HTML, vanilla JavaScript, Vite, Sass, CSS variables, BEM, and Matter.js **only on stages that need physics**. No server, framework, or runtime dependency by default.
+Science Lab is a static, bilingual (German/English) learning site for low-spec school computers. Keep this file short; load detailed guidance only for the task at hand.
 
-## Non-negotiable rules
+## Every task
 
-1. **Token discipline:** Read this file, the active task, `.ai/task.md` and `.ai/checkpoint.json` (when present), and only relevant source files. Never dump or reread the entire repo, dependency trees, or upstream guides. Keep final task reports under 120 words.
-2. **Approval gate:** No new packages, plugins, polyfills, APIs, remote fonts, third-party scripts, services, or analytics without explicit approval. Approved baseline: existing `matter-js`; build/quality tools `vite`, `sass`, `eslint`, `stylelint`, `prettier`, `@commitlint/cli`, `@commitlint/config-conventional`, `husky`, `lint-staged`. Reuse native browser controls; do not write custom date pickers or add tiny utility packages.
-3. **Style source:** Read and follow [styleguide.md](./styleguide.md). Do not duplicate or contradict its style rules in task-specific Markdown.
-4. **Stages:** Explicit stage IDs and allowed transitions. Each lesson stage has a separate HTML page and an entry module; ordinary navigation is a full-page load, not a SPA. Only the active stage loads its simulation. On `pagehide`, stop loops/timers/listeners/observers/workers, clear Matter.js resources, and detach DOM/canvas; on BFCache restore (`pageshow.persisted`), remount safely. Never claim to force garbage collection. Direct URLs cannot be secured by a static client-side state machine.
-5. **Security/privacy:** Safe DOM construction (`textContent`, DOM APIs); avoid untrusted `innerHTML`, `eval`, and unnecessary storage. No non-essential cookies, analytics, or third-party requests before affirmative consent. Keep optional analytics disabled until the service and legal basis are approved. Privacy text needs human/legal review.
-6. **Scope and quality:** Change only task-approved paths. Write/update focused tests first; run available lint, tests and build. Conventional Commits; hooks plus CI. Do not claim a check passed if not run. If blocked by a requirement or missing approval, stop and say exactly why.
-7. **Branch and handoff:** Never work directly on `main`. Use one `task/<kebab-case-id>` Git branch per task, preserve existing changes, and make small Conventional Commits. On completion, interruption, or context limit, update `.ai/checkpoint.json` (structured state) and `.ai/task.md` (brief resumable context) and commit them on the task branch. Never force-push, merge, delete branches, or bypass hooks. Push only with authorization; offline commits remain local. See `local-agents.md` at first setup or when resuming/handoffing; do not reread it unnecessarily.
-8. **Content and navigation:** Apply the concise-content and shared-navigation rules in [styleguide.md](./styleguide.md); do not add AI-generated filler or page-specific navigation lists.
+- Define the complete outcome and affected paths before editing. Start new work on a `task/<kebab-case>` branch created from the latest `origin/main`; preserve existing changes and never edit `main` directly. Use Conventional Commits and normal hooks; push, merge, or force-push only with authorization.
+- Use semantic HTML, vanilla JavaScript, Vite, Sass, and the existing design system. Do not add a framework, package, remote asset, service, analytics, or optional tracking without approval.
+- Keep copy concise and factual. Do not invent lesson content or add filler. Preserve privacy, keyboard access, visible focus, reduced-motion support, and bilingual text.
+- Run relevant format, lint, test, and build checks. Report anything not run. Update `.ai/checkpoint.json` for the active branch and task at handoff; use `.ai/task.md` only when a resumable handoff is needed.
+
+## Load for the requested work
+
+- **New lesson:** Read the matching `lessons/<name>.md` brief, [styleguide.md](./styleguide.md), [templates/lesson.html](./templates/lesson.html), [docs/site-contract.md](./docs/site-contract.md), and the closest existing stage. Create its HTML page and stage entry, then add it to the stage manifest, `navigation.json`, homepage lesson grid, and Vite inputs. Add focused checks for new behavior.
+- **Other site page:** Read the matching `pages/<name>.md` brief if supplied, [styleguide.md](./styleguide.md), and [templates/page.html](./templates/page.html). Add the page to Vite inputs and shared navigation where appropriate.
+- **Other code change:** Read only relevant source and guidance; use [docs/site-contract.md](./docs/site-contract.md) for stage behavior, browser code, privacy, or external services. `START.md` is a historical bootstrap plan; `.ai/` handoffs may describe older tasks and are not the current request.

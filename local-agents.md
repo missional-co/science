@@ -15,11 +15,11 @@ OpenCode is an optional **developer tool**, not a website dependency; install/au
 
 ## Same workflow for local and cloud agents
 
-1. Start the session: **"Read AGENTS.md, .ai/task.md and .ai/checkpoint.json if present. Continue just the next approved atomic task; preserve the task branch and update both handoff files."**
-2. Before editing, run `git status --short` and `git branch --show-current`. If on a clean base branch, create `git switch -c task/<task-id>`. Otherwise resume the matching task branch. Never reset, switch away from dirty work, edit another agent's branch, or touch `main` directly.
-3. Read only the stage/source files named by the task, define allowed paths and checks, and make the smallest patch. No unapproved packages or services. Run applicable lint, tests and build.
-4. **Before stopping**, including interruptions and context limits, update `.ai/task.md` (human context; template below) and `.ai/checkpoint.json` (structured fields from `AGENTS.md`). Use consistent status: `in-progress`, `blocked`, or `completed`. Do not paste chat history, hidden reasoning, secrets, or student data.
-5. Commit scoped changes **and both handoff files** on the task branch using Conventional Commits (`feat(stage-01): implement reset`). If hooks fail, do not bypass; commit safe handoff files if possible, otherwise explicitly report uncommitted changes. Never mark failed checks as passed.
+1. Start the session: **"Read AGENTS.md and the requested brief in lessons/ or pages/. Follow their linked template and style guide, then implement the complete task."** Read `.ai/` only to resume an interrupted task.
+2. Before editing, run `git status --short` and `git branch --show-current`. Fetch the latest `main` and create a new `task/<task-id>` branch for new work. Preserve dirty work; never reset or touch `main` directly.
+3. Read only source files relevant to the brief, define the outcome and checks, and implement it. No unapproved packages or services. Run applicable format, lint, tests and build.
+4. **Before stopping**, update `.ai/checkpoint.json` for the active branch and task. Use `.ai/task.md` only when a resumable handoff is needed. Do not paste chat history, hidden reasoning, secrets, or student data.
+5. Commit scoped changes and the checkpoint on the task branch using Conventional Commits (`feat(stage-01): implement reset`). If hooks fail, do not bypass. Never mark failed checks as passed.
 6. Report branch, `git rev-parse --short HEAD`, tests, blocker, and next step in <=100 words. Push only if the user authorized a remote push. **Offline commits remain local** until pushed; do not claim they are on GitHub. Never merge, rebase or force-push without approval.
 
 ## Agent-created `.ai/task.md` (max 150 words)
@@ -39,4 +39,4 @@ OpenCode is an optional **developer tool**, not a website dependency; install/au
 - Blockers/approvals: none
 ```
 
-Update this **same** file at each stop. Git holds code history; do not create session logs. Do not commit `node_modules/`, `dist/`, Ollama models or credentials. On another machine or model: fetch the authorized branch if available, verify `git status` and `git log -1 --oneline`, then read only `AGENTS.md`, the two handoff files, and their referenced source. Do not rerun `START.md` after bootstrap.
+Use the handoff file only for interrupted work. Git holds code history; do not create session logs. Do not commit `node_modules/`, `dist/`, Ollama models or credentials. On another machine or model: fetch the authorized branch if available, verify `git status` and `git log -1 --oneline`, then read `AGENTS.md`, the requested brief, and any handoff needed to resume it. Do not rerun `START.md` after bootstrap.

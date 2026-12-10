@@ -1,23 +1,9 @@
 # Task handoff
 
-- ID: six-verified-fixes
-- Branch: task/six-verified-fixes
-- Objective: fix exactly the six verified issues covering Gravity resizing, dark contrast, navigation focus, Gravity theme control, style-guide tokens, and generated Credits styling.
-- Allowed files: `src/stages/stage-01/stage-01-simulation.js`, `src/scripts/navigation.js`, `src/styles/tokens/_colors.scss`, `src/styles/tokens/_theme.scss`, `stage-01.html`, `src/stages/stage-01/stage-01.js`, `styleguide.md`, `scripts/generate-credits.mjs`, `tests/**`, `.ai/**`.
-- Acceptance: each issue has focused regression coverage; existing tests, lint, formatting, and build pass; no unrelated feature changes.
-- Constraints: no remote fonts or third-party requests; use only the explicitly approved `@fortawesome/fontawesome-free` package; preserve existing theme, privacy, and simulation behavior.
-- Done: Phase 4 is present and validated on `main`; created the six-fixes branch and added the task scope.
-- Checks: tests, formatting, JS/Sass lint, and production build passed; generated credits include Font Awesome and Matter.js license notices.
-- Legal review: replace owner/hosting placeholders and review deployment-specific GDPR/TDDDG details before publication.
-- Follow-up: removed the homepage eyebrow text requested after Phase 4 completion.
-- Follow-up: changed the homepage heading to the untranslated word “Discover”.
-- Follow-up: removed the German and English introductory lead paragraphs.
-- Follow-up: added an AGENTS.md content-restraint rule against AI-generated filler and over-explanation.
-- Follow-up: added moon/sun emojis to the theme toggle labels.
-- Follow-up: renamed the first stage display to Gravity and added concise bilingual introduction copy.
-- Follow-up: combined Gravity reset and start into one button; Pause remains separate.
-- Follow-up: made the theme toggle emoji-only with accessible mode labels.
-- Follow-up: added Missional as the UK-based builder in generated credits.
-- Follow-up: persisted the light/dark theme in the documented `science-lab-theme` cookie across pages.
-- Follow-up: added a distinct credits source page so Vite development does not fall back to the homepage.
-- Next exact action: add focused regression assertions, then implement the six verified fixes.
+- ID: lesson-page-templates
+- Branch: task/lesson-page-templates
+- Goal: keep agent context short and make lesson and general-page creation repeatable from Markdown briefs.
+- Scope: `AGENTS.md`, `GEMINI.md`, `TASK.md`, `README.md`, `local-agents.md`, `docs/site-contract.md`, `.ai/`, `lessons/`, `pages/`, `templates/`.
+- Status: completed
+- Checks: formatting, lint, tests, and production build passed.
+- Next: add a task brief in `lessons/` or `pages/` and ask an agent to implement it.
