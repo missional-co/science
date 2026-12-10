@@ -1,16 +1,40 @@
 [
-  { "href": "/", "label": "Home" },
+  {
+    "href": "/",
+    "label": "Home"
+  },
   {
     "label": "Explore",
-    "items": [{ "href": "/stage-01.html", "label": "Gravity" }]
+    "items": [
+      {
+        "href": "/stage-01.html",
+        "label": "Gravity"
+      },
+      {
+        "href": "/stage-04.html",
+        "label": "Ohm’s law / Ohmsches Gesetz"
+      }
+    ]
   },
   {
     "label": "Others",
     "items": [
-      { "href": "/legal-notice.html", "label": "Legal notice / Impressum" },
-      { "href": "/credits.html", "label": "Credits / Quellen" },
-      { "href": "/cookie.html", "label": "Cookie" },
-      { "href": "/privacy.html", "label": "Datenschutz / Privacy" }
+      {
+        "href": "/legal-notice.html",
+        "label": "Legal notice / Impressum"
+      },
+      {
+        "href": "/credits.html",
+        "label": "Credits / Quellen"
+      },
+      {
+        "href": "/cookie.html",
+        "label": "Cookie"
+      },
+      {
+        "href": "/privacy.html",
+        "label": "Datenschutz / Privacy"
+      }
     ]
   }
 ]

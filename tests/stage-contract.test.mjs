@@ -31,7 +31,8 @@ const documentRef = {
 const windowRef = new FakeEventTarget();
 const lifecycle = createStageLifecycle({ documentRef, windowRef });
 
-assert.deepEqual(stageIds, ['stage-01']);
+assert.deepEqual(stageIds, ['stage-01', 'stage-04']);
+assert.equal(stageManifest['stage-04'].page, '/stage-04.html');
 assert.equal(stageManifest['stage-01'].page, '/stage-01.html');
 assert.equal(canTransition('stage-01', 'stage-01'), false);
 assert.equal(canTransition('stage-01', 'stage-02'), false);
