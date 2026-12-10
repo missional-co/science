@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Berechne die Gravitationskraft zwischen Erde und einem Körper. / Calculate gravitational force between Earth and an object."
+    />
+    <title>Gravitationskraft / Gravitational force | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+        <button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Lektion 02 / Lesson 02</p>
+          <h1 class="intro__title" id="stage-title">Gravitationskraft / Gravitational force</h1>
+          <p class="intro__lead" lang="de">
+            Jede Masse zieht jede andere Masse an. Mit mehr Masse wird die Anziehung stärker; mit
+            größerem Abstand wird sie schwächer.
+          </p>
+          <p class="intro__lead" lang="en">
+            Every mass attracts every other mass. More mass means a stronger pull; greater distance
+            means a weaker pull.
+          </p>
+        </section>
+        <section class="lesson-explanation" aria-labelledby="formula-title">
+          <h2 id="formula-title">Die Formel / The formula</h2>
+          <p class="lesson-formula">F = G · m₁ · m₂ / r²</p>
+          <p lang="de">
+            F ist die Kraft in Newton (N). G ist die Gravitationskonstante. m₁ und m₂ sind die
+            Massen. r ist der Abstand zwischen ihren Mittelpunkten, nicht die Höhe über dem Boden.
+          </p>
+          <p lang="en">
+            F is force in newtons (N). G is the gravitational constant. m₁ and m₂ are the masses. r
+            is the distance between their centers, not height above the ground.
+          </p>
+        </section>
+        <section class="lesson-worked" aria-labelledby="worked-title">
+          <h2 id="worked-title">Beispiel / Worked example</h2>
+          <p lang="de">
+            An der Erdoberfläche zieht die Erde einen Körper mit 2 kg mit etwa 19,6 N an. In
+            doppeltem Abstand vom Erdmittelpunkt ist es nur ein Viertel: etwa 4,9 N.
+          </p>
+          <p lang="en">
+            At Earth’s surface, Earth pulls a 2 kg object with about 19.6 N. At twice the distance
+            from Earth’s center, the force is one quarter: about 4.9 N.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="activity-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="activity-title">
+                Selbst ausprobieren / Try it yourself
+              </h2>
+              <p lang="de">Ändere die Masse und den Abstand vom Erdmittelpunkt.</p>
+              <p lang="en">Change the mass and distance from Earth’s center.</p>
+            </div>
+          </div>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control" for="mass"
+              >Masse / Mass: <output id="mass-value" for="mass"></output> kg
+              <input id="mass" type="range" min="1" max="10" step="1" value="2" />
+            </label>
+            <label class="simulation-card__control" for="distance"
+              >Abstand / Distance: <output id="distance-value" for="distance"></output> Erdradien /
+              Earth radii
+              <input id="distance" type="range" min="1" max="3" step="0.25" value="1" />
+            </label>
+          </div>
+          <p class="lesson-result">
+            Kraft / Force: <output id="calculated-result" aria-live="polite"></output>
+          </p>
+        </section>
+        <section class="lesson-quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Kurztest / Quick check</h2>
+          <form id="lesson-quiz">
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Was passiert mit der Kraft, wenn sich der Abstand zwischen den Mittelpunkten
+                  verdoppelt?</span
+                >
+                <span lang="en"
+                  >What happens to the force when the distance between centers doubles?</span
+                >
+              </legend>
+              <label
+                ><input type="radio" name="answer" value="a" /> Sie verdoppelt sich. / It
+                doubles.</label
+              >
+              <label
+                ><input type="radio" name="answer" value="b" /> Sie halbiert sich. / It
+                halves.</label
+              >
+              <label
+                ><input type="radio" name="answer" value="c" /> Sie wird ein Viertel so groß. / It
+                becomes one quarter.</label
+              >
+            </fieldset>
+            <button type="submit">Antwort prüfen / Check answer</button>
+            <p id="quiz-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p>
+          Quelle / Source:
+          <a
+            href="https://www.leifiphysik.de/mechanik/gravitationsgesetz-und-feld/grundwissen/gravitationskraft"
+            >LEIFIphysik: Gravitationskraft</a
+          >
+        </p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/stage-02/stage-02.js"></script>
+  </body>
+</html>

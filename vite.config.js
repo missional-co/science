@@ -11,6 +11,7 @@ export default defineConfig({
         legalNotice: resolve(import.meta.dirname, 'legal-notice.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
         stage01: resolve(import.meta.dirname, 'stage-01.html'),
+        stage02: resolve(import.meta.dirname, 'stage-02.html'),
         stage04: resolve(import.meta.dirname, 'stage-04.html'),
       },
     },
