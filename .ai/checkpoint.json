@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "gravity-brief",
-  "branch": "task/compact-lesson-grid",
+  "taskId": "lesson-finder-v2",
+  "branch": "task/lesson-finder-v2",
   "status": "completed",
-  "nextEntryPoint": "Review and merge the Gravity lesson brief",
+  "nextEntryPoint": "Review and merge the tagged, color-coded lesson finder",
   "validation": {
     "format": "passed",
     "lint": "passed",
