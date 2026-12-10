@@ -45,46 +45,48 @@
 
         <section class="lesson-grid" aria-labelledby="lessons-title">
           <h2 class="lesson-grid__title" id="lessons-title">Lernstationen / Lessons</h2>
+          <div class="lesson-search" id="lesson-search" hidden>
+            <div class="lesson-search__field">
+              <label for="lesson-query">Lektion suchen / Search lessons</label>
+              <input
+                id="lesson-query"
+                type="search"
+                placeholder="z. B. Widerstand / e.g. resistance"
+                autocomplete="off"
+              />
+            </div>
+            <div class="lesson-search__field">
+              <label for="lesson-topic">Thema / Topic</label>
+              <select id="lesson-topic">
+                <option value="all">Alle Themen / All topics</option>
+              </select>
+            </div>
+          </div>
+          <p
+            class="lesson-search__count"
+            id="lesson-count"
+            role="status"
+            aria-live="polite"
+            hidden
+          ></p>
+          <p id="lesson-empty" hidden>Keine Lektionen gefunden. / No lessons found.</p>
           <div class="lesson-grid__items">
-            <article class="lesson-card">
-              <p class="lesson-card__label">Lektion 01 / Lesson 01</p>
-              <h3 class="lesson-card__title">Gravity</h3>
-              <p class="lesson-card__summary">
-                Schwerkraft und Kollisionen / Gravity and collisions.
-              </p>
-              <a class="lesson-card__link" href="/stage-01.html">Gravity öffnen / Open Gravity</a>
-            </article>
-            <article class="lesson-card">
-              <p class="lesson-card__label">Lektion 02 / Lesson 02</p>
-              <h3 class="lesson-card__title">Gravitationskraft / Gravitational force</h3>
-              <p class="lesson-card__summary">
-                Berechne die Gravitationskraft zwischen Erde und einem Körper. / Calculate
-                gravitational force between Earth and an object.
-              </p>
-              <a class="lesson-card__link" href="/stage-02.html"
-                >Gravitationskraft öffnen / Open Gravitational force</a
-              >
-            </article>
-            <article class="lesson-card">
-              <p class="lesson-card__label">Lektion 03 / Lesson 03</p>
-              <h3 class="lesson-card__title">Impuls / Momentum</h3>
-              <p class="lesson-card__summary">
-                Lerne, wie Masse und Geschwindigkeit den Impuls bestimmen. / Learn how mass and
-                velocity determine momentum.
-              </p>
-              <a class="lesson-card__link" href="/stage-03.html">Impuls öffnen / Open Momentum</a>
-            </article>
-            <article class="lesson-card">
-              <p class="lesson-card__label">Lektion 04 / Lesson 04</p>
-              <h3 class="lesson-card__title">Ohmsches Gesetz / Ohm’s law</h3>
-              <p class="lesson-card__summary">
-                Berechne Spannung mit Stromstärke und Widerstand. / Calculate voltage from current
-                and resistance.
-              </p>
-              <a class="lesson-card__link" href="/stage-04.html"
-                >Ohmsches Gesetz öffnen / Open Ohm’s law</a
-              >
-            </article>
+            <a class="lesson-card" data-stage-id="stage-01" href="/stage-01.html">
+              <span class="lesson-card__name" lang="de">Schwerkraft</span>
+              <span class="lesson-card__translation" lang="en">Gravity</span>
+            </a>
+            <a class="lesson-card" data-stage-id="stage-02" href="/stage-02.html">
+              <span class="lesson-card__name" lang="de">Gravitationskraft</span>
+              <span class="lesson-card__translation" lang="en">Gravitational force</span>
+            </a>
+            <a class="lesson-card" data-stage-id="stage-03" href="/stage-03.html">
+              <span class="lesson-card__name" lang="de">Impuls</span>
+              <span class="lesson-card__translation" lang="en">Momentum</span>
+            </a>
+            <a class="lesson-card" data-stage-id="stage-04" href="/stage-04.html">
+              <span class="lesson-card__name" lang="de">Ohmsches Gesetz</span>
+              <span class="lesson-card__translation" lang="en">Ohm’s law</span>
+            </a>
           </div>
         </section>
 
@@ -111,6 +113,6 @@
         </nav>
       </footer>
     </div>
-    <script type="module" src="/src/scripts/main.js"></script>
+    <script type="module" src="/src/scripts/home.js"></script>
   </body>
 </html>

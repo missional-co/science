@@ -31,10 +31,22 @@ assert.match(navigationSource, /shiftKey/);
 assert.match(stageSource, /navigation\.js/);
 assert.match(homeSource, /lesson-grid/);
 assert.match(homeSource, /lesson-card/);
-assert.match(homeSource, /Gravity öffnen \/ Open Gravity/);
+assert.match(homeSource, /class="lesson-card"/);
+assert.match(homeSource, /id="lesson-query"/);
 assert.match(homeSource, /href="\/stage-02\.html"/);
 assert.match(homeSource, /href="\/stage-03\.html"/);
 assert.match(homeSource, /href="\/stage-04\.html"/);
+assert.deepEqual(
+  [...homeSource.matchAll(/class="lesson-card" data-stage-id="(stage-\d+)" href="([^"]+)"/g)].map(
+    (match) => [match[1], match[2]],
+  ),
+  [
+    ['stage-01', '/stage-01.html'],
+    ['stage-02', '/stage-02.html'],
+    ['stage-03', '/stage-03.html'],
+    ['stage-04', '/stage-04.html'],
+  ],
+);
 for (const lesson of ['stage-02.html', 'stage-03.html', 'stage-04.html']) {
   const source = readFileSync(lesson, 'utf8');
   assert.equal((source.match(/<script\b/g) ?? []).length, 1);
@@ -55,15 +67,17 @@ for (const page of [
   const source = readFileSync(page, 'utf8');
   assert.match(
     source,
-    page === 'stage-01.html'
-      ? /stage-01\.js/
-      : page === 'stage-02.html'
-        ? /stage-02\.js/
-        : page === 'stage-03.html'
-          ? /stage-03\.js/
-          : page === 'stage-04.html'
-            ? /stage-04\.js/
-            : /main\.js/,
+    page === 'index.html'
+      ? /home\.js/
+      : page === 'stage-01.html'
+        ? /stage-01\.js/
+        : page === 'stage-02.html'
+          ? /stage-02\.js/
+          : page === 'stage-03.html'
+            ? /stage-03\.js/
+            : page === 'stage-04.html'
+              ? /stage-04\.js/
+              : /main\.js/,
   );
 }
 

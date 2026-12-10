@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 const packageJson = JSON.parse(readFileSync('package.json', 'utf8'));
 const approved = new Set([
   'matter-js',
+  'fuse.js',
   'vite',
   'sass',
   'eslint',

@@ -1,0 +1,85 @@
+{
+  "topics": {
+    "gravity": {
+      "label": "Gravitation / Gravity",
+      "light": "#0b6758",
+      "dark": "#78e0ca"
+    },
+    "momentum": {
+      "label": "Impuls / Momentum",
+      "light": "#3b4399",
+      "dark": "#b8c2ff"
+    },
+    "electricity": {
+      "label": "Elektrizität / Electricity",
+      "light": "#875300",
+      "dark": "#ffd18a"
+    }
+  },
+  "lessons": {
+    "stage-01": {
+      "topic": "gravity",
+      "tags": [
+        "Schwerkraft",
+        "Gravity",
+        "Freier Fall",
+        "Free fall",
+        "Kollisionen",
+        "Collisions",
+        "Vakuum",
+        "Vacuum",
+        "Beschleunigung",
+        "Acceleration"
+      ]
+    },
+    "stage-02": {
+      "topic": "gravity",
+      "tags": [
+        "Gravitationskraft",
+        "Gravitation",
+        "Gravitational force",
+        "Gravity",
+        "Masse",
+        "Mass",
+        "Abstand",
+        "Distance",
+        "Inverse square law",
+        "F=GmM/r²"
+      ]
+    },
+    "stage-03": {
+      "topic": "momentum",
+      "tags": [
+        "Impuls",
+        "Momentum",
+        "Masse",
+        "Mass",
+        "Geschwindigkeit",
+        "Velocity",
+        "Richtung",
+        "Direction",
+        "p=mv"
+      ]
+    },
+    "stage-04": {
+      "topic": "electricity",
+      "tags": [
+        "Ohmsches Gesetz",
+        "Ohm",
+        "Ohms law",
+        "Elektrizität",
+        "Electricity",
+        "Widerstand",
+        "Resistance",
+        "Spannung",
+        "Voltage",
+        "Stromstärke",
+        "Current",
+        "Stromkreis",
+        "Circuit",
+        "U=RI",
+        "V=IR"
+      ]
+    }
+  }
+}
