@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "momentum",
-  "branch": "task/momentum",
+  "taskId": "gravity-brief",
+  "branch": "task/compact-lesson-grid",
   "status": "completed",
-  "nextEntryPoint": "Review and merge task/momentum",
+  "nextEntryPoint": "Review and merge the Gravity lesson brief",
   "validation": {
     "format": "passed",
     "lint": "passed",
