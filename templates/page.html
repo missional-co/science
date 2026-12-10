@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{PAGE_DESCRIPTION}}" />
+    <title>{{PAGE_TITLE}} | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+        <button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+
+      <main class="site-main" id="main-content">
+        <section class="intro" aria-labelledby="page-title">
+          <h1 class="intro__title" id="page-title">{{PAGE_TITLE}}</h1>
+        </section>
+        <!-- Replace with only the content requested in the page brief. Keep both languages explicit and accessible. -->
+        <section
+          class="language-note__content"
+          aria-label="{{SECTION_LABEL_DE}} / {{SECTION_LABEL_EN}}"
+        >
+          <div lang="de">
+            <h2 class="language-note__title">{{SECTION_TITLE_DE}}</h2>
+            <p>{{CONTENT_DE}}</p>
+          </div>
+          <div lang="en">
+            <h2 class="language-note__title">{{SECTION_TITLE_EN}}</h2>
+            <p>{{CONTENT_EN}}</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

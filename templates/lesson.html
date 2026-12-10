@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{LESSON_DESCRIPTION}}" />
+    <title>{{LESSON_TITLE}} | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+        <button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">{{LESSON_LABEL_DE}} / {{LESSON_LABEL_EN}}</p>
+          <h1 class="intro__title" id="stage-title">{{LESSON_TITLE}}</h1>
+          <p class="intro__lead" lang="de">{{INTRO_DE}}</p>
+          <p class="intro__lead" lang="en">{{INTRO_EN}}</p>
+        </section>
+
+        <section class="simulation-card" aria-labelledby="activity-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="activity-title">
+                {{ACTIVITY_TITLE_DE}} / {{ACTIVITY_TITLE_EN}}
+              </h2>
+            </div>
+          </div>
+          <!-- Replace this comment with the requested activity, accessible controls, and any needed status or legend. Use a canvas only when the lesson requires one. -->
+        </section>
+
+        <!-- Keep this explanation only when the brief supplies or requires explanatory content. -->
+        <details class="language-note">
+          <summary>Erklärung / Explanation</summary>
+          <div class="language-note__content">
+            <div lang="de">
+              <h2 class="language-note__title">Auf Deutsch</h2>
+              <p>{{EXPLANATION_DE}}</p>
+            </div>
+            <div lang="en">
+              <h2 class="language-note__title">In English</h2>
+              <p>{{EXPLANATION_EN}}</p>
+            </div>
+          </div>
+        </details>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <!-- The stage entry must import main.scss, the shared theme and navigation modules, and only its own activity code. -->
+    <script type="module" src="{{STAGE_ENTRY}}"></script>
+  </body>
+</html>
