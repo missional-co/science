@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "compact-lesson-grid",
+  "taskId": "gravity-brief",
   "branch": "task/compact-lesson-grid",
   "status": "completed",
-  "nextEntryPoint": "Review and merge the four-column lesson grid and Gravity brief",
+  "nextEntryPoint": "Review and merge the Gravity lesson brief",
   "validation": {
     "format": "passed",
     "lint": "passed",

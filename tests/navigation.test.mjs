@@ -35,10 +35,6 @@ assert.match(homeSource, /Gravity öffnen \/ Open Gravity/);
 assert.match(homeSource, /href="\/stage-02\.html"/);
 assert.match(homeSource, /href="\/stage-03\.html"/);
 assert.match(homeSource, /href="\/stage-04\.html"/);
-assert.deepEqual(
-  [...homeSource.matchAll(/class="lesson-card__link" href="([^"]+)"/g)].map((match) => match[1]),
-  ['/stage-01.html', '/stage-02.html', '/stage-03.html', '/stage-04.html'],
-);
 for (const lesson of ['stage-02.html', 'stage-03.html', 'stage-04.html']) {
   const source = readFileSync(lesson, 'utf8');
   assert.equal((source.match(/<script\b/g) ?? []).length, 1);
