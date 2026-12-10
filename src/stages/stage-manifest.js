@@ -6,6 +6,13 @@ export const stageManifest = Object.freeze({
     entry: '/src/stages/stage-01/stage-01.js',
     next: Object.freeze([]),
   }),
+  'stage-04': Object.freeze({
+    id: 'stage-04',
+    title: 'Ohmsches Gesetz / Ohm’s law',
+    page: '/stage-04.html',
+    entry: '/src/stages/stage-04/stage-04.js',
+    next: Object.freeze([]),
+  }),
 });
 
 export const stageIds = Object.freeze(Object.keys(stageManifest));

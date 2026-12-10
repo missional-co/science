@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "lesson-page-templates",
-  "branch": "task/lesson-page-templates",
+  "taskId": "ohms-law",
+  "branch": "task/ohms-law",
   "status": "completed",
-  "nextEntryPoint": "Create a lesson or page brief, then implement it with the matching template",
+  "nextEntryPoint": "Review and merge task/ohms-law",
   "validation": {
     "format": "passed",
     "lint": "passed",

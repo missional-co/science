@@ -590,3 +590,55 @@ button {
     flex-direction: column;
   }
 }
+
+.lesson-explanation,
+.lesson-worked,
+.lesson-quiz {
+  margin-top: var(--space-8);
+}
+
+.lesson-explanation h2,
+.lesson-worked h2,
+.lesson-quiz h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+}
+
+.lesson-formula {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: 1rem;
+  font-size: clamp(1.3rem, 4vw, 2rem);
+  padding: var(--space-6);
+}
+
+.lesson-result {
+  border-top: 0.1rem solid var(--color-line);
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin: 0;
+  padding: var(--space-4) var(--space-6);
+}
+
+.lesson-quiz fieldset {
+  border: 0.1rem solid var(--color-line);
+  border-radius: 1rem;
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-6);
+}
+
+.lesson-quiz label {
+  display: block;
+}
+
+.lesson-quiz button {
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-paper);
+  cursor: pointer;
+  margin-top: var(--space-4);
+  padding: var(--space-2) var(--space-4);
+}
