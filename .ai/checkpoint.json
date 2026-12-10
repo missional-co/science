@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "ohms-law",
-  "branch": "task/ohms-law",
+  "taskId": "gravitational-force",
+  "branch": "task/gravitational-force",
   "status": "completed",
-  "nextEntryPoint": "Review and merge task/ohms-law",
+  "nextEntryPoint": "Review and merge task/gravitational-force",
   "validation": {
     "format": "passed",
     "lint": "passed",

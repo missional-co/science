@@ -12,7 +12,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   navigation[1].items.map((item) => item.href),
-  ['/stage-01.html', '/stage-04.html'],
+  ['/stage-01.html', '/stage-02.html', '/stage-04.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
@@ -32,14 +32,18 @@ assert.match(stageSource, /navigation\.js/);
 assert.match(homeSource, /lesson-grid/);
 assert.match(homeSource, /lesson-card/);
 assert.match(homeSource, /Gravity öffnen \/ Open Gravity/);
+assert.match(homeSource, /href="\/stage-02\.html"/);
 assert.match(homeSource, /href="\/stage-04\.html"/);
-const newLessonSource = readFileSync('stage-04.html', 'utf8');
-assert.equal((newLessonSource.match(/<script\b/g) ?? []).length, 1);
-assert.equal((newLessonSource.match(/<form id="lesson-quiz"/g) ?? []).length, 1);
+for (const lesson of ['stage-02.html', 'stage-04.html']) {
+  const source = readFileSync(lesson, 'utf8');
+  assert.equal((source.match(/<script\b/g) ?? []).length, 1);
+  assert.equal((source.match(/<form id="lesson-quiz"/g) ?? []).length, 1);
+}
 
 for (const page of [
   'index.html',
   'stage-01.html',
+  'stage-02.html',
   'stage-04.html',
   'privacy.html',
   'legal-notice.html',
@@ -51,9 +55,11 @@ for (const page of [
     source,
     page === 'stage-01.html'
       ? /stage-01\.js/
-      : page === 'stage-04.html'
-        ? /stage-04\.js/
-        : /main\.js/,
+      : page === 'stage-02.html'
+        ? /stage-02\.js/
+        : page === 'stage-04.html'
+          ? /stage-04\.js/
+          : /main\.js/,
   );
 }
 
