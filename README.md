@@ -6,7 +6,7 @@ Interface rules are maintained in [styleguide.md](./styleguide.md). `AGENTS.md` 
 
 ## Add a lesson or page
 
-Write a short task brief in `lessons/` or `pages/`, starting from the corresponding `_brief.md`. Ask a coding agent to implement that file. The agent reads `AGENTS.md`, the relevant HTML template in `templates/`, and the style guide only when needed. It creates the page and updates the stage manifest, navigation, homepage lesson card, and Vite inputs as applicable. The brief needs the desired result and supplied content, not copied rules.
+Write a short task brief in `lessons/` or `pages/`, starting from the corresponding `_brief.md`. Ask a coding agent to implement that file. The agent reads `AGENTS.md`, the relevant HTML template in `templates/`, and the style guide only when needed. For interactive lessons it also reads `docs/site-contract.md`. It creates the page and updates the stage manifest, navigation, homepage lesson card, and Vite inputs as applicable. The brief needs the desired result and supplied content, not copied rules.
 
 Templates are source patterns, not published routes. The existing [Gravity page](./stage-01.html) is the implemented lesson example. `START.md` records the original bootstrap plan and is not part of the new lesson workflow.
 
