@@ -13,6 +13,13 @@ export const stageManifest = Object.freeze({
     entry: '/src/stages/stage-02/stage-02.js',
     next: Object.freeze([]),
   }),
+  'stage-03': Object.freeze({
+    id: 'stage-03',
+    title: 'Impuls / Momentum',
+    page: '/stage-03.html',
+    entry: '/src/stages/stage-03/stage-03.js',
+    next: Object.freeze([]),
+  }),
   'stage-04': Object.freeze({
     id: 'stage-04',
     title: 'Ohmsches Gesetz / Ohm’s law',
