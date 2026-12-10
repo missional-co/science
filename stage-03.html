@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Lerne, wie Masse und Geschwindigkeit den Impuls bestimmen. / Learn how mass and velocity determine momentum."
+    />
+    <title>Impuls / Momentum | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+        <button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Lektion 03 / Lesson 03</p>
+          <h1 class="intro__title" id="stage-title">Impuls / Momentum</h1>
+          <p class="intro__lead" lang="de">
+            Der Impuls beschreibt, wie viel Bewegung ein Körper in eine Richtung mitbringt. Er hängt
+            von Masse und Geschwindigkeit ab.
+          </p>
+          <p class="intro__lead" lang="en">
+            Momentum describes how much motion an object carries in a direction. It depends on mass
+            and velocity.
+          </p>
+        </section>
+        <section class="lesson-explanation" aria-labelledby="formula-title">
+          <h2 id="formula-title">Die Formel / The formula</h2>
+          <p class="lesson-formula">p = m · v</p>
+          <p lang="de">
+            p ist der Impuls in kg·m/s, m die Masse in kg und v die Geschwindigkeit in m/s. Das
+            Vorzeichen zeigt die Richtung entlang unserer gewählten Linie.
+          </p>
+          <p lang="en">
+            p is momentum in kg·m/s, m is mass in kg, and v is velocity in m/s. The sign shows
+            direction along our chosen line.
+          </p>
+        </section>
+        <section class="lesson-worked" aria-labelledby="worked-title">
+          <h2 id="worked-title">Beispiel / Worked example</h2>
+          <p lang="de">
+            Ein Körper mit 2 kg und +3 m/s hat p = +6 kg·m/s. Bei −3 m/s hat derselbe Körper p = −6
+            kg·m/s: gleicher Betrag, andere Richtung.
+          </p>
+          <p lang="en">
+            A 2 kg object moving at +3 m/s has p = +6 kg·m/s. At −3 m/s it has p = −6 kg·m/s: same
+            size, opposite direction.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="activity-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="activity-title">
+                Selbst ausprobieren / Try it yourself
+              </h2>
+              <p lang="de">
+                Ändere Masse und Geschwindigkeit. Ein negatives v bedeutet Bewegung in die
+                Gegenrichtung.
+              </p>
+              <p lang="en">
+                Change mass and velocity. Negative v means motion in the opposite direction.
+              </p>
+            </div>
+          </div>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control" for="mass"
+              >Masse / Mass: <output id="mass-value" for="mass"></output> kg
+              <input id="mass" type="range" min="1" max="10" step="1" value="2" />
+            </label>
+            <label class="simulation-card__control" for="velocity"
+              >Geschwindigkeit / Velocity: <output id="velocity-value" for="velocity"></output> m/s
+              <input id="velocity" type="range" min="-10" max="10" step="1" value="3" />
+            </label>
+          </div>
+          <p class="lesson-result">
+            Impuls / Momentum: <output id="calculated-result" aria-live="polite"></output>
+          </p>
+        </section>
+        <section class="lesson-quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Kurztest / Quick check</h2>
+          <form id="lesson-quiz">
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Ein Körper mit 4 kg bewegt sich mit −2 m/s. Wie groß ist sein Impuls?</span
+                >
+                <span lang="en">A 4 kg object moves at −2 m/s. What is its momentum?</span>
+              </legend>
+              <label><input type="radio" name="answer" value="a" /> −8 kg·m/s</label>
+              <label><input type="radio" name="answer" value="b" /> +8 kg·m/s</label>
+              <label><input type="radio" name="answer" value="c" /> −2 kg·m/s</label>
+            </fieldset>
+            <button type="submit">Antwort prüfen / Check answer</button>
+            <p id="quiz-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p>
+          Quelle / Source:
+          <a
+            href="https://www.leifiphysik.de/mechanik/impulserhaltung-und-stoesse/grundwissen/impuls-und-impulserhaltungssatz"
+            >LEIFIphysik: Impuls</a
+          >
+        </p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/stage-03/stage-03.js"></script>
+  </body>
+</html>
