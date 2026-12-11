@@ -269,7 +269,9 @@ const drawPipeAndPiston = (resistance, lang) => {
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(
-    lang === 'en' ? '↕ Pull / Push (R)' : '↕ Ziehen / Drücken (R)',
+    lang === 'en'
+      ? `↕ Pull / Push: R = ${formatNumber(resistance, 0)} Ω`
+      : `↕ Ziehen / Drücken: R = ${formatNumber(resistance, 0)} Ω`,
     PISTON_X,
     42,
   );
@@ -330,8 +332,8 @@ const step = () => {
   drawScene(voltage, resistance, current, lang);
 
   const vSymbol = lang === 'en' ? 'V' : 'U';
-  voltageSliderValue.textContent = formatNumber(voltage, 0);
-  resistanceSliderValue.textContent = formatNumber(resistance, 0);
+  if (voltageSliderValue) voltageSliderValue.textContent = formatNumber(voltage, 0);
+  if (resistanceSliderValue) resistanceSliderValue.textContent = formatNumber(resistance, 0);
   readoutVoltage.textContent = `${vSymbol}: ${formatNumber(voltage)} V`;
   readoutResistance.textContent = `R: ${formatNumber(resistance)} Ω`;
   readoutCurrent.textContent = `I: ${formatNumber(current, 2)} A`;
