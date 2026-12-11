@@ -5,6 +5,7 @@ const canvas = document.getElementById('orbit-canvas');
 const centralMassInput = document.getElementById('central-mass');
 const smallMassInput = document.getElementById('small-mass');
 const modelGInput = document.getElementById('model-g');
+const distanceInput = document.getElementById('orbit-distance');
 const resetButton = document.getElementById('orbit-reset');
 const viewButton = document.getElementById('orbit-view');
 const status = document.getElementById('orbit-status');
@@ -13,13 +14,13 @@ const controls = [
   [centralMassInput, document.getElementById('central-mass-value')],
   [smallMassInput, document.getElementById('small-mass-value')],
   [modelGInput, document.getElementById('model-g-value')],
+  [distanceInput, document.getElementById('orbit-distance-value')],
 ];
 const formatNumber = (value) =>
   new Intl.NumberFormat('de-DE', { maximumFractionDigits: 3 }).format(value);
 const width = 640;
 const height = 360;
 const center = { x: width / 2, y: height / 2 };
-const start = { x: 485, y: height / 2 };
 const centralRadius = 38;
 const smallRadius = 12;
 const maxTrail = 110;
@@ -54,7 +55,10 @@ const mount = () => {
     M: Number(centralMassInput.value),
     m: Number(smallMassInput.value),
     G: Number(modelGInput.value),
+    r: Number(distanceInput.value),
   });
+
+  const startPosition = () => ({ x: center.x + parameters().r, y: height / 2 });
 
   const updateLabels = () => {
     for (const [input, output] of controls) output.textContent = formatNumber(Number(input.value));
@@ -63,7 +67,7 @@ const mount = () => {
 
   const defaultVelocity = () => {
     const { M, G } = parameters();
-    const radius = start.x - center.x;
+    const radius = parameters().r;
     return { x: 0, y: -Math.sqrt((G * M * (1000 / 60) ** 2) / radius) };
   };
 
@@ -88,6 +92,7 @@ const mount = () => {
       isStatic: true,
       render: { fillStyle: '#0b6758' },
     });
+    const start = startPosition();
     smallBody = Matter.Bodies.circle(start.x, start.y, smallRadius, {
       frictionAir: 0,
       restitution: 0.6,
@@ -323,7 +328,7 @@ const mount = () => {
     if (event.key === 'Enter') {
       event.preventDefault();
       stopRunner();
-      Matter.Body.setPosition(smallBody, start);
+      Matter.Body.setPosition(smallBody, startPosition());
       Matter.Body.setVelocity(smallBody, launchVelocity);
       trail = [];
       startRunner();
@@ -354,6 +359,7 @@ const mount = () => {
   Matter.Events.on(engine, 'afterUpdate', afterUpdate);
   Matter.Events.on(render, 'afterRender', afterRender);
   for (const [input] of controls) input.addEventListener('input', updateLabels, options);
+  distanceInput.addEventListener('change', resetAndLaunch, options);
   resetButton.addEventListener('click', resetAndLaunch, options);
   viewButton.addEventListener(
     'click',
