@@ -16,25 +16,31 @@ const readoutResistance = document.getElementById('readout-resistance');
 const W = canvas.width;
 const H = canvas.height;
 const ELECTRON_COUNT = 55;
+const RETURN_COUNT = 22;
 
 const BATTERY_X = 70;
 const BATTERY_W = 86;
-const BATTERY_TOP = 160;
+const BATTERY_TOP = 150;
 const BATTERY_H = 220;
 
 const BULB_X = 645;
-const BULB_Y = 270;
+const BULB_Y = 260;
 
 const PIPE_LEFT = BATTERY_X + BATTERY_W;
 const PIPE_RIGHT = BULB_X - 42;
-const PIPE_BOTTOM_Y = 325;
+const PIPE_BOTTOM_Y = 315;
 const PIPE_MAX_H = 110;
 const PIPE_MIN_H = 18;
 const PISTON_X = (PIPE_LEFT + PIPE_RIGHT) / 2;
 const PISTON_W = 90;
+const RETURN_Y = 445;
+
+const getLang = () =>
+  document.documentElement.dataset.language ||
+  (document.documentElement.lang === 'en' ? 'en' : 'de');
 
 const formatNumber = (value, digits = 1) =>
-  new Intl.NumberFormat('de-DE', {
+  new Intl.NumberFormat(getLang() === 'en' ? 'en-US' : 'de-DE', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(value);
@@ -43,6 +49,7 @@ let engine;
 let rafId;
 let controller;
 let electrons = [];
+let returnElectrons = [];
 let pipeWalls = [];
 let isDraggingPiston = false;
 
@@ -88,9 +95,16 @@ const spawnElectrons = (resistance) => {
     electrons.push(e);
   }
   World.add(engine.world, electrons);
+
+  returnElectrons = [];
+  for (let i = 0; i < RETURN_COUNT; i += 1) {
+    returnElectrons.push({
+      x: BATTERY_X + BATTERY_W / 2 + (i / RETURN_COUNT) * (BULB_X - (BATTERY_X + BATTERY_W / 2)),
+    });
+  }
 };
 
-const drawBattery = (voltage) => {
+const drawBattery = (voltage, lang) => {
   // Positive terminal cap
   ctx.fillStyle = '#facc15';
   ctx.fillRect(BATTERY_X + 22, BATTERY_TOP - 16, BATTERY_W - 44, 16);
@@ -119,9 +133,24 @@ const drawBattery = (voltage) => {
   ctx.fillStyle = '#38bdf8';
   ctx.fillText('−', BATTERY_X + BATTERY_W / 2, BATTERY_TOP + BATTERY_H - 18);
 
+  // Interactive + / - voltage buttons on battery
+  const vSymbol = lang === 'en' ? 'V' : 'U';
   ctx.fillStyle = '#f8fafc';
   ctx.font = 'bold 13px sans-serif';
-  ctx.fillText(`${voltage} V`, BATTERY_X + BATTERY_W / 2, BATTERY_TOP + BATTERY_H / 2 + 5);
+  ctx.fillText(
+    `${vSymbol} = ${formatNumber(voltage, 0)} V`,
+    BATTERY_X + BATTERY_W / 2,
+    BATTERY_TOP + BATTERY_H / 2 + 5,
+  );
+
+  // Small clickable + / - badges
+  ctx.fillStyle = 'rgba(250, 204, 21, 0.85)';
+  ctx.fillRect(BATTERY_X + BATTERY_W - 26, BATTERY_TOP + 54, 20, 20);
+  ctx.fillRect(BATTERY_X + 6, BATTERY_TOP + 54, 20, 20);
+  ctx.fillStyle = '#0f172a';
+  ctx.font = 'bold 15px sans-serif';
+  ctx.fillText('+', BATTERY_X + BATTERY_W - 16, BATTERY_TOP + 69);
+  ctx.fillText('−', BATTERY_X + 16, BATTERY_TOP + 69);
 };
 
 const drawBulb = (current) => {
@@ -140,22 +169,65 @@ const drawBulb = (current) => {
 
   // Bulb glass
   ctx.beginPath();
-  ctx.arc(BULB_X, BULB_Y, 42, 0, Math.PI * 2);
+  ctx.arc(BULB_X, BULB_Y, 44, 0, Math.PI * 2);
   ctx.fillStyle = `rgba(253, 224, 71, ${0.12 + 0.85 * brightness})`;
   ctx.fill();
   ctx.strokeStyle = '#fde047';
   ctx.lineWidth = 3;
   ctx.stroke();
 
+  // Show I flowing inside the bulb
+  ctx.fillStyle = brightness > 0.45 ? '#0f172a' : '#f8fafc';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`I = ${formatNumber(current, 2)} A`, BULB_X, BULB_Y + 5);
+
   // Bulb base
   ctx.fillStyle = '#64748b';
-  ctx.fillRect(BULB_X - 18, BULB_Y + 40, 36, 22);
+  ctx.fillRect(BULB_X - 18, BULB_Y + 42, 36, 22);
   ctx.strokeStyle = '#94a3b8';
   ctx.lineWidth = 2;
-  ctx.strokeRect(BULB_X - 18, BULB_Y + 40, 36, 22);
+  ctx.strokeRect(BULB_X - 18, BULB_Y + 42, 36, 22);
 };
 
-const drawPipeAndPiston = (resistance) => {
+const drawReturnLoop = (lang) => {
+  const batCenterX = BATTERY_X + BATTERY_W / 2;
+  const batBottomY = BATTERY_TOP + BATTERY_H;
+  const bulbBottomY = BULB_Y + 64;
+
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 14;
+  ctx.lineJoin = 'round';
+  ctx.beginPath();
+  ctx.moveTo(BULB_X, bulbBottomY);
+  ctx.lineTo(BULB_X, RETURN_Y);
+  ctx.lineTo(batCenterX, RETURN_Y);
+  ctx.lineTo(batCenterX, batBottomY);
+  ctx.stroke();
+
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Return electrons
+  ctx.fillStyle = '#38bdf8';
+  for (const re of returnElectrons) {
+    ctx.beginPath();
+    ctx.arc(re.x, RETURN_Y, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  ctx.fillStyle = '#94a3b8';
+  ctx.font = '12px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(
+    lang === 'en' ? 'Closed-loop return (−)' : 'Rückleitung (−)',
+    (batCenterX + BULB_X) / 2,
+    RETURN_Y + 24,
+  );
+};
+
+const drawPipeAndPiston = (resistance, lang) => {
   const topY = getPipeTopY(resistance);
   const pipeH = PIPE_BOTTOM_Y - topY;
   const heatRatio = (resistance - 1) / 9;
@@ -196,19 +268,24 @@ const drawPipeAndPiston = (resistance) => {
   ctx.fillStyle = '#f8fafc';
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('↕ Pull / Push (R)', PISTON_X, 42);
+  ctx.fillText(
+    lang === 'en' ? '↕ Pull / Push (R)' : '↕ Ziehen / Drücken (R)',
+    PISTON_X,
+    42,
+  );
 };
 
-const drawScene = (voltage, resistance, current) => {
+const drawScene = (voltage, resistance, current, lang) => {
   ctx.clearRect(0, 0, W, H);
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 0, W, H);
 
-  drawPipeAndPiston(resistance);
-  drawBattery(voltage);
+  drawReturnLoop(lang);
+  drawPipeAndPiston(resistance, lang);
+  drawBattery(voltage, lang);
   drawBulb(current);
 
-  // Electrons
+  // Electrons in main pipe
   ctx.fillStyle = '#38bdf8';
   for (const e of electrons) {
     ctx.beginPath();
@@ -218,11 +295,13 @@ const drawScene = (voltage, resistance, current) => {
 };
 
 const step = () => {
+  const lang = getLang();
   const voltage = Number(voltageSlider.value);
   const resistance = Number(resistanceSlider.value);
   const current = voltage / resistance;
   const targetVx = 0.6 + current * 0.9;
   const topY = getPipeTopY(resistance);
+  const batCenterX = BATTERY_X + BATTERY_W / 2;
 
   for (const e of electrons) {
     Body.setVelocity(e, { x: targetVx, y: e.velocity.y * 0.9 });
@@ -240,21 +319,32 @@ const step = () => {
     }
   }
 
-  Engine.update(engine, 1000 / 60);
-  drawScene(voltage, resistance, current);
+  for (const re of returnElectrons) {
+    re.x -= targetVx * 0.75;
+    if (re.x < batCenterX) {
+      re.x = BULB_X;
+    }
+  }
 
-  voltageSliderValue.textContent = String(voltage);
-  resistanceSliderValue.textContent = String(resistance);
-  readoutVoltage.textContent = `${formatNumber(voltage)} V`;
-  readoutResistance.textContent = `${formatNumber(resistance)} Ω`;
-  readoutCurrent.textContent = `${formatNumber(current, 2)} A`;
+  Engine.update(engine, 1000 / 60);
+  drawScene(voltage, resistance, current, lang);
+
+  const vSymbol = lang === 'en' ? 'V' : 'U';
+  voltageSliderValue.textContent = formatNumber(voltage, 0);
+  resistanceSliderValue.textContent = formatNumber(resistance, 0);
+  readoutVoltage.textContent = `${vSymbol}: ${formatNumber(voltage)} V`;
+  readoutResistance.textContent = `R: ${formatNumber(resistance)} Ω`;
+  readoutCurrent.textContent = `I: ${formatNumber(current, 2)} A`;
 
   rafId = requestAnimationFrame(step);
 };
 
-const getCanvasY = (event) => {
+const getCanvasPos = (event) => {
   const rect = canvas.getBoundingClientRect();
-  return ((event.clientY - rect.top) / rect.height) * H;
+  return {
+    x: ((event.clientX - rect.left) / rect.width) * W,
+    y: ((event.clientY - rect.top) / rect.height) * H,
+  };
 };
 
 const mount = () => {
@@ -278,9 +368,20 @@ const mount = () => {
   canvas.addEventListener(
     'pointerdown',
     (event) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = ((event.clientX - rect.left) / rect.width) * W;
-      const y = getCanvasY(event);
+      const { x, y } = getCanvasPos(event);
+
+      // Battery + / - voltage buttons
+      if (y >= BATTERY_TOP + 50 && y <= BATTERY_TOP + 78) {
+        if (x >= BATTERY_X + BATTERY_W - 28 && x <= BATTERY_X + BATTERY_W - 4) {
+          voltageSlider.value = String(Math.min(12, Number(voltageSlider.value) + 1));
+          return;
+        }
+        if (x >= BATTERY_X + 4 && x <= BATTERY_X + 28) {
+          voltageSlider.value = String(Math.max(1, Number(voltageSlider.value) - 1));
+          return;
+        }
+      }
+
       if (Math.abs(x - PISTON_X) < 60 && y >= 35 && y <= PIPE_BOTTOM_Y) {
         isDraggingPiston = true;
         canvas.setPointerCapture(event.pointerId);
@@ -293,7 +394,7 @@ const mount = () => {
     'pointermove',
     (event) => {
       if (!isDraggingPiston) return;
-      const y = getCanvasY(event);
+      const { y } = getCanvasPos(event);
       const minTop = PIPE_BOTTOM_Y - PIPE_MAX_H;
       const maxTop = PIPE_BOTTOM_Y - PIPE_MIN_H;
       const clampedTop = Math.max(minTop, Math.min(maxTop, y));
