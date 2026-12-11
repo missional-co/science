@@ -1,19 +1,43 @@
-const themeCookieName = 'science-lab-theme';
+const cookieNames = Object.freeze({
+  consent: 'science-lab-cookie-consent',
+  language: 'science-lab-language',
+  theme: 'science-lab-theme',
+});
 
+const isLanguage = (value) => value === 'de' || value === 'en';
 const isTheme = (value) => value === 'light' || value === 'dark';
 
+const readCookie = (name) => {
+  const entry = document.cookie.split('; ').find((cookie) => cookie.startsWith(`${name}=`));
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : null;
+};
+
+const writeCookie = (name, value, maxAge = 31536000) => {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${name}=${encodeURIComponent(value)}; Max-Age=${maxAge}; Path=/; SameSite=Lax${secure}`;
+};
+
+const deleteCookie = (name) => {
+  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `${name}=; Max-Age=0; Path=/; SameSite=Lax${secure}`;
+};
+
 export const readThemeCookie = () => {
-  const entry = document.cookie
-    .split('; ')
-    .find((cookie) => cookie.startsWith(`${themeCookieName}=`));
-  const value = entry ? decodeURIComponent(entry.slice(themeCookieName.length + 1)) : '';
+  const value = readCookie(cookieNames.theme);
   return isTheme(value) ? value : null;
 };
 
+export const readLanguageCookie = () => {
+  const value = readCookie(cookieNames.language);
+  return isLanguage(value) ? value : null;
+};
+
 export const saveThemeCookie = (theme) => {
-  if (!isTheme(theme)) return;
-  const secure = window.location.protocol === 'https:' ? '; Secure' : '';
-  document.cookie = `${themeCookieName}=${encodeURIComponent(theme)}; Max-Age=31536000; Path=/; SameSite=Lax${secure}`;
+  if (isTheme(theme)) writeCookie(cookieNames.theme, theme);
+};
+
+export const saveLanguageCookie = (language) => {
+  if (isLanguage(language)) writeCookie(cookieNames.language, language);
 };
 
 export const applySavedTheme = () => {
@@ -22,23 +46,78 @@ export const applySavedTheme = () => {
   return theme;
 };
 
-export const initializeThemeToggle = (themeToggle = document.querySelector('#theme-toggle')) => {
-  const savedTheme = applySavedTheme();
-  if (!themeToggle) return;
-  const updateThemeButton = (isDark) => {
-    themeToggle.setAttribute('aria-pressed', String(isDark));
-    themeToggle.setAttribute(
-      'aria-label',
-      isDark ? 'Hellmodus / Light mode' : 'Dunkelmodus / Dark mode',
-    );
-    themeToggle.textContent = isDark ? '☀️' : '🌙';
-  };
-  updateThemeButton(savedTheme === 'dark');
-  themeToggle.addEventListener('click', () => {
-    const isDark = document.documentElement.dataset.theme !== 'dark';
-    const theme = isDark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    saveThemeCookie(theme);
-    updateThemeButton(isDark);
-  });
+const applyLanguage = (language) => {
+  document.documentElement.dataset.language = language;
+  document.documentElement.lang = language;
 };
+
+const currentTheme = () => readThemeCookie() ?? document.documentElement.dataset.theme ?? 'light';
+const currentLanguage = () => readLanguageCookie() ?? document.documentElement.lang ?? 'de';
+
+const selectRadio = (name, value) => {
+  const input = document.querySelector(`.site-preferences input[name="${name}"][value="${value}"]`);
+  if (input) input.checked = true;
+};
+
+const initializeCookieBanner = () => {
+  const banner = document.querySelector('#cookie-banner');
+  if (!banner || banner.dataset.bound === 'true') return;
+  banner.dataset.bound = 'true';
+  const open = () => {
+    banner.dataset.open = 'true';
+    banner.querySelector('#cookie-banner-close')?.focus();
+  };
+  const close = () => {
+    banner.dataset.open = 'false';
+  };
+  banner.dataset.open = readCookie(cookieNames.consent) === 'accepted' ? 'false' : 'true';
+
+  banner.querySelector('#cookie-banner-accept')?.addEventListener('click', () => {
+    writeCookie(cookieNames.consent, 'accepted');
+    close();
+  });
+  banner.querySelector('#cookie-banner-close')?.addEventListener('click', close);
+  banner.querySelector('#cookie-banner-reopen')?.addEventListener('click', open);
+  banner.querySelector('#cookie-banner-delete')?.addEventListener('click', () => {
+    Object.values(cookieNames).forEach(deleteCookie);
+    document.documentElement.removeAttribute('data-theme');
+    applyLanguage('de');
+    selectRadio('language', 'de');
+    selectRadio('theme', 'light');
+    open();
+  });
+  window.addEventListener(
+    'scroll',
+    () => {
+      banner.dataset.scrolled = String(window.scrollY > 8);
+    },
+    { passive: true },
+  );
+};
+
+export const initializePreferences = () => {
+  const language = isLanguage(currentLanguage()) ? currentLanguage() : 'de';
+  const theme = isTheme(currentTheme()) ? currentTheme() : 'light';
+  applyLanguage(language);
+  document.documentElement.dataset.theme = theme;
+  selectRadio('language', language);
+  selectRadio('theme', theme);
+  document.querySelectorAll('.site-preferences input[name="language"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked || !isLanguage(input.value)) return;
+      applyLanguage(input.value);
+      saveLanguageCookie(input.value);
+    });
+  });
+  document.querySelectorAll('.site-preferences input[name="theme"]').forEach((input) => {
+    input.addEventListener('change', () => {
+      if (!input.checked || !isTheme(input.value)) return;
+      document.documentElement.dataset.theme = input.value;
+      saveThemeCookie(input.value);
+    });
+  });
+  initializeCookieBanner();
+};
+
+// Kept for lesson modules created before the navbar controls.
+export const initializeThemeToggle = initializePreferences;

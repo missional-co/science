@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: gravity-distance-control
-- Branch: task/gravity-distance-control
-- Goal: add a live r distance control to the Gravity 2 orbit.
-- Scope: `gravity-02.html`, its stage module, focused tests, `.ai/`.
+- ID: client-side-localization
+- Branch: task/client-side-localization
+- Goal: add build-injected bilingual controls and client-side preferences.
+- Scope: shared scripts, styles, locale JSON, page shells, tests, `.ai/`.
 - Status: ready for review
-- Done: r controls the center-to-center starting distance and recalculates the tangential launch velocity.
-- Checks: format, lint, tests, and production build passed.
-- Next: commit, push, and open a PR.
+- Done: locale sources, pre-paint cookies, radio controls, cookie banner, and focused tests added.
+- Checks: formatting, lint, tests, and production build passed.
+- Next: commit, push, and open a draft PR.

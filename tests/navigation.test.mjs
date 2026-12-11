@@ -34,7 +34,7 @@ assert.match(navigationSource, /previousFocusedElement/);
 assert.match(navigationSource, /focusable/);
 assert.match(navigationSource, /inert/);
 assert.match(navigationSource, /shiftKey/);
-assert.match(stageSource, /navigation\.js/);
+assert.match(stageSource, /scripts\/main\.js/);
 assert.match(homeSource, /lesson-directory/);
 assert.match(homeSource, /lesson-topic/);
 assert.match(homeSource, /lesson-card/);

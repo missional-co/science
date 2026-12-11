@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+
+const config = readFileSync('vite.config.js', 'utf8');
+const preferences = readFileSync('src/scripts/theme.js', 'utf8');
+const styles = readFileSync('src/styles/main.scss', 'utf8');
+const pages = [
+  'index',
+  'stage-01',
+  'gravity-02',
+  'stage-02',
+  'stage-03',
+  'momentum-02',
+  'momentum-03',
+  'stage-04',
+  'privacy',
+  'legal-notice',
+  'credits',
+  'cookie',
+];
+
+for (const page of pages) {
+  assert.equal(existsSync(`src/locales/${page}.json`), true, `${page} has a locale source`);
+  const locale = JSON.parse(readFileSync(`src/locales/${page}.json`, 'utf8'));
+  assert.ok(locale.en.title);
+  assert.ok(locale.de.title);
+}
+
+assert.match(config, /localized-shell/);
+assert.match(config, /site-preferences/);
+assert.match(config, /cookie-banner/);
+assert.match(config, /science-lab-language/);
+assert.match(preferences, /science-lab-language/);
+assert.match(preferences, /science-lab-cookie-consent/);
+assert.match(preferences, /Delete all cookies|deleteCookie/);
+assert.match(styles, /html\[data-language='de'\] \[lang='en'\]/);
+assert.match(styles, /html\[data-language='en'\] \[lang='de'\]/);
+assert.match(styles, /site-preferences__option:has\(input:checked\)/);
+assert.match(styles, /cookie-banner\[data-scrolled='true'\]/);
+
+console.log('Localization and preference checks passed.');
