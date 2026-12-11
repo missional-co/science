@@ -32,6 +32,9 @@ export const readLanguageCookie = () => {
   return isLanguage(value) ? value : null;
 };
 
+export const readConsentCookie = () =>
+  readCookie(cookieNames.consent) === 'accepted' ? 'accepted' : null;
+
 export const saveThemeCookie = (theme) => {
   if (isTheme(theme)) writeCookie(cookieNames.theme, theme);
 };
@@ -78,7 +81,7 @@ const initializeCookieBanner = () => {
   const close = () => {
     banner.dataset.open = 'false';
   };
-  banner.dataset.open = readCookie(cookieNames.consent) === 'accepted' ? 'false' : 'true';
+  banner.dataset.open = readConsentCookie() === 'accepted' ? 'false' : 'true';
 
   banner.querySelector('#cookie-banner-accept')?.addEventListener('click', () => {
     writeCookie(cookieNames.consent, 'accepted');

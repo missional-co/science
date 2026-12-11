@@ -28,31 +28,40 @@
               Cookies sind kleine Einstellungen, die dein Browser für eine Website merkt. Hier
               speichern sie nur Sprache, Darstellung und deine Cookie-Auswahl.
             </p>
+            <p>
+              Sie werden in deinem Browser gesetzt, wenn du Sprache oder Darstellung auswählst oder
+              die Cookie-Auswahl speicherst. Beim Löschen werden Sprache und Darstellung
+              zurückgesetzt und die Auswahl erscheint wieder.
+            </p>
             <h2 id="cookie-table-title">Was wird gespeichert?</h2>
             <div class="cookie-information__table-wrap" tabindex="0">
               <table>
                 <thead>
                   <tr>
                     <th scope="col">Cookie</th>
-                    <th scope="col">Wofür?</th>
                     <th scope="col">Optionen</th>
+                    <th scope="col">Aktueller Status</th>
+                    <th scope="col">Warum nutzen wir es?</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row"><code>science-lab-theme</code></th>
-                    <td>Merkt helle oder dunkle Darstellung.</td>
                     <td>Hell oder Dunkel</td>
+                    <td data-cookie-status="theme">Wird geladen …</td>
+                    <td>Merkt helle oder dunkle Darstellung.</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>science-lab-language</code></th>
-                    <td>Merkt die gewählte Sprache.</td>
                     <td>Deutsch oder English</td>
+                    <td data-cookie-status="language">Wird geladen …</td>
+                    <td>Merkt die gewählte Sprache.</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>science-lab-cookie-consent</code></th>
-                    <td>Merkt, dass du die Einstellungen speichern möchtest.</td>
                     <td>Speichern oder alle Cookies löschen</td>
+                    <td data-cookie-status="consent">Wird geladen …</td>
+                    <td>Merkt, dass du die Einstellungen speichern möchtest.</td>
                   </tr>
                 </tbody>
               </table>
@@ -67,31 +76,40 @@
               Cookies are small settings your browser remembers for a website. Here, they only save
               your language, appearance, and cookie choice.
             </p>
+            <p>
+              They are set in your browser when you choose a language or appearance, or save your
+              cookie choice. Deleting them resets the language and appearance and shows the choice
+              again.
+            </p>
             <h2>What is saved?</h2>
             <div class="cookie-information__table-wrap" tabindex="0">
               <table>
                 <thead>
                   <tr>
                     <th scope="col">Cookie</th>
-                    <th scope="col">What is it for?</th>
                     <th scope="col">Choices</th>
+                    <th scope="col">Current status</th>
+                    <th scope="col">Why do we use it?</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <th scope="row"><code>science-lab-theme</code></th>
-                    <td>Remembers a light or dark appearance.</td>
                     <td>Light or Dark</td>
+                    <td data-cookie-status="theme">Loading …</td>
+                    <td>Remembers a light or dark appearance.</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>science-lab-language</code></th>
-                    <td>Remembers the selected language.</td>
                     <td>English or German</td>
+                    <td data-cookie-status="language">Loading …</td>
+                    <td>Remembers the selected language.</td>
                   </tr>
                   <tr>
                     <th scope="row"><code>science-lab-cookie-consent</code></th>
-                    <td>Remembers that you want to save preferences.</td>
                     <td>Remember or delete all cookies</td>
+                    <td data-cookie-status="consent">Loading …</td>
+                    <td>Remembers that you want to save preferences.</td>
                   </tr>
                 </tbody>
               </table>
@@ -111,6 +129,6 @@
         </nav>
       </footer>
     </div>
-    <script type="module" src="/src/scripts/main.js"></script>
+    <script type="module" src="/src/scripts/cookie.js"></script>
   </body>
 </html>
