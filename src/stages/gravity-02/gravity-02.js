@@ -6,6 +6,7 @@ const centralMassInput = document.getElementById('central-mass');
 const smallMassInput = document.getElementById('small-mass');
 const modelGInput = document.getElementById('model-g');
 const resetButton = document.getElementById('orbit-reset');
+const viewButton = document.getElementById('orbit-view');
 const status = document.getElementById('orbit-status');
 const forceOutput = document.getElementById('orbit-force');
 const controls = [
@@ -47,6 +48,7 @@ const mount = () => {
   let forceDirection = { x: -1, y: 0 };
   let frameCount = 0;
   let launchVelocity = { x: 0, y: -8 };
+  let view = 'top';
 
   const parameters = () => ({
     M: Number(centralMassInput.value),
@@ -173,8 +175,72 @@ const mount = () => {
     context.fill();
   };
 
+  const projectIsometric = (point, depth = 0) => ({
+    x: width / 2 + (point.x - width / 2) * 0.8 + (point.y - height / 2) * 0.34,
+    y: height / 2 + (point.y - height / 2) * 0.35 - (point.x - width / 2) * 0.16 + depth,
+  });
+
+  const drawIsometricSheet = (context) => {
+    context.fillStyle = '#17212b';
+    context.fillRect(0, 0, width, height);
+    context.strokeStyle = 'rgba(85, 184, 220, 0.72)';
+    context.lineWidth = 1;
+    for (let x = 0; x <= width; x += 32) {
+      context.beginPath();
+      for (let y = 0; y <= height; y += 16) {
+        const warped = warpedPoint(x, y);
+        const depth = Math.min(
+          42,
+          Math.max(
+            0,
+            Math.hypot(x - largeBody.position.x, y - largeBody.position.y) < 130
+              ? 38 - Math.hypot(x - largeBody.position.x, y - largeBody.position.y) * 0.28
+              : 0,
+          ),
+        );
+        const point = projectIsometric(warped, depth);
+        if (y === 0) context.moveTo(point.x, point.y);
+        else context.lineTo(point.x, point.y);
+      }
+      context.stroke();
+    }
+    for (let y = 0; y <= height; y += 32) {
+      context.beginPath();
+      for (let x = 0; x <= width; x += 16) {
+        const warped = warpedPoint(x, y);
+        const depth = Math.min(
+          42,
+          Math.max(
+            0,
+            Math.hypot(x - largeBody.position.x, y - largeBody.position.y) < 130
+              ? 38 - Math.hypot(x - largeBody.position.x, y - largeBody.position.y) * 0.28
+              : 0,
+          ),
+        );
+        const point = projectIsometric(warped, depth);
+        if (x === 0) context.moveTo(point.x, point.y);
+        else context.lineTo(point.x, point.y);
+      }
+      context.stroke();
+    }
+    for (const [body, radius, color] of [
+      [largeBody, centralRadius, '#0b6758'],
+      [smallBody, smallRadius, '#d25b38'],
+    ]) {
+      const point = projectIsometric(body.position, body === largeBody ? 42 : 6);
+      context.fillStyle = color;
+      context.beginPath();
+      context.ellipse(point.x, point.y, radius * 1.05, radius * 0.5, -0.2, 0, Math.PI * 2);
+      context.fill();
+    }
+  };
+
   const afterRender = () => {
     const context = render.context;
+    if (view === 'isometric') {
+      drawIsometricSheet(context);
+      return;
+    }
     context.save();
     context.globalCompositeOperation = 'destination-over';
     context.strokeStyle = 'rgba(80, 145, 137, 0.35)';
@@ -289,6 +355,16 @@ const mount = () => {
   Matter.Events.on(render, 'afterRender', afterRender);
   for (const [input] of controls) input.addEventListener('input', updateLabels, options);
   resetButton.addEventListener('click', resetAndLaunch, options);
+  viewButton.addEventListener(
+    'click',
+    () => {
+      view = view === 'top' ? 'isometric' : 'top';
+      viewButton.setAttribute('aria-pressed', String(view === 'isometric'));
+      viewButton.textContent =
+        view === 'isometric' ? 'Draufsicht / Top view' : 'Isometrische Ansicht / Isometric view';
+    },
+    options,
+  );
   canvas.addEventListener('pointerdown', beginDrag, options);
   canvas.addEventListener('pointermove', moveDrag, options);
   canvas.addEventListener('pointerup', endDrag, options);

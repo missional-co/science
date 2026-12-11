@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "momentum-lesson-update",
-  "branch": "task/momentum-lesson-update-pr",
+  "taskId": "gravity-isometric-view",
+  "branch": "task/gravity-isometric-view",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review and publish the Momentum lesson pull request",
+  "nextEntryPoint": "Publish the Gravity 2 isometric-view pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",
