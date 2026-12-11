@@ -37,6 +37,13 @@ assert.match(cookiePage, /science-lab-language/);
 assert.match(cookiePage, /science-lab-cookie-consent/);
 assert.match(cookiePage, /Cookies sind kleine Einstellungen/);
 assert.match(cookiePage, /Cookies are small settings/);
+assert.match(cookiePage, /Aktueller Status/);
+assert.match(cookiePage, /Current status/);
+assert.match(cookiePage, /Warum nutzen wir es/);
+assert.match(cookiePage, /Why do we use it/);
+assert.match(cookiePage, /data-cookie-status="theme"/);
+assert.match(cookiePage, /data-cookie-status="language"/);
+assert.match(cookiePage, /data-cookie-status="consent"/);
 
 execFileSync(process.execPath, ['scripts/generate-credits.mjs'], { stdio: 'inherit' });
 const creditsHtml = readFileSync('dist/credits.html', 'utf8');

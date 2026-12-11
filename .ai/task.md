@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: cookie-information-table
-- Branch: task/cookie-information-table-rebased
-- Goal: explain site cookies simply and list their uses and choices.
-- Scope: `cookie.html`, shared styles, privacy tests, `.ai/`.
+- ID: cookie-preference-status
+- Branch: task/cookie-preference-status
+- Goal: make the cookie table concise and useful by showing every cookie, its choices, live status, purpose, location, and removal effect.
+- Scope: cookie page, cookie-status module, preference helpers, focused tests, `.ai/`.
 - Status: ready for review
-- Done: bilingual explanation and three-cookie table added.
-- Checks: formatting, lint, tests, and production build passed.
-- Next: commit and push the rebased replacement branch, then open a replacement draft PR.
+- Done: expanded the bilingual table with choices, current live status, and purpose; added concise browser, deletion, and reset guidance.
+- Checks: formatting, lint, 10 tests, and production build passed.
+- Next: commit, push, and open a draft PR.

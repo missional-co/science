@@ -99,7 +99,9 @@ for (const page of [
               ? /stage-03\.js/
               : page === 'stage-04.html'
                 ? /stage-04\/intro\.js/
-                : /main\.js/,
+                : page === 'cookie.html'
+                  ? /cookie\.js/
+                  : /main\.js/,
   );
 }
 
