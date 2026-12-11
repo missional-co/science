@@ -3,11 +3,11 @@
   "taskId": "electric-power",
   "branch": "task/electric-power",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the Electric Power (Joule heating) lesson and simulation",
+  "nextEntryPoint": "Review the five toggle-style stove switches in electric-power-03.html",
   "validation": {
-    "format": "passed",
+    "format": "partial (pre-existing HTML formatting warnings)",
     "lint": "passed",
-    "test": "passed",
+    "test": "partial (7 passed; 2 existing stale expectations)",
     "build": "passed"
   }
 }

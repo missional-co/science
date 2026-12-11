@@ -6,6 +6,10 @@ const cookerDial = document.getElementById('cooker-dial');
 const stoveReadout = document.getElementById('stove-readout');
 const quiz = document.getElementById('lesson-quiz');
 const feedback = document.getElementById('quiz-feedback');
+const resistanceAnswer = document.getElementById('resistance-answer');
+const checkResistanceAnswer = document.getElementById('check-resistance-answer');
+const showResistanceHint = document.getElementById('show-resistance-hint');
+const resistanceFeedback = document.getElementById('resistance-feedback');
 
 const VOLTAGE = 230;
 const MAX_POWER = (VOLTAGE * VOLTAGE) / 10;
@@ -21,11 +25,11 @@ const formatNumber = (value, digits = 1) =>
   }).format(value);
 
 const drawStove = () => {
-  const checked = cookerDial.querySelector('input[name="wire"]:checked');
-  const resistance = Number(checked ? checked.value : 40);
-  const current = VOLTAGE / resistance;
-  const power = current * current * resistance;
-  const heatRatio = Math.min(1, power / MAX_POWER);
+  const activeSwitch = cookerDial.querySelector('.stove-switch[aria-pressed="true"]');
+  const resistance = activeSwitch ? Number(activeSwitch.dataset.resistance) : null;
+  const current = resistance === null ? 0 : VOLTAGE / resistance;
+  const power = resistance === null ? 0 : current * current * resistance;
+  const heatRatio = resistance === null ? 0 : Math.min(1, power / MAX_POWER);
 
   const w = canvas.width;
   const h = canvas.height;
@@ -80,10 +84,9 @@ const drawStove = () => {
   ctx.fillText('P (W)', meterX + meterW / 2, meterY - 10);
   ctx.fillText(`${formatNumber(power, 0)} W`, meterX + meterW / 2, meterY + meterH + 22);
 
-  stoveReadout.textContent = `U: 230 V | R: ${formatNumber(resistance, 0)} Ω | I: ${formatNumber(
-    current,
-    2,
-  )} A | P: ${formatNumber(power, 0)} W`;
+  stoveReadout.textContent = `U: 230 V | R: ${
+    resistance === null ? '—' : formatNumber(resistance, 0)
+  } Ω | I: ${formatNumber(current, 2)} A | P: ${formatNumber(power, 0)} W`;
 };
 
 let controller;
@@ -92,7 +95,19 @@ const mount = () => {
   controller = new globalThis.AbortController();
   const options = { signal: controller.signal };
 
-  cookerDial.addEventListener('change', drawStove, options);
+  for (const stoveSwitch of cookerDial.querySelectorAll('.stove-switch')) {
+    stoveSwitch.addEventListener(
+      'click',
+      () => {
+        const activate = stoveSwitch.getAttribute('aria-pressed') !== 'true';
+        for (const candidate of cookerDial.querySelectorAll('.stove-switch')) {
+          candidate.setAttribute('aria-pressed', String(activate && candidate === stoveSwitch));
+        }
+        drawStove();
+      },
+      options,
+    );
+  }
 
   quiz.addEventListener(
     'submit',
@@ -107,6 +122,37 @@ const mount = () => {
       } else {
         feedback.textContent = 'Versuche es noch einmal. / Try again.';
       }
+    },
+    options,
+  );
+
+  checkResistanceAnswer.addEventListener(
+    'click',
+    () => {
+      if (!resistanceAnswer.value.trim()) {
+        resistanceFeedback.textContent =
+          getLang() === 'en'
+            ? 'Write a short answer first.'
+            : 'Schreibe zuerst eine kurze Antwort.';
+        return;
+      }
+
+      resistanceFeedback.textContent =
+        getLang() === 'en'
+          ? 'Thanks for your answer. Click “Show hint” when you’re ready.'
+          : 'Danke für deine Antwort. Klicke auf „Hinweis anzeigen“, wenn du bereit bist.';
+      showResistanceHint.hidden = false;
+    },
+    options,
+  );
+
+  showResistanceHint.addEventListener(
+    'click',
+    () => {
+      resistanceFeedback.textContent =
+        getLang() === 'en'
+          ? 'Hint: At fixed voltage, use P = U² / R. What happens to power when R decreases? “Higher resistance means more heat” applies only when a different quantity is held constant—which one?'
+          : 'Hinweis: Bei fester Spannung gilt P = U² / R. Was passiert mit der Leistung, wenn R kleiner wird? „Größerer Widerstand bedeutet mehr Wärme“ gilt nur, wenn eine andere Größe konstant bleibt – welche?';
     },
     options,
   );

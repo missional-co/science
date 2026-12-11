@@ -53,16 +53,59 @@
               aria-label="Elektroherd-Heizdraht-Simulation / Electric stove heating wire simulation"
             ></canvas>
           </div>
-          <fieldset class="simulation-card__controls" id="cooker-dial">
+          <fieldset
+            class="simulation-card__controls simulation-card__controls--stove"
+            id="cooker-dial"
+          >
             <legend>
               <span lang="de">Herdregler (Widerstand R)</span> /
               <span lang="en">Cooker dial (Resistance R)</span>
             </legend>
-            <label><input type="radio" name="wire" value="160" /> 1 (160 Ω)</label>
-            <label><input type="radio" name="wire" value="80" /> 2 (80 Ω)</label>
-            <label><input type="radio" name="wire" value="40" checked /> 3 (40 Ω)</label>
-            <label><input type="radio" name="wire" value="20" /> 4 (20 Ω)</label>
-            <label><input type="radio" name="wire" value="10" /> 5 (10 Ω)</label>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="160"
+              aria-label="Stufe 1, 160 Ω / Setting 1, 160 Ω"
+              aria-pressed="false"
+            >
+              1
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="80"
+              aria-label="Stufe 2, 80 Ω / Setting 2, 80 Ω"
+              aria-pressed="false"
+            >
+              2
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="40"
+              aria-label="Stufe 3, 40 Ω / Setting 3, 40 Ω"
+              aria-pressed="true"
+            >
+              3
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="20"
+              aria-label="Stufe 4, 20 Ω / Setting 4, 20 Ω"
+              aria-pressed="false"
+            >
+              4
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="10"
+              aria-label="Stufe 5, 10 Ω / Setting 5, 10 Ω"
+              aria-pressed="false"
+            >
+              5
+            </button>
           </fieldset>
           <p class="lesson-result" aria-live="polite">
             <strong id="stove-readout">R: 40 Ω | I: 5,75 A | P: 1.322,5 W</strong>
@@ -78,8 +121,8 @@
                   Leistung P?</span
                 >
                 <span lang="en"
-                  >A current of I = 2 A flows through a heating wire with R = 5 Ω. What is the
-                  power P?</span
+                  >A current of I = 2 A flows through a heating wire with R = 5 Ω. What is the power
+                  P?</span
                 >
               </legend>
               <label><input type="radio" name="answer" value="a" /> 10 W</label>
@@ -88,6 +131,30 @@
             </fieldset>
             <button type="submit">Antwort prüfen / Check answer</button>
             <p id="quiz-feedback" role="status" aria-live="polite"></p>
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Bei konstanter Spannung: Warum wird der Heizdraht bei kleinerem Widerstand heller
+                  und heißer? Bedeutet ein größerer Widerstand immer mehr Wärme?</span
+                >
+                <span lang="en"
+                  >At a fixed voltage, why does a lower resistance make the heating wire brighter
+                  and hotter? Does higher resistance always mean more heat?</span
+                >
+              </legend>
+              <label for="resistance-answer">
+                <span lang="de">Notiere deine Erklärung.</span> /
+                <span lang="en">Write your explanation.</span>
+              </label>
+              <textarea id="resistance-answer" rows="2"></textarea>
+              <button id="check-resistance-answer" type="button">
+                Antwort absenden / Submit answer
+              </button>
+              <button id="show-resistance-hint" type="button" hidden>
+                Hinweis anzeigen / Show hint
+              </button>
+              <p id="resistance-feedback" role="status" aria-live="polite"></p>
+            </fieldset>
           </form>
         </section>
         <p><a href="/electric-power-02.html">Zurück: Simulation / Back: Simulation</a></p>
