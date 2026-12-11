@@ -101,6 +101,74 @@
         "V=IR"
       ]
     },
+    "ohms-law-02": {
+      "topic": "electricity",
+      "tags": [
+        "Ohmsches Gesetz",
+        "Ohm’s law",
+        "Simulation",
+        "Stromkreis",
+        "Circuit",
+        "Spannung",
+        "Voltage",
+        "Stromstärke",
+        "Current",
+        "Widerstand",
+        "Resistance"
+      ]
+    },
+    "ohms-law-03": {
+      "topic": "electricity",
+      "tags": [
+        "Ohmsches Gesetz",
+        "Ohm’s law",
+        "Rechner",
+        "Calculator",
+        "Test",
+        "Quiz",
+        "Widerstand",
+        "Resistance"
+      ]
+    },
+    "stage-05": {
+      "topic": "electricity",
+      "tags": [
+        "Elektrische Leistung",
+        "Electric power",
+        "Leistung",
+        "Power",
+        "Watt",
+        "P=UI",
+        "Joulesche Wärme",
+        "Joule heating"
+      ]
+    },
+    "electric-power-02": {
+      "topic": "electricity",
+      "tags": [
+        "Elektrische Leistung",
+        "Electric power",
+        "Simulation",
+        "Watt",
+        "Spannung",
+        "Voltage",
+        "Stromstärke",
+        "Current"
+      ]
+    },
+    "electric-power-03": {
+      "topic": "electricity",
+      "tags": [
+        "Elektrische Leistung",
+        "Electric power",
+        "Elektroherd",
+        "Electric stove",
+        "Joulesche Wärme",
+        "Joule heating",
+        "Test",
+        "Quiz"
+      ]
+    },
     "momentum-02": {
       "topic": "momentum",
       "tags": [

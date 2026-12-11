@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "taskId": "electric-power",
-  "branch": "task/electric-power",
+  "taskId": "homepage-card-search",
+  "branch": "task/homepage-card-search",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the five toggle-style stove switches in electric-power-03.html",
+  "nextEntryPoint": "Review unified homepage topic cards and refined fuzzy search in the draft pull request",
   "validation": {
-    "format": "partial (pre-existing HTML formatting warnings)",
+    "format": "partial (pre-existing HTML formatting warnings in electric-power-02.html and stage-05.html)",
     "lint": "passed",
-    "test": "partial (7 passed; 2 existing stale expectations)",
+    "test": "passed",
     "build": "passed"
   }
 }

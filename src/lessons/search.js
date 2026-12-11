@@ -11,7 +11,7 @@ export const searchLessons = (lessons, query, topic = 'all') => {
       { name: 'tags', weight: 2 },
       { name: 'topicName', weight: 1 },
     ],
-    threshold: 0.35,
+    threshold: 0.3,
     ignoreLocation: true,
     ignoreDiacritics: true,
     includeScore: true,
