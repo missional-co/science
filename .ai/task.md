@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: client-side-localization
-- Branch: task/client-side-localization
-- Goal: add build-injected bilingual controls and client-side preferences.
-- Scope: shared scripts, styles, locale JSON, page shells, tests, `.ai/`.
+- ID: momentum-wrecking-controls
+- Branch: task/momentum-wrecking-controls
+- Goal: improve the Momentum 2 pendulum controls and wall placement.
+- Scope: `momentum-02.html`, its stage module, styles, focused tests, `.ai/`.
 - Status: ready for review
-- Done: locale sources, pre-paint cookies, radio controls, cookie banner, and focused tests added.
+- Done: wall-height slider and pointer/touch drag-release support added.
 - Checks: formatting, lint, tests, and production build passed.
-- Next: commit, push, and open a draft PR.
+- Next: run full validation, then commit, push, and open a draft PR.
