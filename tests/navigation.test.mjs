@@ -39,6 +39,7 @@ assert.match(homeSource, /lesson-directory/);
 assert.match(homeSource, /lesson-topic/);
 assert.match(homeSource, /lesson-topic--module/);
 assert.match(homeSource, /3 Submodule/);
+assert.doesNotMatch(homeSource, /class="lesson-topic[^\"]*" data-topic="gravity" open/);
 assert.equal((homeSource.match(/lesson-topic__module-item/g) ?? []).length, 3);
 assert.match(homeSource, /lesson-card/);
 assert.match(homeSource, /class="lesson-card"/);

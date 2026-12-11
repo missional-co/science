@@ -628,6 +628,32 @@ button {
   margin: 0;
 }
 
+.lesson-note-card {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-left: 0.35rem solid var(--color-accent);
+  border-radius: var(--radius-2);
+  margin-top: var(--space-6);
+  max-width: 42rem;
+  padding: var(--space-4);
+}
+
+.lesson-note-card h2 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+.lesson-note-card__content {
+  display: grid;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.lesson-note-card__content p {
+  color: var(--color-muted);
+  margin: 0;
+}
+
 .cookie-information {
   display: grid;
   gap: var(--space-4);

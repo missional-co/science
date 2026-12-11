@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: cookie-preference-status
-- Branch: task/cookie-preference-status
-- Goal: make the cookie table concise and useful by showing every cookie, its choices, live status, purpose, location, and removal effect.
-- Scope: cookie page, cookie-status module, preference helpers, focused tests, `.ai/`.
+- ID: lesson-learning-sequence
+- Branch: task/lesson-learning-sequence
+- Goal: simplify the lesson directory and give lessons a uniform observe, try, explain, formalise, check sequence.
+- Scope: homepage, existing lesson pages, shared styles, focused tests, `.ai/`.
 - Status: ready for review
-- Done: expanded the bilingual table with choices, current live status, and purpose; added concise browser, deletion, and reset guidance.
+- Done: homepage topics start closed; orbit sheet analogy is a compact NASA-linked card; introductory electricity pages use examples before the formal model and use “Explore” navigation.
 - Checks: formatting, lint, 10 tests, and production build passed.
 - Next: commit, push, and open a draft PR.
