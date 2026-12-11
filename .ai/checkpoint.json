@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "cookie-preference-status",
-  "branch": "task/cookie-preference-status",
+  "taskId": "lesson-learning-sequence",
+  "branch": "task/lesson-learning-sequence",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the cookie table with live preference status in the draft pull request",
+  "nextEntryPoint": "Review the lesson sequence and homepage simplification in the draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",

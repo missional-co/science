@@ -15,6 +15,8 @@ assert.match(orbitPage, /id="orbit-reset"/);
 assert.match(orbitPage, /id="orbit-view"/);
 assert.match(orbitPage, /id="orbit-reset"[\s\S]*id="orbit-status"/);
 assert.match(orbitPage, /Tuchmodell \/ Sheet analogy/);
+assert.match(orbitPage, /class="lesson-note-card"/);
+assert.match(orbitPage, /NASA: sheet analogy/);
 assert.match(orbitScript, /engine\.world\.gravity\.y = 0/);
 assert.match(orbitScript, /Matter\.Events\.on\(engine, 'beforeUpdate'/);
 assert.match(orbitScript, /Matter\.Body\.applyForce/);
