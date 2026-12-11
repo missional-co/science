@@ -50,6 +50,7 @@ let rafId;
 let controller;
 let electrons = [];
 let returnElectrons = [];
+let topElectrons = [];
 let pipeWalls = [];
 let isDraggingPiston = false;
 
@@ -102,6 +103,11 @@ const spawnElectrons = (resistance) => {
       x: BATTERY_X + BATTERY_W / 2 + (i / RETURN_COUNT) * (BULB_X - (BATTERY_X + BATTERY_W / 2)),
     });
   }
+
+  topElectrons = [];
+  for (let i = 0; i < 6; i += 1) {
+    topElectrons.push({ t: i / 6 });
+  }
 };
 
 const drawBattery = (voltage, lang) => {
@@ -109,14 +115,29 @@ const drawBattery = (voltage, lang) => {
   const capX = BATTERY_X + BATTERY_W / 2;
   ctx.fillStyle = '#facc15';
   ctx.fillRect(BATTERY_X + 22, BATTERY_TOP - 16, BATTERY_W - 44, 16);
-  ctx.strokeStyle = '#cbd5e1';
-  ctx.lineWidth = 10;
+  ctx.strokeStyle = '#475569';
+  ctx.lineWidth = 14;
+  ctx.lineJoin = 'round';
   ctx.beginPath();
   ctx.moveTo(capX, BATTERY_TOP - 16);
   ctx.lineTo(capX, BATTERY_TOP - 32);
   ctx.lineTo(PIPE_LEFT + 2, BATTERY_TOP - 32);
   ctx.lineTo(PIPE_LEFT + 2, PIPE_BOTTOM_Y - 30);
   ctx.stroke();
+
+  ctx.strokeStyle = '#38bdf8';
+  ctx.lineWidth = 2;
+  ctx.stroke();
+
+  // Animated electrons along top connector
+  ctx.fillStyle = '#38bdf8';
+  const topY = BATTERY_TOP - 32;
+  for (const te of topElectrons) {
+    const x = capX + te.t * (PIPE_LEFT + 2 - capX);
+    ctx.beginPath();
+    ctx.arc(x, topY, 4.5, 0, Math.PI * 2);
+    ctx.fill();
+  }
 
   // Cylinder body
   const grad = ctx.createLinearGradient(BATTERY_X, 0, BATTERY_X + BATTERY_W, 0);
@@ -335,6 +356,10 @@ const step = () => {
     if (re.x < batCenterX) {
       re.x = BULB_X;
     }
+  }
+
+  for (const te of topElectrons) {
+    te.t = (te.t + targetVx * 0.008) % 1;
   }
 
   Engine.update(engine, 1000 / 60);
