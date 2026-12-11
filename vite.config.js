@@ -42,7 +42,7 @@ const preferenceControls = () => `
 const cookieBanner = () => `
   <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-banner-title" data-open="true">
     <button class="cookie-banner__reopen" id="cookie-banner-reopen" type="button">
-      <span lang="en">Cookie settings</span><span lang="de">Cookie-Einstellungen</span>
+      <span aria-hidden="true">🍪</span><span lang="en">Cookie settings</span><span lang="de">Cookie-Einstellungen</span>
     </button>
     <div class="cookie-banner__panel">
       <h2 id="cookie-banner-title"><span lang="en">${escaped(common.en.consent.title)}</span><span lang="de">${escaped(common.de.consent.title)}</span></h2>

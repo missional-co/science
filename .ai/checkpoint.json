@@ -3,7 +3,7 @@
   "taskId": "shared-navigation-styling",
   "branch": "task/shared-navigation-styling",
   "status": "ready-for-review",
-  "nextEntryPoint": "Push the shared navigation styling branch and open a draft pull request",
+  "nextEntryPoint": "Review the Gravity submodule layout in the existing draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",

@@ -434,10 +434,20 @@ button {
 }
 
 .lesson-topic__summary {
+  align-items: center;
   cursor: pointer;
+  display: flex;
   font-family: var(--font-display);
   font-size: 1.35rem;
+  justify-content: space-between;
   padding: var(--space-4) 0;
+}
+
+.lesson-topic__count {
+  color: var(--color-muted);
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 
 .lesson-topic__list {
@@ -446,6 +456,39 @@ button {
   list-style: none;
   margin: 0;
   padding: 0 0 var(--space-4);
+}
+
+.lesson-topic__list--module {
+  gap: var(--space-3);
+  padding-left: var(--space-6);
+  position: relative;
+}
+
+.lesson-topic__list--module::before {
+  background: var(--topic-color);
+  bottom: var(--space-6);
+  content: '';
+  left: 0.55rem;
+  position: absolute;
+  top: var(--space-3);
+  width: 0.1rem;
+}
+
+.lesson-topic__module-item {
+  position: relative;
+}
+
+.lesson-topic__module-item::before {
+  background: var(--color-surface);
+  border: 0.18rem solid var(--topic-color);
+  border-radius: 50%;
+  content: '';
+  height: 0.75rem;
+  left: calc(-1 * var(--space-6) + 0.18rem);
+  position: absolute;
+  top: 1.05rem;
+  width: 0.75rem;
+  z-index: 1;
 }
 
 .lesson-card {
@@ -618,22 +661,21 @@ button {
 }
 
 .cookie-banner {
-  bottom: 0;
+  bottom: var(--space-4);
   left: 50%;
   max-width: 42rem;
   position: fixed;
-  transform: translate(-50%, calc(100% - 2.75rem));
-  transition: transform 180ms ease-out;
+  transform: translateX(-50%);
   width: 90%;
   z-index: 900;
 }
 
-.cookie-banner[data-open='true'] {
-  transform: translate(-50%, 0);
+.cookie-banner[data-open='false'] .cookie-banner__panel {
+  display: none;
 }
 
-.cookie-banner[data-scrolled='true'][data-open='true'] {
-  transform: translate(-50%, calc(100% - 4.25rem));
+.cookie-banner[data-open='true'] .cookie-banner__reopen {
+  display: none;
 }
 
 .cookie-banner__panel {
@@ -682,12 +724,14 @@ button {
 }
 
 .cookie-banner__reopen {
+  align-items: center;
+  box-shadow: 0 0.3rem 1rem rgb(0 0 0 / 15%);
+  display: inline-flex;
   float: right;
-  margin-right: var(--space-3);
+  gap: var(--space-2);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cookie-banner,
   .site-navigation__panel {
     transition: none;
   }

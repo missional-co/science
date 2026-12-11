@@ -5,6 +5,6 @@
 - Goal: add consistent lesson actions and refine preference controls.
 - Scope: lesson pages, homepage directory, shared styles, localized shell, tests, `.ai/`.
 - Status: ready for review
-- Done: lesson action pattern, visible preference labels, cookie details link, and Stage 05 home card added.
+- Done: lesson action pattern, visible preference labels, fixed cookie-emoji control, Stage 05 home card, Gravity submodule sequence, and concise language-specific lesson titles added.
 - Checks: formatting, lint, tests, and production build passed.
-- Next: run full validation, then commit, push, and open a draft PR.
+- Next: commit and push the completed extension to the existing draft PR.
