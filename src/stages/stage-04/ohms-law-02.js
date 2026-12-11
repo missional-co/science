@@ -105,9 +105,18 @@ const spawnElectrons = (resistance) => {
 };
 
 const drawBattery = (voltage, lang) => {
-  // Positive terminal cap
+  // Positive terminal cap & top connector into pipe
+  const capX = BATTERY_X + BATTERY_W / 2;
   ctx.fillStyle = '#facc15';
   ctx.fillRect(BATTERY_X + 22, BATTERY_TOP - 16, BATTERY_W - 44, 16);
+  ctx.strokeStyle = '#cbd5e1';
+  ctx.lineWidth = 10;
+  ctx.beginPath();
+  ctx.moveTo(capX, BATTERY_TOP - 16);
+  ctx.lineTo(capX, BATTERY_TOP - 32);
+  ctx.lineTo(PIPE_LEFT + 2, BATTERY_TOP - 32);
+  ctx.lineTo(PIPE_LEFT + 2, PIPE_BOTTOM_Y - 30);
+  ctx.stroke();
 
   // Cylinder body
   const grad = ctx.createLinearGradient(BATTERY_X, 0, BATTERY_X + BATTERY_W, 0);
