@@ -185,12 +185,6 @@ const drawBulb = (current) => {
   ctx.lineWidth = 3;
   ctx.stroke();
 
-  // Show I flowing inside the bulb
-  ctx.fillStyle = brightness > 0.45 ? '#0f172a' : '#f8fafc';
-  ctx.font = 'bold 13px sans-serif';
-  ctx.textAlign = 'center';
-  ctx.fillText(`I = ${formatNumber(current, 2)} A`, BULB_X, BULB_Y + 5);
-
   // Bulb base
   ctx.fillStyle = '#64748b';
   ctx.fillRect(BULB_X - 18, BULB_Y + 42, 36, 22);
@@ -303,6 +297,12 @@ const drawScene = (voltage, resistance, current, lang) => {
     ctx.arc(e.position.x, e.position.y, 5, 0, Math.PI * 2);
     ctx.fill();
   }
+
+  // Show I flowing along the wire/pipe
+  ctx.fillStyle = '#38bdf8';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`I = ${formatNumber(current, 2)} A`, PISTON_X, PIPE_BOTTOM_Y + 24);
 };
 
 const step = () => {
