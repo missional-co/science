@@ -59,6 +59,14 @@ const selectRadio = (name, value) => {
   if (input) input.checked = true;
 };
 
+export const clearPreferenceCookies = () => {
+  Object.values(cookieNames).forEach(deleteCookie);
+  document.documentElement.removeAttribute('data-theme');
+  applyLanguage('de');
+  selectRadio('language', 'de');
+  selectRadio('theme', 'light');
+};
+
 const initializeCookieBanner = () => {
   const banner = document.querySelector('#cookie-banner');
   if (!banner || banner.dataset.bound === 'true') return;
@@ -79,11 +87,7 @@ const initializeCookieBanner = () => {
   banner.querySelector('#cookie-banner-close')?.addEventListener('click', close);
   banner.querySelector('#cookie-banner-reopen')?.addEventListener('click', open);
   banner.querySelector('#cookie-banner-delete')?.addEventListener('click', () => {
-    Object.values(cookieNames).forEach(deleteCookie);
-    document.documentElement.removeAttribute('data-theme');
-    applyLanguage('de');
-    selectRadio('language', 'de');
-    selectRadio('theme', 'light');
+    clearPreferenceCookies();
     open();
   });
 };

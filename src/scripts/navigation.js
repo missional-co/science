@@ -86,7 +86,11 @@ export const mountNavigation = () => {
   let previousShellAriaHidden = null;
 
   const getFocusableElements = () =>
-    [...panel.querySelectorAll('button:not([disabled]), a[href], summary, [tabindex]')].filter(
+    [
+      ...panel.querySelectorAll(
+        'button:not([disabled]), a[href], input:not([disabled]), summary, [tabindex]',
+      ),
+    ].filter(
       (element) =>
         element.getAttribute('tabindex') !== '-1' &&
         !element.closest('details:not([open]) .site-navigation__submenu'),
@@ -125,6 +129,7 @@ export const mountNavigation = () => {
   for (const item of navigationItems) {
     list.append(createNavigationItem(documentRef, item, currentPath, closeNavigation));
   }
+  const preferences = header.querySelector('.site-preferences');
 
   toggle.addEventListener('click', () => {
     previousFocusedElement = documentRef.activeElement;
@@ -160,7 +165,8 @@ export const mountNavigation = () => {
     }
   });
 
-  panel.append(close, list);
+  if (preferences) panel.append(close, preferences, list);
+  else panel.append(close, list);
   overlay.append(backdrop, panel);
   documentRef.body.append(overlay);
 };

@@ -5,6 +5,6 @@
 - Goal: add consistent lesson actions and refine preference controls.
 - Scope: lesson pages, homepage directory, shared styles, localized shell, tests, `.ai/`.
 - Status: ready for review
-- Done: lesson action pattern, visible preference labels, fixed cookie-emoji control, Stage 05 home card, Gravity submodule sequence, and concise language-specific lesson titles added.
-- Checks: formatting, lint, tests, and production build passed.
-- Next: commit and push the completed extension to the existing draft PR.
+- Done: lesson action pattern, Gravity submodule sequence, concise titles, a right-aligned cookie-emoji control, and navigation-panel preference controls. The Delete all cookies button has an automated interaction test.
+- Checks: `npm run format`, `npm run lint`, `npm test`, and `npm run build` passed.
+- Next: commit and push the placement update to the existing draft PR.

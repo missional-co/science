@@ -3,7 +3,7 @@
   "taskId": "shared-navigation-styling",
   "branch": "task/shared-navigation-styling",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the Gravity submodule layout in the existing draft pull request",
+  "nextEntryPoint": "Review the updated cookie placement and navigation controls in draft PR #26",
   "validation": {
     "format": "passed",
     "lint": "passed",

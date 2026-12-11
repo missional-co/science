@@ -3,6 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 
 const config = readFileSync('vite.config.js', 'utf8');
 const preferences = readFileSync('src/scripts/theme.js', 'utf8');
+const navigation = readFileSync('src/scripts/navigation.js', 'utf8');
 const styles = readFileSync('src/styles/main.scss', 'utf8');
 const stage05 = readFileSync('stage-05.html', 'utf8');
 const pages = [
@@ -38,6 +39,8 @@ assert.match(config, /cookie-banner/);
 assert.match(config, /cookie-banner__details/);
 assert.match(config, /🍪/);
 assert.match(config, /site-preferences__option-label/);
+assert.match(navigation, /panel\.append\(close, preferences, list\)/);
+assert.match(navigation, /input:not\(\[disabled\]\)/);
 assert.match(config, /science-lab-language/);
 assert.match(preferences, /science-lab-language/);
 assert.match(preferences, /science-lab-cookie-consent/);
@@ -48,6 +51,7 @@ assert.match(styles, /site-preferences__option:has\(input:checked\)/);
 assert.match(styles, /cookie-banner\[data-open='false'\] .cookie-banner__panel/);
 assert.match(styles, /\.lesson-actions/);
 assert.match(styles, /width: 90%/);
+assert.match(styles, /right: var\(--space-4\)/);
 assert.match(stage05, /<span lang="de">Elektrische Leistung<\/span>/);
 assert.match(stage05, /<span lang="en">Electric power<\/span>/);
 assert.doesNotMatch(stage05, /Joule’sche Wärme\) \/ Electric power/);
