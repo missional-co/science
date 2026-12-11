@@ -15,7 +15,6 @@ const readoutResistance = document.getElementById('readout-resistance');
 
 const W = canvas.width;
 const H = canvas.height;
-const ELECTRON_COUNT = 55;
 const RETURN_COUNT = 22;
 
 const BATTERY_X = 70;
@@ -80,11 +79,12 @@ const rebuildPipeWalls = (resistance) => {
   World.add(engine.world, pipeWalls);
 };
 
-const spawnElectrons = (resistance) => {
-  electrons = [];
+const syncElectrons = (voltage, resistance) => {
+  const targetCount = voltage * 10;
   const topY = getPipeTopY(resistance);
   const pipeH = PIPE_BOTTOM_Y - topY;
-  for (let i = 0; i < ELECTRON_COUNT; i += 1) {
+
+  while (electrons.length < targetCount) {
     const x = PIPE_LEFT + 12 + Math.random() * (PIPE_RIGHT - PIPE_LEFT - 24);
     const y = topY + 10 + Math.random() * Math.max(8, pipeH - 20);
     const e = Bodies.circle(x, y, 5, {
@@ -93,8 +93,18 @@ const spawnElectrons = (resistance) => {
       frictionAir: 0.02,
     });
     electrons.push(e);
+    World.add(engine.world, e);
   }
-  World.add(engine.world, electrons);
+
+  while (electrons.length > targetCount) {
+    const removed = electrons.pop();
+    World.remove(engine.world, removed);
+  }
+};
+
+const spawnElectrons = (voltage, resistance) => {
+  electrons = [];
+  syncElectrons(voltage, resistance);
 
   returnElectrons = [];
   for (let i = 0; i < RETURN_COUNT; i += 1) {
@@ -309,6 +319,7 @@ const step = () => {
   const lang = getLang();
   const voltage = Number(voltageSlider.value);
   const resistance = Number(resistanceSlider.value);
+  syncElectrons(voltage, resistance);
   const current = voltage / resistance;
   const targetVx = 0.6 + current * 0.9;
   const topY = getPipeTopY(resistance);
@@ -364,9 +375,10 @@ const mount = () => {
   const options = { signal: controller.signal };
 
   engine = Engine.create({ gravity: { x: 0, y: 0 } });
+  const initialV = Number(voltageSlider.value);
   const initialR = Number(resistanceSlider.value);
   rebuildPipeWalls(initialR);
-  spawnElectrons(initialR);
+  spawnElectrons(initialV, initialR);
 
   resistanceSlider.addEventListener(
     'input',
