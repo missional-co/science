@@ -33,8 +33,8 @@ assert.ok(contrast(darkAccent, darkSurface) >= 4.5);
 
 assert.match(colors, /color-dark-accent-deep/);
 assert.match(theme, /color-dark-accent-deep/);
-assert.match(stageHtml, /id="theme-toggle"/);
-assert.match(stageEntry, /initializeThemeToggle/);
+assert.doesNotMatch(stageHtml, /id="theme-toggle"/);
+assert.match(stageEntry, /scripts\/main\.js/);
 assert.match(creditsGenerator, /assetsDir/);
 assert.match(creditsGenerator, /site-main/);
 assert.match(styleguide, /#17212b/);

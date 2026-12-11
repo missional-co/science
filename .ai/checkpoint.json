@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "gravity-distance-control",
-  "branch": "task/gravity-distance-control",
+  "taskId": "client-side-localization",
+  "branch": "task/client-side-localization",
   "status": "ready-for-review",
-  "nextEntryPoint": "Publish the Gravity 2 distance-control pull request",
+  "nextEntryPoint": "Push the localization branch and open a draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",

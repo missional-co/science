@@ -1,0 +1,38 @@
+{
+  "en": {
+    "preferences": {
+      "label": "Display preferences",
+      "language": "Language",
+      "theme": "Appearance",
+      "english": "English",
+      "german": "German",
+      "light": "Light",
+      "dark": "Dark"
+    },
+    "consent": {
+      "title": "Your preferences",
+      "text": "This site can remember your language and appearance on this device.",
+      "accept": "Remember preferences",
+      "delete": "Delete all cookies",
+      "dismiss": "Close preferences"
+    }
+  },
+  "de": {
+    "preferences": {
+      "label": "Anzeige-Einstellungen",
+      "language": "Sprache",
+      "theme": "Darstellung",
+      "english": "Englisch",
+      "german": "Deutsch",
+      "light": "Hell",
+      "dark": "Dunkel"
+    },
+    "consent": {
+      "title": "Deine Einstellungen",
+      "text": "Diese Website kann Sprache und Darstellung auf diesem Gerät speichern.",
+      "accept": "Einstellungen speichern",
+      "delete": "Alle Cookies löschen",
+      "dismiss": "Einstellungen schließen"
+    }
+  }
+}
