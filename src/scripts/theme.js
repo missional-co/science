@@ -86,13 +86,6 @@ const initializeCookieBanner = () => {
     selectRadio('theme', 'light');
     open();
   });
-  window.addEventListener(
-    'scroll',
-    () => {
-      banner.dataset.scrolled = String(window.scrollY > 8);
-    },
-    { passive: true },
-  );
 };
 
 export const initializePreferences = () => {
