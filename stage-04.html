@@ -53,49 +53,6 @@
             V.
           </p>
         </section>
-        <section class="simulation-card" aria-labelledby="activity-title">
-          <div class="simulation-card__header">
-            <div>
-              <p class="welcome-card__label">Experiment / Experiment</p>
-              <h2 class="simulation-card__title" id="activity-title">
-                Selbst ausprobieren / Try it yourself
-              </h2>
-              <p lang="de">Ändere Stromstärke und Widerstand eines idealen ohmschen Leiters.</p>
-              <p lang="en">Change the current and resistance of an ideal ohmic conductor.</p>
-            </div>
-          </div>
-          <div class="simulation-card__controls">
-            <label class="simulation-card__control" for="resistance"
-              >Widerstand / Resistance: <output id="resistance-value" for="resistance"></output> Ω
-              <input id="resistance" type="range" min="1" max="20" step="1" value="4" />
-            </label>
-            <label class="simulation-card__control" for="current"
-              >Stromstärke / Current: <output id="current-value" for="current"></output> A
-              <input id="current" type="range" min="0" max="5" step="0.5" value="2" />
-            </label>
-          </div>
-          <p class="lesson-result">
-            Spannung U / Voltage V: <output id="calculated-result" aria-live="polite"></output>
-          </p>
-        </section>
-        <section class="lesson-quiz" aria-labelledby="quiz-title">
-          <h2 id="quiz-title">Kurztest / Quick check</h2>
-          <form id="lesson-quiz">
-            <fieldset>
-              <legend>
-                <span lang="de"
-                  >Ein ohmscher Widerstand hat 3 Ω. Bei 2 A: Wie groß ist die Spannung U?</span
-                >
-                <span lang="en">An ohmic resistor is 3 Ω. At 2 A, what is the voltage?</span>
-              </legend>
-              <label><input type="radio" name="answer" value="a" /> 1,5 V / 1.5 V</label>
-              <label><input type="radio" name="answer" value="b" /> 5 V</label>
-              <label><input type="radio" name="answer" value="c" /> 6 V</label>
-            </fieldset>
-            <button type="submit">Antwort prüfen / Check answer</button>
-            <p id="quiz-feedback" role="status" aria-live="polite"></p>
-          </form>
-        </section>
         <p>
           Quelle / Source:
           <a
@@ -103,6 +60,7 @@
             >LEIFIphysik: Ohmsches Gesetz</a
           >
         </p>
+        <p><a href="/ohms-law-02.html">Weiter: Simulation / Next: Simulation</a></p>
         <p><a href="/">Zur Startseite / Back home</a></p>
       </main>
       <footer class="site-footer">
@@ -113,6 +71,6 @@
         </nav>
       </footer>
     </div>
-    <script type="module" src="/src/stages/stage-04/stage-04.js"></script>
+    <script type="module" src="/src/stages/stage-04/intro.js"></script>
   </body>
 </html>

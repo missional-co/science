@@ -45,8 +45,22 @@ export const stageManifest = Object.freeze({
     id: 'stage-04',
     title: 'Ohmsches Gesetz / Ohm’s law',
     page: '/stage-04.html',
+    entry: '/src/stages/stage-04/intro.js',
+    next: Object.freeze(['ohms-law-02']),
+  }),
+  'ohms-law-02': Object.freeze({
+    id: 'ohms-law-02',
+    title: 'Ohmsches Gesetz: Simulation / Ohm’s law: Simulation',
+    page: '/ohms-law-02.html',
+    entry: '/src/stages/stage-04/ohms-law-02.js',
+    next: Object.freeze(['ohms-law-03']),
+  }),
+  'ohms-law-03': Object.freeze({
+    id: 'ohms-law-03',
+    title: 'Ohmsches Gesetz: Rechner & Test / Ohm’s law: Calculator & Quiz',
+    page: '/ohms-law-03.html',
     entry: '/src/stages/stage-04/stage-04.js',
-    next: Object.freeze([]),
+    next: Object.freeze(['stage-04']),
   }),
 });
 

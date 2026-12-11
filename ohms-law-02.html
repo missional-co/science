@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Interaktive Matter.js-Simulation zum Ohmschen Gesetz. / Interactive Matter.js simulation of Ohm’s law."
+    />
+    <title>Ohmsches Gesetz: Simulation / Ohm’s law: Simulation | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Lektion 04.2 / Lesson 04.2</p>
+          <h1 class="intro__title" id="stage-title">
+            Ohmsches Gesetz: Simulation / Ohm’s law: Simulation
+          </h1>
+          <p class="intro__lead" lang="de">
+            Beobachte, wie Spannung (Höhe der Batterie) und Widerstand (Rohrbreite) den
+            Elektronenfluss (Stromstärke) im geschlossenen Kreislauf steuern.
+          </p>
+          <p class="intro__lead" lang="en">
+            Watch how voltage (battery height) and resistance (pipe width) control electron flow
+            (current) in a closed loop.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="sim-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Simulation / Simulation</p>
+              <h2 class="simulation-card__title" id="sim-title">
+                Geschlossener Stromkreis / Closed-Loop Circuit (V = I · R)
+              </h2>
+            </div>
+          </div>
+          <div class="simulation-card__canvas-wrap">
+            <canvas
+              id="ohms-canvas"
+              class="simulation-card__canvas"
+              width="760"
+              height="520"
+              aria-label="Interaktive Simulation des Ohmschen Gesetzes / Interactive Ohm’s law simulation"
+            ></canvas>
+          </div>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control" for="voltage-slider">
+              <span lang="de">Spannung U (Batteriehöhe)</span> /
+              <span lang="en">Voltage V (Battery height)</span>:
+              <output id="voltage-slider-value" for="voltage-slider">6</output> V
+              <input id="voltage-slider" type="range" min="1" max="12" step="1" value="6" />
+            </label>
+            <label class="simulation-card__control" for="resistance-slider">
+              <span lang="de">Widerstand R (Rohrbreite)</span> /
+              <span lang="en">Resistance R (Pipe width)</span>:
+              <output id="resistance-slider-value" for="resistance-slider">4</output> Ω
+              <input id="resistance-slider" type="range" min="1" max="10" step="1" value="4" />
+            </label>
+          </div>
+          <div class="simulation-card__readouts" aria-live="polite">
+            <p class="lesson-result">
+              <span style="color: #d97706">U / V: <strong id="readout-voltage">6,0 V</strong></span>
+              &nbsp;|&nbsp;
+              <span style="color: #0284c7">I: <strong id="readout-current">1,50 A</strong></span>
+              &nbsp;|&nbsp;
+              <span style="color: #dc2626">R: <strong id="readout-resistance">4,0 Ω</strong></span>
+            </p>
+          </div>
+        </section>
+        <p><a href="/ohms-law-03.html">Weiter: Rechner &amp; Test / Next: Calculator &amp; Quiz</a></p>
+        <p><a href="/stage-04.html">Zurück: Erklärung / Back: Explanation</a></p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/stage-04/ohms-law-02.js"></script>
+  </body>
+</html>
