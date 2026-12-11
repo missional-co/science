@@ -372,7 +372,7 @@ const step = () => {
   readoutResistance.textContent = `R: ${formatNumber(resistance)} Ω`;
   readoutCurrent.textContent = `I: ${formatNumber(current, 2)} A`;
 
-  rafId = requestAnimationFrame(step);
+  rafId = globalThis.requestAnimationFrame(step);
 };
 
 const getCanvasPos = (event) => {
@@ -451,14 +451,14 @@ const mount = () => {
   window.addEventListener(
     'pagehide',
     () => {
-      cancelAnimationFrame(rafId);
+      globalThis.cancelAnimationFrame(rafId);
       controller.abort();
       controller = undefined;
     },
     options,
   );
 
-  rafId = requestAnimationFrame(step);
+  rafId = globalThis.requestAnimationFrame(step);
 };
 
 window.addEventListener('pageshow', (event) => {
