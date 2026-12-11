@@ -2,12 +2,13 @@ import '../../scripts/main.js';
 
 const canvas = document.getElementById('stove-canvas');
 const ctx = canvas.getContext('2d');
-const wireSelect = document.getElementById('wire-select');
+const cookerDial = document.getElementById('cooker-dial');
 const stoveReadout = document.getElementById('stove-readout');
 const quiz = document.getElementById('lesson-quiz');
 const feedback = document.getElementById('quiz-feedback');
 
-const VOLTAGE = 12;
+const VOLTAGE = 230;
+const MAX_POWER = (VOLTAGE * VOLTAGE) / 10;
 
 const getLang = () =>
   document.documentElement.dataset.language ||
@@ -20,10 +21,11 @@ const formatNumber = (value, digits = 1) =>
   }).format(value);
 
 const drawStove = () => {
-  const resistance = Number(wireSelect.value);
+  const checked = cookerDial.querySelector('input[name="wire"]:checked');
+  const resistance = Number(checked ? checked.value : 40);
   const current = VOLTAGE / resistance;
   const power = current * current * resistance;
-  const heatRatio = Math.min(1, power / 144);
+  const heatRatio = Math.min(1, power / MAX_POWER);
 
   const w = canvas.width;
   const h = canvas.height;
@@ -31,8 +33,8 @@ const drawStove = () => {
   ctx.fillStyle = '#0f172a';
   ctx.fillRect(0, 0, w, h);
 
-  // Stove burner plate
-  const cx = w / 2;
+  // Stove burner plate on left-center
+  const cx = 290;
   const cy = h / 2;
   const glow = ctx.createRadialGradient(cx, cy, 12, cx, cy, 120);
   glow.addColorStop(0, `rgba(251, 146, 60, ${0.2 + heatRatio * 0.75})`);
@@ -57,10 +59,31 @@ const drawStove = () => {
   }
   ctx.stroke();
 
-  stoveReadout.textContent = `R: ${formatNumber(resistance, 0)} Ω | I: ${formatNumber(
+  // Power meter on right
+  const meterX = 560;
+  const meterY = 36;
+  const meterW = 34;
+  const meterH = 180;
+  ctx.fillStyle = '#1e293b';
+  ctx.fillRect(meterX, meterY, meterW, meterH);
+  ctx.strokeStyle = '#94a3b8';
+  ctx.lineWidth = 2;
+  ctx.strokeRect(meterX, meterY, meterW, meterH);
+
+  const fillH = heatRatio * meterH;
+  ctx.fillStyle = heatRatio > 0.6 ? '#ef4444' : '#f97316';
+  ctx.fillRect(meterX + 2, meterY + meterH - fillH, meterW - 4, fillH);
+
+  ctx.fillStyle = '#f8fafc';
+  ctx.font = 'bold 13px sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText('P (W)', meterX + meterW / 2, meterY - 10);
+  ctx.fillText(`${formatNumber(power, 0)} W`, meterX + meterW / 2, meterY + meterH + 22);
+
+  stoveReadout.textContent = `U: 230 V | R: ${formatNumber(resistance, 0)} Ω | I: ${formatNumber(
     current,
     2,
-  )} A | P: ${formatNumber(power, 1)} W`;
+  )} A | P: ${formatNumber(power, 0)} W`;
 };
 
 let controller;
@@ -69,7 +92,7 @@ const mount = () => {
   controller = new globalThis.AbortController();
   const options = { signal: controller.signal };
 
-  wireSelect.addEventListener('change', drawStove, options);
+  cookerDial.addEventListener('change', drawStove, options);
 
   quiz.addEventListener(
     'submit',

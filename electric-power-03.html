@@ -40,7 +40,7 @@
             <div>
               <p class="welcome-card__label">Simulation / Simulation</p>
               <h2 class="simulation-card__title" id="stove-title">
-                5 Heizdrähte / 5 Heating Wires (U = 12 V / V = 12 V)
+                5 Heizstufen / 5 Heat Settings (230 V)
               </h2>
             </div>
           </div>
@@ -53,20 +53,19 @@
               aria-label="Elektroherd-Heizdraht-Simulation / Electric stove heating wire simulation"
             ></canvas>
           </div>
-          <div class="simulation-card__controls">
-            <label class="simulation-card__control" for="wire-select">
-              <span lang="de">Heizdraht wählen</span> / <span lang="en">Choose heating wire</span>:
-              <select id="wire-select">
-                <option value="1">Draht 1 / Wire 1 (1 Ω — sehr heiß / very hot)</option>
-                <option value="2">Draht 2 / Wire 2 (2 Ω)</option>
-                <option value="4" selected>Draht 3 / Wire 3 (4 Ω)</option>
-                <option value="8">Draht 4 / Wire 4 (8 Ω)</option>
-                <option value="16">Draht 5 / Wire 5 (16 Ω — mild / low heat)</option>
-              </select>
-            </label>
-          </div>
+          <fieldset class="simulation-card__controls" id="cooker-dial">
+            <legend>
+              <span lang="de">Herdregler (Widerstand R)</span> /
+              <span lang="en">Cooker dial (Resistance R)</span>
+            </legend>
+            <label><input type="radio" name="wire" value="160" /> 1 (160 Ω)</label>
+            <label><input type="radio" name="wire" value="80" /> 2 (80 Ω)</label>
+            <label><input type="radio" name="wire" value="40" checked /> 3 (40 Ω)</label>
+            <label><input type="radio" name="wire" value="20" /> 4 (20 Ω)</label>
+            <label><input type="radio" name="wire" value="10" /> 5 (10 Ω)</label>
+          </fieldset>
           <p class="lesson-result" aria-live="polite">
-            <strong id="stove-readout">R: 4 Ω | I: 3,00 A | P: 36,0 W</strong>
+            <strong id="stove-readout">R: 40 Ω | I: 5,75 A | P: 1.322,5 W</strong>
           </p>
         </section>
         <section class="lesson-quiz" aria-labelledby="quiz-title">
