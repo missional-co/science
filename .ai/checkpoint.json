@@ -2,12 +2,12 @@
   "schemaVersion": 1,
   "taskId": "momentum-lesson-update",
   "branch": "task/momentum-lesson-update-pr",
-  "status": "in-progress",
-  "nextEntryPoint": "Implement the three sequential Momentum pages",
+  "status": "ready-for-review",
+  "nextEntryPoint": "Review and publish the Momentum lesson pull request",
   "validation": {
-    "format": "pending",
-    "lint": "pending",
-    "test": "pending",
-    "build": "pending"
+    "format": "passed",
+    "lint": "passed",
+    "test": "passed",
+    "build": "passed"
   }
 }
