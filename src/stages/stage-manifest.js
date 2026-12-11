@@ -57,7 +57,7 @@ export const stageManifest = Object.freeze({
   }),
   'ohms-law-03': Object.freeze({
     id: 'ohms-law-03',
-    title: 'Ohmsches Gesetz: Rechner & Test / Ohm’s law: Calculator & Quiz',
+    title: 'Rechner & Test / Calculator & Quiz',
     page: '/ohms-law-03.html',
     entry: '/src/stages/stage-04/stage-04.js',
     next: Object.freeze(['stage-04']),
