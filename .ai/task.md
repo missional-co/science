@@ -6,5 +6,5 @@
 - Scope: homepage card/search styling, search matching, focused tests, `.ai/`.
 - Status: ready for review
 - Done: unified the three topic modules; added Electric Power to the homepage; completed tags for all published stages; refined fuzzy matching; repaired stale stage-04/stage-05 checks.
-- Checks: lint, 9 tests, and production build passed. The full formatting check has two pre-existing warnings in unrelated Stage 05 HTML files.
+- Checks: formatting, lint, 9 tests, and production build passed.
 - Next: commit, push, and open a draft PR.
