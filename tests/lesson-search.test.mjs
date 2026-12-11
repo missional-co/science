@@ -21,10 +21,17 @@ assert.deepEqual(ids('ohms law electricity resistance'), ['stage-04']);
 assert.deepEqual(ids('Widerstand'), ['stage-04']);
 assert.deepEqual(ids('momentm'), ['momentum-02', 'momentum-03', 'stage-03']);
 assert.deepEqual(ids('gravitational force'), ['stage-02']);
-assert.deepEqual(ids('', 'electricity'), ['stage-04']);
+assert.deepEqual([...ids('', 'electricity')].sort(), [
+  'electric-power-02',
+  'electric-power-03',
+  'ohms-law-02',
+  'ohms-law-03',
+  'stage-04',
+  'stage-05',
+]);
 assert.deepEqual(ids('momentum', 'electricity'), []);
 assert.deepEqual(ids('zzzzzzzz'), []);
 
 const home = readFileSync('index.html', 'utf8');
-assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 5);
+assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 6);
 assert.equal((home.match(/<script\b/g) ?? []).length, 1);

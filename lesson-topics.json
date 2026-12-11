@@ -101,6 +101,35 @@
         "V=IR"
       ]
     },
+    "stage-05": {
+      "topic": "electricity",
+      "tags": [
+        "Elektrische Leistung",
+        "Electric power",
+        "Joulesche Wärme",
+        "Joule heating",
+        "Watt",
+        "Leistung",
+        "Power",
+        "P=I²R"
+      ]
+    },
+    "ohms-law-02": {
+      "topic": "electricity",
+      "tags": ["Ohm simulation", "Voltage control", "Current control", "Stromkreis"]
+    },
+    "ohms-law-03": {
+      "topic": "electricity",
+      "tags": ["Ohm calculator", "Voltage quiz", "Spannung Test"]
+    },
+    "electric-power-02": {
+      "topic": "electricity",
+      "tags": ["Power simulation", "Joule heat model", "Leistung Simulation"]
+    },
+    "electric-power-03": {
+      "topic": "electricity",
+      "tags": ["Electric stove", "Power quiz", "Elektroherd Test"]
+    },
     "momentum-02": {
       "topic": "momentum",
       "tags": [

@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: momentum-wrecking-controls
-- Branch: task/momentum-wrecking-controls
-- Goal: improve the Momentum 2 pendulum controls and wall placement.
-- Scope: `momentum-02.html`, its stage module, styles, focused tests, `.ai/`.
+- ID: shared-navigation-styling
+- Branch: task/shared-navigation-styling
+- Goal: add consistent lesson actions and refine preference controls.
+- Scope: lesson pages, homepage directory, shared styles, localized shell, tests, `.ai/`.
 - Status: ready for review
-- Done: wall-height slider and pointer/touch drag-release support added.
+- Done: lesson action pattern, visible preference labels, cookie details link, and Stage 05 home card added.
 - Checks: formatting, lint, tests, and production build passed.
 - Next: run full validation, then commit, push, and open a draft PR.

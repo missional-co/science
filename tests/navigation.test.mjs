@@ -16,7 +16,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   navigation[1].items.slice(1).map((item) => item.href),
-  ['/stage-03.html', '/stage-04.html'],
+  ['/stage-03.html', '/stage-04.html', '/stage-05.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
@@ -44,6 +44,7 @@ assert.match(homeSource, /href="\/stage-02\.html"/);
 assert.match(homeSource, /href="\/gravity-02\.html"/);
 assert.match(homeSource, /href="\/stage-03\.html"/);
 assert.match(homeSource, /href="\/stage-04\.html"/);
+assert.match(homeSource, /href="\/stage-05\.html"/);
 assert.deepEqual(
   [
     ...homeSource.matchAll(
@@ -56,9 +57,30 @@ assert.deepEqual(
     ['stage-02', '/stage-02.html'],
     ['stage-03', '/stage-03.html'],
     ['stage-04', '/stage-04.html'],
+    ['stage-05', '/stage-05.html'],
   ],
 );
-for (const lesson of ['stage-02.html', 'stage-03.html', 'stage-04.html']) {
+
+for (const page of [
+  'stage-01.html',
+  'gravity-02.html',
+  'stage-02.html',
+  'stage-03.html',
+  'momentum-02.html',
+  'momentum-03.html',
+  'stage-04.html',
+  'ohms-law-02.html',
+  'ohms-law-03.html',
+  'stage-05.html',
+  'electric-power-02.html',
+  'electric-power-03.html',
+]) {
+  const source = readFileSync(page, 'utf8');
+  assert.match(source, /class="lesson-actions"/);
+  assert.match(source, /lesson-actions__home/);
+  assert.match(source, /lesson-actions__next/);
+}
+for (const lesson of ['stage-02.html', 'stage-03.html', 'ohms-law-03.html']) {
   const source = readFileSync(lesson, 'utf8');
   assert.equal((source.match(/<script\b/g) ?? []).length, 1);
   assert.equal((source.match(/<form id="lesson-quiz"/g) ?? []).length, 1);
@@ -93,7 +115,7 @@ for (const page of [
             : page === 'stage-03.html'
               ? /stage-03\.js/
               : page === 'stage-04.html'
-                ? /stage-04\.js/
+                ? /stage-04\/intro\.js/
                 : /main\.js/,
   );
 }
