@@ -19,22 +19,22 @@ const preferenceControls = () => `
       <legend><span lang="en">${escaped(common.en.preferences.language)}</span><span lang="de">${escaped(common.de.preferences.language)}</span></legend>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.english)}">
         <input type="radio" name="language" value="en" />
-        <span aria-hidden="true">🇬🇧</span><span class="visually-hidden" lang="en">${escaped(common.en.preferences.english)}</span>
+        <span aria-hidden="true">🇬🇧</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.english)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.english)}</span>
       </label>
       <label class="site-preferences__option" title="${escaped(common.de.preferences.german)}">
         <input type="radio" name="language" value="de" />
-        <span aria-hidden="true">🇩🇪</span><span class="visually-hidden" lang="de">${escaped(common.de.preferences.german)}</span>
+        <span aria-hidden="true">🇩🇪</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.german)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.german)}</span>
       </label>
     </fieldset>
     <fieldset class="site-preferences__group">
       <legend><span lang="en">${escaped(common.en.preferences.theme)}</span><span lang="de">${escaped(common.de.preferences.theme)}</span></legend>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.light)}">
         <input type="radio" name="theme" value="light" />
-        <span aria-hidden="true">☀️</span><span class="visually-hidden" lang="en">${escaped(common.en.preferences.light)}</span>
+        <span aria-hidden="true">☀️</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.light)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.light)}</span>
       </label>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.dark)}">
         <input type="radio" name="theme" value="dark" />
-        <span aria-hidden="true">🌙</span><span class="visually-hidden" lang="en">${escaped(common.en.preferences.dark)}</span>
+        <span aria-hidden="true">🌙</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.dark)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.dark)}</span>
       </label>
     </fieldset>
   </form>`;
@@ -47,6 +47,7 @@ const cookieBanner = () => `
     <div class="cookie-banner__panel">
       <h2 id="cookie-banner-title"><span lang="en">${escaped(common.en.consent.title)}</span><span lang="de">${escaped(common.de.consent.title)}</span></h2>
       <p><span lang="en">${escaped(common.en.consent.text)}</span><span lang="de">${escaped(common.de.consent.text)}</span></p>
+      <p class="cookie-banner__details"><a href="/cookie.html"><span lang="en">${escaped(common.en.consent.details)}</span><span lang="de">${escaped(common.de.consent.details)}</span></a></p>
       <div class="cookie-banner__actions">
         <button id="cookie-banner-accept" type="button"><span lang="en">${escaped(common.en.consent.accept)}</span><span lang="de">${escaped(common.de.consent.accept)}</span></button>
         <button id="cookie-banner-delete" type="button"><span lang="en">${escaped(common.en.consent.delete)}</span><span lang="de">${escaped(common.de.consent.delete)}</span></button>

@@ -105,7 +105,8 @@ button {
 .site-preferences {
   align-items: center;
   display: flex;
-  gap: var(--space-2);
+  flex-wrap: wrap;
+  gap: var(--space-3);
   margin-left: auto;
 }
 
@@ -113,15 +114,15 @@ button {
   align-items: center;
   border: 0;
   display: flex;
-  gap: var(--space-1);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
 }
 
 .site-preferences__group legend {
-  float: left;
-  font-size: 0.8rem;
-  margin-right: var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 700;
+  margin-right: var(--space-2);
   padding: 0;
 }
 
@@ -129,13 +130,15 @@ button {
   align-items: center;
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
-  border-radius: 50%;
+  border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
-  height: 2.25rem;
+  gap: var(--space-1);
+  min-height: 2.25rem;
+  padding: var(--space-1) var(--space-2);
   justify-content: center;
   position: relative;
-  width: 2.25rem;
+  white-space: nowrap;
 }
 
 .site-preferences__option:has(input:checked) {
@@ -155,6 +158,10 @@ button {
 .site-preferences__option:has(input:focus-visible) {
   outline: 0.2rem solid var(--color-accent);
   outline-offset: 0.2rem;
+}
+
+.site-preferences__option-label {
+  font-size: 0.8rem;
 }
 
 .site-header__navigation-toggle {
@@ -585,14 +592,44 @@ button {
   gap: var(--space-4);
 }
 
+.lesson-actions {
+  align-items: center;
+  display: flex;
+  gap: var(--space-4);
+  justify-content: space-between;
+  margin-top: var(--space-12);
+}
+
+.lesson-actions a {
+  border: 0.1rem solid var(--color-line);
+  border-radius: 999px;
+  padding: var(--space-2) var(--space-4);
+  text-decoration: none;
+}
+
+.lesson-actions__home {
+  background: var(--color-surface);
+}
+
+.lesson-actions .lesson-actions__next {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  color: var(--color-paper);
+  margin-left: auto;
+}
+
+.lesson-actions a:hover {
+  border-color: var(--color-accent);
+}
+
 .cookie-banner {
   bottom: 0;
   left: 50%;
-  max-width: min(100% - (2 * var(--space-4)), 42rem);
+  max-width: 42rem;
   position: fixed;
   transform: translate(-50%, calc(100% - 2.75rem));
   transition: transform 180ms ease-out;
-  width: 100%;
+  width: 90%;
   z-index: 900;
 }
 
@@ -616,6 +653,10 @@ button {
 .cookie-banner__panel h2,
 .cookie-banner__panel p {
   margin: 0;
+}
+
+.cookie-banner__details {
+  font-size: 0.85rem;
 }
 
 .cookie-banner__panel p {
@@ -839,6 +880,15 @@ button {
 
   .site-preferences {
     margin-left: 0;
+  }
+
+  .lesson-actions {
+    gap: var(--space-2);
+  }
+
+  .lesson-actions a {
+    font-size: 0.9rem;
+    padding: var(--space-2) var(--space-3);
   }
 
   .welcome-card {

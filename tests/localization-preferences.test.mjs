@@ -13,6 +13,11 @@ const pages = [
   'momentum-02',
   'momentum-03',
   'stage-04',
+  'ohms-law-02',
+  'ohms-law-03',
+  'stage-05',
+  'electric-power-02',
+  'electric-power-03',
   'privacy',
   'legal-notice',
   'credits',
@@ -29,6 +34,8 @@ for (const page of pages) {
 assert.match(config, /localized-shell/);
 assert.match(config, /site-preferences/);
 assert.match(config, /cookie-banner/);
+assert.match(config, /cookie-banner__details/);
+assert.match(config, /site-preferences__option-label/);
 assert.match(config, /science-lab-language/);
 assert.match(preferences, /science-lab-language/);
 assert.match(preferences, /science-lab-cookie-consent/);
@@ -37,5 +44,7 @@ assert.match(styles, /html\[data-language='de'\] \[lang='en'\]/);
 assert.match(styles, /html\[data-language='en'\] \[lang='de'\]/);
 assert.match(styles, /site-preferences__option:has\(input:checked\)/);
 assert.match(styles, /cookie-banner\[data-scrolled='true'\]/);
+assert.match(styles, /\.lesson-actions/);
+assert.match(styles, /width: 90%/);
 
 console.log('Localization and preference checks passed.');
