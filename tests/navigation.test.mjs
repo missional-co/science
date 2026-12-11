@@ -8,11 +8,15 @@ const homeSource = readFileSync('index.html', 'utf8');
 
 assert.deepEqual(
   navigation.map((item) => item.label),
-  ['Home', 'Explore', 'Others'],
+  ['Home', 'Lessons / Lektionen', 'Others'],
 );
 assert.deepEqual(
-  navigation[1].items.map((item) => item.href),
-  ['/stage-01.html', '/gravity-02.html', '/stage-02.html', '/stage-03.html', '/stage-04.html'],
+  navigation[1].items[0].items.map((item) => item.href),
+  ['/stage-01.html', '/gravity-02.html', '/stage-02.html'],
+);
+assert.deepEqual(
+  navigation[1].items.slice(1).map((item) => item.href),
+  ['/stage-03.html', '/stage-04.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
@@ -23,13 +27,16 @@ assert.match(navigationSource, /fa-bars/);
 assert.match(navigationSource, /fa-xmark/);
 assert.match(navigationSource, /site-navigation__submenu/);
 assert.match(navigationSource, /createElement\('details'\)/);
+assert.match(navigationSource, /createNavigationItem/);
+assert.match(navigationSource, /containsCurrentPath/);
 assert.match(navigationSource, /site-navigation--open/);
 assert.match(navigationSource, /previousFocusedElement/);
 assert.match(navigationSource, /focusable/);
 assert.match(navigationSource, /inert/);
 assert.match(navigationSource, /shiftKey/);
 assert.match(stageSource, /navigation\.js/);
-assert.match(homeSource, /lesson-grid/);
+assert.match(homeSource, /lesson-directory/);
+assert.match(homeSource, /lesson-topic/);
 assert.match(homeSource, /lesson-card/);
 assert.match(homeSource, /class="lesson-card"/);
 assert.match(homeSource, /id="lesson-query"/);

@@ -228,6 +228,17 @@ button {
   padding: var(--space-2) 0;
 }
 
+.site-navigation__submenu .site-navigation__submenu {
+  border-top: 0;
+  margin-left: var(--space-2);
+  padding-left: var(--space-4);
+}
+
+.site-navigation__submenu .site-navigation__summary {
+  font-size: 1rem;
+  padding: var(--space-2) 0;
+}
+
 .simulation-card__tip {
   color: var(--color-muted);
   margin: var(--space-4) 0 0;
@@ -328,38 +339,58 @@ button {
   width: 8rem;
 }
 
-.lesson-grid {
+.lesson-directory {
   margin-top: var(--space-12);
 }
 
-.lesson-grid__title {
+.lesson-directory__title {
   font-family: var(--font-display);
   font-size: clamp(1.75rem, 4vw, 2.5rem);
   font-weight: 400;
   margin: 0 0 var(--space-6);
 }
 
-.lesson-grid__items {
+.lesson-directory__topics {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
-.lesson-card {
+.lesson-topic {
   --topic-color: var(--topic-light, var(--color-accent-deep));
 
-  background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
   border-left: 0.5rem solid var(--topic-color);
   border-radius: 1rem;
+  padding: 0 var(--space-4);
+}
+
+.lesson-topic__summary {
+  cursor: pointer;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  padding: var(--space-4) 0;
+}
+
+.lesson-topic__list {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+  margin: 0;
+  padding: 0 0 var(--space-4);
+}
+
+.lesson-card {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-2);
   color: var(--color-ink);
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: 7rem;
+  gap: var(--space-3);
+  justify-content: space-between;
   min-width: 0;
   overflow: hidden;
-  padding: var(--space-4);
+  padding: var(--space-3);
   text-decoration: none;
 }
 
@@ -375,7 +406,7 @@ button {
 .lesson-card__name {
   color: var(--topic-color);
   font-family: var(--font-display);
-  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-size: 1.15rem;
   hyphens: auto;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -384,28 +415,27 @@ button {
 .lesson-card__translation {
   color: var(--color-muted);
   font-size: 0.85rem;
-  margin-top: var(--space-2);
   overflow-wrap: anywhere;
 }
 
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) .lesson-card {
+  :root:not([data-theme='light']) .lesson-topic {
     --topic-color: var(--topic-dark, var(--color-accent-deep));
   }
 }
 
-:root[data-theme='dark'] .lesson-card {
+:root[data-theme='dark'] .lesson-topic {
   --topic-color: var(--topic-dark, var(--color-accent-deep));
 }
 
 @media (max-width: 64rem) {
-  .lesson-grid__items {
+  .lesson-directory__topics {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 42rem) {
-  .lesson-grid__items {
+  .lesson-directory__topics {
     grid-template-columns: minmax(0, 1fr);
   }
 }
@@ -539,6 +569,15 @@ button {
   color: var(--color-paper);
   cursor: pointer;
   padding: var(--space-2) var(--space-4);
+}
+
+.simulation-card__action {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.simulation-card__action .simulation-card__status {
+  text-align: left;
 }
 
 .simulation-card__legend {

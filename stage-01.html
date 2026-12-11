@@ -42,14 +42,6 @@
                 Schwerkraft und Kollisionen im Vakuum / Gravity and collisions in a vacuum
               </h2>
             </div>
-            <p
-              class="simulation-card__status"
-              id="simulation-status"
-              role="status"
-              aria-live="polite"
-            >
-              Bereit / Ready
-            </p>
           </div>
           <canvas class="simulation-card__canvas" id="simulation-canvas" width="640" height="360">
             Deine Browser-Version unterstützt kein Canvas. / Your browser does not support canvas.
@@ -58,9 +50,19 @@
             class="simulation-card__controls"
             aria-label="Simulationssteuerung / Simulation controls"
           >
-            <button id="reset-start-simulation" type="button">
-              Reset &amp; Start / Zurücksetzen &amp; Start
-            </button>
+            <div class="simulation-card__action">
+              <button id="reset-start-simulation" type="button">
+                Reset &amp; Start / Zurücksetzen &amp; Start
+              </button>
+              <p
+                class="simulation-card__status"
+                id="simulation-status"
+                role="status"
+                aria-live="polite"
+              >
+                Bereit / Ready
+              </p>
+            </div>
             <button id="pause-simulation" type="button">Pause / Pause</button>
             <label class="simulation-card__control" for="gravity-control">
               <span>Schwerkraft / Gravity</span>

@@ -46,9 +46,6 @@
               <p class="welcome-card__label">Experiment / Experiment</p>
               <h2 class="simulation-card__title" id="orbit-title">Zwei Körper / Two bodies</h2>
             </div>
-            <p class="simulation-card__status" id="orbit-status" role="status" aria-live="polite">
-              Bereit / Ready
-            </p>
           </div>
           <div class="orbit-stage">
             <canvas
@@ -75,7 +72,17 @@
                 >G (Modell / model): <output id="model-g-value" for="model-g">0,8</output>
                 <input id="model-g" type="range" min="0.2" max="1.2" step="0.1" value="0.8" />
               </label>
-              <button id="orbit-reset" type="button">Neu starten / Reset &amp; Launch</button>
+              <div class="simulation-card__action">
+                <button id="orbit-reset" type="button">Neu starten / Reset &amp; Launch</button>
+                <p
+                  class="simulation-card__status"
+                  id="orbit-status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Bereit / Ready
+                </p>
+              </div>
             </div>
           </div>
           <p class="orbit-stage__note" id="orbit-instructions" lang="de">

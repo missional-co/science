@@ -11,6 +11,7 @@ assert.match(orbitPage, /id="central-mass"/);
 assert.match(orbitPage, /id="small-mass"/);
 assert.match(orbitPage, /id="model-g"/);
 assert.match(orbitPage, /id="orbit-reset"/);
+assert.match(orbitPage, /id="orbit-reset"[\s\S]*id="orbit-status"/);
 assert.match(orbitPage, /Tuchmodell \/ Sheet analogy/);
 assert.match(orbitScript, /engine\.world\.gravity\.y = 0/);
 assert.match(orbitScript, /Matter\.Events\.on\(engine, 'beforeUpdate'/);

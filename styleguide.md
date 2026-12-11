@@ -42,6 +42,10 @@ This is the single source for interface and presentation rules. Keep `AGENTS.md`
 - Give every object a concise bilingual label and show its relative weight.
 - Keep explanatory text explicit about the model conditions, such as a vacuum or no air resistance.
 
+## Experiment controls
+
+- Place a countdown or other run-status message directly beside its Reset or Reset & Start control, so students can see the action and its result together.
+
 ## Content
 
 - Keep interface copy concise and neutral.

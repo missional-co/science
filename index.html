@@ -43,7 +43,7 @@
           </div>
         </section>
 
-        <section class="lesson-grid" aria-labelledby="lessons-title">
+        <section class="lesson-directory" aria-labelledby="lessons-title">
           <h2 class="lesson-grid__title" id="lessons-title">Lernstationen / Lessons</h2>
           <div class="lesson-search" id="lesson-search" hidden>
             <div class="lesson-search__field">
@@ -70,27 +70,52 @@
             hidden
           ></p>
           <p id="lesson-empty" hidden>Keine Lektionen gefunden. / No lessons found.</p>
-          <div class="lesson-grid__items">
-            <a class="lesson-card" data-stage-id="stage-01" href="/stage-01.html">
-              <span class="lesson-card__name" lang="de">Freier Fall</span>
-              <span class="lesson-card__translation" lang="en">Free fall</span>
-            </a>
-            <a class="lesson-card" data-stage-id="gravity-02" href="/gravity-02.html">
-              <span class="lesson-card__name" lang="de">Umlaufbahn</span>
-              <span class="lesson-card__translation" lang="en">Orbit</span>
-            </a>
-            <a class="lesson-card" data-stage-id="stage-02" href="/stage-02.html">
-              <span class="lesson-card__name" lang="de">Gravitationskraft</span>
-              <span class="lesson-card__translation" lang="en">Gravitational force</span>
-            </a>
-            <a class="lesson-card" data-stage-id="stage-03" href="/stage-03.html">
-              <span class="lesson-card__name" lang="de">Impuls</span>
-              <span class="lesson-card__translation" lang="en">Momentum</span>
-            </a>
-            <a class="lesson-card" data-stage-id="stage-04" href="/stage-04.html">
-              <span class="lesson-card__name" lang="de">Ohmsches Gesetz</span>
-              <span class="lesson-card__translation" lang="en">Ohm’s law</span>
-            </a>
+          <div class="lesson-directory__topics">
+            <details class="lesson-topic" data-topic="gravity" open>
+              <summary class="lesson-topic__summary">Gravitation / Gravity</summary>
+              <ul class="lesson-topic__list">
+                <li>
+                  <a class="lesson-card" data-stage-id="stage-01" href="/stage-01.html"
+                    ><span class="lesson-card__name" lang="de">1. Freier Fall</span
+                    ><span class="lesson-card__translation" lang="en">Free fall</span></a
+                  >
+                </li>
+                <li>
+                  <a class="lesson-card" data-stage-id="gravity-02" href="/gravity-02.html"
+                    ><span class="lesson-card__name" lang="de">2. Umlaufbahn</span
+                    ><span class="lesson-card__translation" lang="en">Orbit</span></a
+                  >
+                </li>
+                <li>
+                  <a class="lesson-card" data-stage-id="stage-02" href="/stage-02.html"
+                    ><span class="lesson-card__name" lang="de">3. Gravitationskraft</span
+                    ><span class="lesson-card__translation" lang="en">F = G·m₁·m₂ / r²</span></a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details class="lesson-topic" data-topic="momentum">
+              <summary class="lesson-topic__summary">Impuls / Momentum</summary>
+              <ul class="lesson-topic__list">
+                <li>
+                  <a class="lesson-card" data-stage-id="stage-03" href="/stage-03.html"
+                    ><span class="lesson-card__name" lang="de">Impuls</span
+                    ><span class="lesson-card__translation" lang="en">Momentum</span></a
+                  >
+                </li>
+              </ul>
+            </details>
+            <details class="lesson-topic" data-topic="electricity">
+              <summary class="lesson-topic__summary">Elektrizität / Electricity</summary>
+              <ul class="lesson-topic__list">
+                <li>
+                  <a class="lesson-card" data-stage-id="stage-04" href="/stage-04.html"
+                    ><span class="lesson-card__name" lang="de">Ohmsches Gesetz</span
+                    ><span class="lesson-card__translation" lang="en">Ohm’s law</span></a
+                  >
+                </li>
+              </ul>
+            </details>
           </div>
         </section>
 
