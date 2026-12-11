@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
   "taskId": "cookie-information-table",
-  "branch": "task/cookie-information-table",
+  "branch": "task/cookie-information-table-rebased",
   "status": "ready-for-review",
-  "nextEntryPoint": "Push the cookie information branch and open a draft pull request",
+  "nextEntryPoint": "Review the replacement pull request for rebased cookie information",
   "validation": {
     "format": "passed",
     "lint": "passed",
