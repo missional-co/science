@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: client-side-localization
-- Branch: task/client-side-localization
-- Goal: add build-injected bilingual controls and client-side preferences.
-- Scope: shared scripts, styles, locale JSON, page shells, tests, `.ai/`.
+- ID: cookie-information-table
+- Branch: task/cookie-information-table
+- Goal: explain site cookies simply and list their uses and choices.
+- Scope: `cookie.html`, shared styles, privacy tests, `.ai/`.
 - Status: ready for review
-- Done: locale sources, pre-paint cookies, radio controls, cookie banner, and focused tests added.
+- Done: bilingual explanation and three-cookie table added.
 - Checks: formatting, lint, tests, and production build passed.
-- Next: commit, push, and open a draft PR.
+- Next: run full validation, then commit, push, and open a draft PR.
