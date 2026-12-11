@@ -4,7 +4,14 @@ export const stageManifest = Object.freeze({
     title: 'Gravity',
     page: '/stage-01.html',
     entry: '/src/stages/stage-01/stage-01.js',
-    next: Object.freeze([]),
+    next: Object.freeze(['gravity-02']),
+  }),
+  'gravity-02': Object.freeze({
+    id: 'gravity-02',
+    title: 'Umlaufbahn / Orbit',
+    page: '/gravity-02.html',
+    entry: '/src/stages/gravity-02/gravity-02.js',
+    next: Object.freeze(['stage-02']),
   }),
   'stage-02': Object.freeze({
     id: 'stage-02',

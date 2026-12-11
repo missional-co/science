@@ -19,6 +19,33 @@ const createNavigationLink = (documentRef, item, currentPath, closeNavigation) =
   return link;
 };
 
+const containsCurrentPath = (item, currentPath) =>
+  item.href === currentPath || item.items?.some((child) => containsCurrentPath(child, currentPath));
+
+const createNavigationItem = (documentRef, item, currentPath, closeNavigation) => {
+  const listItem = documentRef.createElement('li');
+  if (!item.items?.length) {
+    listItem.append(createNavigationLink(documentRef, item, currentPath, closeNavigation));
+    return listItem;
+  }
+
+  const details = documentRef.createElement('details');
+  details.className = 'site-navigation__dropdown';
+  details.open = containsCurrentPath(item, currentPath);
+  const summary = documentRef.createElement('summary');
+  summary.className = 'site-navigation__summary';
+  summary.textContent = item.label;
+  summary.append(createIcon(documentRef, 'fa-chevron-down'));
+  const submenu = documentRef.createElement('ul');
+  submenu.className = 'site-navigation__submenu';
+  for (const child of item.items) {
+    submenu.append(createNavigationItem(documentRef, child, currentPath, closeNavigation));
+  }
+  details.append(summary, submenu);
+  listItem.append(details);
+  return listItem;
+};
+
 export const mountNavigation = () => {
   const documentRef = globalThis.document;
   const header = documentRef?.querySelector('.site-header');
@@ -96,27 +123,7 @@ export const mountNavigation = () => {
   const currentPath = getCurrentPath();
   const closeNavigation = () => setOpen(false);
   for (const item of navigationItems) {
-    const listItem = documentRef.createElement('li');
-    if (item.items?.length) {
-      const details = documentRef.createElement('details');
-      details.className = 'site-navigation__dropdown';
-      const summary = documentRef.createElement('summary');
-      summary.className = 'site-navigation__summary';
-      summary.textContent = item.label;
-      summary.append(createIcon(documentRef, 'fa-chevron-down'));
-      const submenu = documentRef.createElement('ul');
-      submenu.className = 'site-navigation__submenu';
-      for (const child of item.items) {
-        const childItem = documentRef.createElement('li');
-        childItem.append(createNavigationLink(documentRef, child, currentPath, closeNavigation));
-        submenu.append(childItem);
-      }
-      details.append(summary, submenu);
-      listItem.append(details);
-    } else {
-      listItem.append(createNavigationLink(documentRef, item, currentPath, closeNavigation));
-    }
-    list.append(listItem);
+    list.append(createNavigationItem(documentRef, item, currentPath, closeNavigation));
   }
 
   toggle.addEventListener('click', () => {

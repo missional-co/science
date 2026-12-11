@@ -4,15 +4,24 @@
     "label": "Home"
   },
   {
-    "label": "Explore",
+    "label": "Lessons / Lektionen",
     "items": [
       {
-        "href": "/stage-01.html",
-        "label": "Gravity"
-      },
-      {
-        "href": "/stage-02.html",
-        "label": "Gravitational force / Gravitationskraft"
+        "label": "Gravity / Gravitation",
+        "items": [
+          {
+            "href": "/stage-01.html",
+            "label": "1. Intro: Free fall / Freier Fall"
+          },
+          {
+            "href": "/gravity-02.html",
+            "label": "2. Orbit / Umlaufbahn"
+          },
+          {
+            "href": "/stage-02.html",
+            "label": "3. F = G·m₁·m₂ / r²"
+          }
+        ]
       },
       {
         "href": "/stage-03.html",

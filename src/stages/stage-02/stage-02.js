@@ -7,6 +7,9 @@ const distanceValue = document.getElementById('distance-value');
 const result = document.getElementById('calculated-result');
 const quiz = document.getElementById('lesson-quiz');
 const feedback = document.getElementById('quiz-feedback');
+const graphCurve = document.getElementById('inverse-square-curve');
+const graphMarker = document.getElementById('inverse-square-marker');
+const graphCurrent = document.getElementById('graph-current');
 const formatNumber = (value) =>
   new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }).format(value);
 
@@ -20,7 +23,20 @@ const update = () => {
     (gravitationalConstant * Number(mass.value) * earthMass) /
     (Number(distance.value) * earthRadius) ** 2;
   result.textContent = `${formatNumber(force)} N`;
+  const radiusRatio = Number(distance.value);
+  const relativeForce = 1 / radiusRatio ** 2;
+  graphMarker.setAttribute('cx', String(60 + ((radiusRatio - 1) / 2) * 540));
+  graphMarker.setAttribute('cy', String(210 - relativeForce * 170));
+  graphCurrent.textContent = `r = ${formatNumber(radiusRatio)} Rₑ → F / F₁ = ${formatNumber(relativeForce)}`;
 };
+
+graphCurve.setAttribute(
+  'points',
+  Array.from({ length: 41 }, (_, index) => {
+    const radiusRatio = 1 + index * 0.05;
+    return `${60 + ((radiusRatio - 1) / 2) * 540},${210 - (1 / radiusRatio ** 2) * 170}`;
+  }).join(' '),
+);
 
 let controller;
 const mount = () => {

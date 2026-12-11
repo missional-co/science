@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Umlaufbahn und Gravitationskraft mit zwei Körpern. / Explore an orbit and gravitational force with two bodies."
+    />
+    <title>Umlaufbahn / Orbit | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+        <button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Gravitation 2 von 3 / Gravity 2 of 3</p>
+          <h1 class="intro__title" id="stage-title">Umlaufbahn / Orbit</h1>
+          <p class="intro__lead" lang="de">
+            Ein kleiner Körper bewegt sich zunächst seitwärts. Die Anziehung des großen Körpers
+            lenkt ihn immer wieder nach innen: So entsteht eine Umlaufbahn.
+          </p>
+          <p class="intro__lead" lang="en">
+            A small body starts moving sideways. Attraction from the large body keeps turning it
+            inward, creating an orbit.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="orbit-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="orbit-title">Zwei Körper / Two bodies</h2>
+            </div>
+          </div>
+          <div class="orbit-stage">
+            <canvas
+              class="orbit-stage__canvas"
+              id="orbit-canvas"
+              width="640"
+              height="360"
+              tabindex="0"
+              aria-label="Umlaufbahn. Ziehe vom kleinen Kreis in Startrichtung oder nutze die Pfeiltasten und Enter. / Orbit. Drag from the small circle to launch, or use arrow keys and Enter."
+              aria-describedby="orbit-instructions"
+            >
+              Deine Browser-Version unterstützt kein Canvas. / Your browser does not support canvas.
+            </canvas>
+            <div class="orbit-stage__controls" aria-label="Modellsteuerung / Model controls">
+              <label for="central-mass"
+                >M (groß / large): <output id="central-mass-value" for="central-mass">60</output>
+                <input id="central-mass" type="range" min="30" max="120" step="5" value="60" />
+              </label>
+              <label for="small-mass"
+                >m (klein / small): <output id="small-mass-value" for="small-mass">4</output>
+                <input id="small-mass" type="range" min="2" max="10" step="1" value="4" />
+              </label>
+              <label for="model-g"
+                >G (Modell / model): <output id="model-g-value" for="model-g">0,8</output>
+                <input id="model-g" type="range" min="0.2" max="1.2" step="0.1" value="0.8" />
+              </label>
+              <div class="simulation-card__action">
+                <button id="orbit-reset" type="button">Neu starten / Reset &amp; Launch</button>
+                <p
+                  class="simulation-card__status"
+                  id="orbit-status"
+                  role="status"
+                  aria-live="polite"
+                >
+                  Bereit / Ready
+                </p>
+              </div>
+            </div>
+          </div>
+          <p class="orbit-stage__note" id="orbit-instructions" lang="de">
+            Ziehe vom kleinen Kreis, um eine Richtung zu wählen. Mit der Tastatur: Pfeiltasten zum
+            Ausrichten, Enter zum Starten. Die Werte sind Modellgrößen, nicht SI-Einheiten.
+          </p>
+          <p class="orbit-stage__note" lang="en">
+            Drag from the small circle to choose a direction. With a keyboard, use arrow keys to aim
+            and Enter to launch. Values are model units, not SI units.
+          </p>
+          <p class="orbit-stage__note">
+            F = G · M · m / r²: <output id="orbit-force" aria-live="polite">0</output> (Modell /
+            model)
+          </p>
+        </section>
+        <details class="language-note">
+          <summary>Tuchmodell / Sheet analogy</summary>
+          <div class="language-note__content">
+            <div lang="de">
+              <h2 class="language-note__title">Auf Deutsch</h2>
+              <p>
+                Das verzerrte Gitter ist nur ein Bild für eine gekrümmte Fläche. Es steuert die
+                Körper nicht; ihre Bewegung folgt hier Newtons Kraftgesetz. Raumzeit ist kein echtes
+                Tuch.
+              </p>
+            </div>
+            <div lang="en">
+              <h2 class="language-note__title">In English</h2>
+              <p>
+                The warped grid is only a picture of a curved surface. It does not move the bodies;
+                Newton’s force law does that here. Spacetime is not a literal sheet.
+              </p>
+            </div>
+          </div>
+        </details>
+        <p>
+          Quellen / Sources:
+          <a
+            href="https://openstax.org/books/physics/pages/7-2-newtons-law-of-universal-gravitation-and-einsteins-theory-of-general-relativity"
+            >OpenStax Physics 7.2</a
+          >,
+          <a href="https://science.gsfc.nasa.gov/attic/cosmicopia.gsfc.nasa.gov/qa_sp_pr.html"
+            >NASA: sheet analogy</a
+          >
+        </p>
+        <p><a href="/stage-01.html">Zurück: Freier Fall / Back: Free fall</a></p>
+        <p><a href="/stage-02.html">Weiter: Gravitationskraft / Next: Gravitational force</a></p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/gravity-02/gravity-02.js"></script>
+  </body>
+</html>
