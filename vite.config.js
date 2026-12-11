@@ -91,6 +91,8 @@ export default defineConfig({
         momentum02: resolve(import.meta.dirname, 'momentum-02.html'),
         momentum03: resolve(import.meta.dirname, 'momentum-03.html'),
         stage04: resolve(import.meta.dirname, 'stage-04.html'),
+        ohmsLaw02: resolve(import.meta.dirname, 'ohms-law-02.html'),
+        ohmsLaw03: resolve(import.meta.dirname, 'ohms-law-03.html'),
       },
     },
   },

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "momentum-wrecking-controls",
-  "branch": "task/momentum-wrecking-controls",
+  "taskId": "ohms-law-subpages",
+  "branch": "task/ohms-law-subpages",
   "status": "ready-for-review",
-  "nextEntryPoint": "Push the Momentum 2 interaction branch and open a draft pull request",
+  "nextEntryPoint": "Review the Ohm's Law 3-page flow and Matter.js simulation",
   "validation": {
     "format": "passed",
     "lint": "passed",

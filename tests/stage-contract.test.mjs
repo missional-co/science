@@ -39,6 +39,8 @@ assert.deepEqual(stageIds, [
   'momentum-02',
   'momentum-03',
   'stage-04',
+  'ohms-law-02',
+  'ohms-law-03',
 ]);
 assert.equal(stageManifest['gravity-02'].page, '/gravity-02.html');
 assert.equal(stageManifest['stage-02'].page, '/stage-02.html');
