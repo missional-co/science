@@ -24,11 +24,11 @@ const BATTERY_TOP = 150;
 const BATTERY_H = 220;
 
 const BULB_X = 645;
-const BULB_Y = 260;
+const BULB_Y = 215;
 
 const PIPE_LEFT = BATTERY_X + BATTERY_W;
 const PIPE_RIGHT = BULB_X - 42;
-const PIPE_BOTTOM_Y = 315;
+const PIPE_BOTTOM_Y = 260;
 const PIPE_MAX_H = 110;
 const PIPE_MIN_H = 18;
 const PISTON_X = (PIPE_LEFT + PIPE_RIGHT) / 2;
