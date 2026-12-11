@@ -29,7 +29,7 @@
       </header>
       <main class="site-main" id="main-content">
         <section class="stage-intro" aria-labelledby="stage-title">
-          <p class="intro__eyebrow">Lektion 02 / Lesson 02</p>
+          <p class="intro__eyebrow">Gravitation 3 von 3 / Gravity 3 of 3</p>
           <h1 class="intro__title" id="stage-title">Gravitationskraft / Gravitational force</h1>
           <p class="intro__lead" lang="de">
             Jede Masse zieht jede andere Masse an. Mit mehr Masse wird die Anziehung stärker; mit
@@ -89,6 +89,49 @@
             Kraft / Force: <output id="calculated-result" aria-live="polite"></output>
           </p>
         </section>
+        <section class="inverse-square" aria-labelledby="inverse-square-title">
+          <h2 id="inverse-square-title">Warum r²? / Why r²?</h2>
+          <p lang="de">
+            Steht der Abstand r im Quadrat im Nenner, bleibt bei doppeltem Abstand nur ein Viertel
+            der Kraft. Die Kurve fällt deshalb schnell ab.
+          </p>
+          <p lang="en">
+            Because distance r is squared in the denominator, doubling the distance leaves only one
+            quarter of the force. That is why the curve falls quickly.
+          </p>
+          <svg
+            class="inverse-square__graph"
+            viewBox="0 0 640 260"
+            role="img"
+            aria-labelledby="graph-title graph-description"
+          >
+            <title id="graph-title">
+              Relative Kraft gegen Abstand / Relative force versus distance
+            </title>
+            <desc id="graph-description">
+              Bei 1 Erdradius ist die relative Kraft 1, bei 2 Erdradien ein Viertel und bei 3
+              Erdradien ein Neuntel. / At 1 Earth radius relative force is 1, at 2 it is one
+              quarter, and at 3 it is one ninth.
+            </desc>
+            <line x1="60" y1="210" x2="600" y2="210" class="inverse-square__axis" />
+            <line x1="60" y1="30" x2="60" y2="210" class="inverse-square__axis" />
+            <polyline id="inverse-square-curve" class="inverse-square__curve" points="" />
+            <circle
+              id="inverse-square-marker"
+              class="inverse-square__marker"
+              r="7"
+              cx="60"
+              cy="40"
+            />
+            <text x="52" y="235">1</text>
+            <text x="320" y="235">2</text>
+            <text x="585" y="235">3</text>
+            <text x="475" y="255">r / Rₑ</text>
+            <text x="12" y="30">F / F₁</text>
+          </svg>
+          <p id="graph-current" role="status" aria-live="polite"></p>
+          <p>r = 1 → F; r = 2 → F / 4; r = 3 → F / 9.</p>
+        </section>
         <section class="lesson-quiz" aria-labelledby="quiz-title">
           <h2 id="quiz-title">Kurztest / Quick check</h2>
           <form id="lesson-quiz">
@@ -126,6 +169,7 @@
             >LEIFIphysik: Gravitationskraft</a
           >
         </p>
+        <p><a href="/gravity-02.html">Zurück: Umlaufbahn / Back: Orbit</a></p>
         <p><a href="/">Zur Startseite / Back home</a></p>
       </main>
       <footer class="site-footer">

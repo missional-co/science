@@ -12,7 +12,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   navigation[1].items.map((item) => item.href),
-  ['/stage-01.html', '/stage-02.html', '/stage-03.html', '/stage-04.html'],
+  ['/stage-01.html', '/gravity-02.html', '/stage-02.html', '/stage-03.html', '/stage-04.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
@@ -34,14 +34,18 @@ assert.match(homeSource, /lesson-card/);
 assert.match(homeSource, /class="lesson-card"/);
 assert.match(homeSource, /id="lesson-query"/);
 assert.match(homeSource, /href="\/stage-02\.html"/);
+assert.match(homeSource, /href="\/gravity-02\.html"/);
 assert.match(homeSource, /href="\/stage-03\.html"/);
 assert.match(homeSource, /href="\/stage-04\.html"/);
 assert.deepEqual(
-  [...homeSource.matchAll(/class="lesson-card" data-stage-id="(stage-\d+)" href="([^"]+)"/g)].map(
-    (match) => [match[1], match[2]],
-  ),
+  [
+    ...homeSource.matchAll(
+      /class="lesson-card" data-stage-id="(stage-\d+|gravity-02)" href="([^"]+)"/g,
+    ),
+  ].map((match) => [match[1], match[2]]),
   [
     ['stage-01', '/stage-01.html'],
+    ['gravity-02', '/gravity-02.html'],
     ['stage-02', '/stage-02.html'],
     ['stage-03', '/stage-03.html'],
     ['stage-04', '/stage-04.html'],
@@ -52,10 +56,14 @@ for (const lesson of ['stage-02.html', 'stage-03.html', 'stage-04.html']) {
   assert.equal((source.match(/<script\b/g) ?? []).length, 1);
   assert.equal((source.match(/<form id="lesson-quiz"/g) ?? []).length, 1);
 }
+const orbitSource = readFileSync('gravity-02.html', 'utf8');
+assert.equal((orbitSource.match(/<script\b/g) ?? []).length, 1);
+assert.equal((orbitSource.match(/<form id="lesson-quiz"/g) ?? []).length, 0);
 
 for (const page of [
   'index.html',
   'stage-01.html',
+  'gravity-02.html',
   'stage-02.html',
   'stage-03.html',
   'stage-04.html',
@@ -71,13 +79,15 @@ for (const page of [
       ? /home\.js/
       : page === 'stage-01.html'
         ? /stage-01\.js/
-        : page === 'stage-02.html'
-          ? /stage-02\.js/
-          : page === 'stage-03.html'
-            ? /stage-03\.js/
-            : page === 'stage-04.html'
-              ? /stage-04\.js/
-              : /main\.js/,
+        : page === 'gravity-02.html'
+          ? /gravity-02\.js/
+          : page === 'stage-02.html'
+            ? /stage-02\.js/
+            : page === 'stage-03.html'
+              ? /stage-03\.js/
+              : page === 'stage-04.html'
+                ? /stage-04\.js/
+                : /main\.js/,
   );
 }
 

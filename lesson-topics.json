@@ -32,6 +32,26 @@
         "Acceleration"
       ]
     },
+    "gravity-02": {
+      "topic": "gravity",
+      "tags": [
+        "Umlaufbahn",
+        "Orbit",
+        "Gravitation",
+        "Gravity",
+        "Zweikörpersystem",
+        "Two-body system",
+        "Masse",
+        "Mass",
+        "Anziehung",
+        "Attraction",
+        "inverse square",
+        "Spacetime sheet",
+        "Tuchmodell",
+        "Matter.js",
+        "F=GmM/r²"
+      ]
+    },
     "stage-02": {
       "topic": "gravity",
       "tags": [

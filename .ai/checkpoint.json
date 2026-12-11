@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "lesson-finder-v2",
-  "branch": "task/lesson-finder-v2",
-  "status": "completed",
-  "nextEntryPoint": "Review and merge the tagged, color-coded lesson finder",
+  "taskId": "gravity-subpages",
+  "branch": "task/gravity-subpages",
+  "status": "ready-for-review",
+  "nextEntryPoint": "Open a pull request for the three-part Gravity lesson",
   "validation": {
     "format": "passed",
     "lint": "passed",

@@ -701,3 +701,102 @@ button {
   margin-top: var(--space-4);
   padding: var(--space-2) var(--space-4);
 }
+
+.orbit-stage {
+  position: relative;
+}
+
+.orbit-stage__canvas {
+  background: var(--color-paper);
+  display: block;
+  height: auto;
+  max-width: 100%;
+  touch-action: none;
+  width: 100%;
+}
+
+.orbit-stage__controls {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: 0.75rem;
+  display: grid;
+  gap: var(--space-2);
+  left: var(--space-3);
+  padding: var(--space-3);
+  position: absolute;
+  top: var(--space-3);
+  width: min(12rem, 42%);
+  z-index: 1;
+}
+
+.orbit-stage__controls label {
+  display: grid;
+  font-size: 0.85rem;
+  gap: var(--space-1);
+}
+
+.orbit-stage__controls input {
+  accent-color: var(--color-accent);
+  width: 100%;
+}
+
+.orbit-stage__controls button {
+  background: var(--color-ink);
+  border: 0;
+  border-radius: 999px;
+  color: var(--color-paper);
+  cursor: pointer;
+  padding: var(--space-2) var(--space-3);
+}
+
+.orbit-stage__note {
+  padding: 0 var(--space-6) var(--space-4);
+}
+
+.inverse-square {
+  margin-top: var(--space-8);
+}
+
+.inverse-square h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 400;
+}
+
+.inverse-square__graph {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: 1rem;
+  color: var(--color-ink);
+  max-width: 100%;
+  width: 100%;
+}
+
+.inverse-square__axis {
+  stroke: var(--color-muted);
+  stroke-width: 2;
+}
+
+.inverse-square__curve {
+  fill: none;
+  stroke: var(--color-accent-deep);
+  stroke-width: 4;
+}
+
+.inverse-square__marker {
+  fill: var(--color-accent);
+}
+
+.inverse-square text {
+  fill: var(--color-ink);
+  font: 16px var(--font-body);
+}
+
+@media (max-width: 42rem) {
+  .orbit-stage__controls {
+    border: 0;
+    border-radius: 0;
+    position: static;
+    width: 100%;
+  }
+}

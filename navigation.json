@@ -8,11 +8,15 @@
     "items": [
       {
         "href": "/stage-01.html",
-        "label": "Gravity"
+        "label": "Gravity 1: Free fall / Freier Fall"
+      },
+      {
+        "href": "/gravity-02.html",
+        "label": "Gravity 2: Orbit / Umlaufbahn"
       },
       {
         "href": "/stage-02.html",
-        "label": "Gravitational force / Gravitationskraft"
+        "label": "Gravity 3: Force / Gravitationskraft"
       },
       {
         "href": "/stage-03.html",
