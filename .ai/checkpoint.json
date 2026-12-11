@@ -5,7 +5,7 @@
   "status": "ready-for-review",
   "nextEntryPoint": "Review unified homepage topic cards and refined fuzzy search in the draft pull request",
   "validation": {
-    "format": "partial (pre-existing HTML formatting warnings in electric-power-02.html and stage-05.html)",
+    "format": "passed",
     "lint": "passed",
     "test": "passed",
     "build": "passed"
