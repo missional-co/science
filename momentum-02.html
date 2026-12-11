@@ -38,7 +38,7 @@
             </div>
           </div>
           <canvas
-            class="simulation-card__canvas"
+            class="simulation-card__canvas simulation-card__canvas--interactive"
             id="wrecking-canvas"
             width="640"
             height="360"
@@ -66,6 +66,10 @@
               >Schwerkraft / Gravity: <output id="wrecking-gravity-value"></output
               ><input id="wrecking-gravity" type="range" min="0.4" max="1.4" step="0.1" value="1"
             /></label>
+            <label class="simulation-card__control" for="wall-rows"
+              >Mauerhöhe / Wall height: <output id="wall-rows-value"></output
+              ><input id="wall-rows" type="range" min="2" max="6" step="1" value="4"
+            /></label>
             <div class="simulation-card__action">
               <button id="wrecking-start" type="button">
                 Reset &amp; Start / Zurücksetzen &amp; Start
@@ -83,6 +87,8 @@
             ><button id="wrecking-reset" type="button">Reset / Zurücksetzen</button>
           </div>
           <div class="simulation-card__legend">
+            <p lang="de">Ziehe die Kugel mit Maus oder Touch nach oben und lasse sie los.</p>
+            <p lang="en">Drag the ball upward with a mouse or touch, then release it.</p>
             <p>Heavy ball: 0.05 · Light ball: 0.0005 (Matter.js model density)</p>
             <button id="preset-heavy" type="button">Heavy ball / Schwere Kugel</button>
             <button id="preset-light" type="button">Light ball / Leichte Kugel</button>

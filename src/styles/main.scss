@@ -690,6 +690,15 @@ button {
   width: 100%;
 }
 
+.simulation-card__canvas--interactive {
+  cursor: grab;
+  touch-action: none;
+}
+
+.simulation-card__canvas--interactive:active {
+  cursor: grabbing;
+}
+
 .simulation-card__controls {
   align-items: end;
   flex-wrap: wrap;

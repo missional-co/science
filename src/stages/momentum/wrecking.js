@@ -4,7 +4,7 @@ import { mountChoiceQuiz } from './quiz.js';
 
 const canvas = document.querySelector('#wrecking-canvas');
 const inputs = Object.fromEntries(
-  ['ball-density', 'release-angle', 'wrecking-gravity'].map((id) => [
+  ['ball-density', 'release-angle', 'wrecking-gravity', 'wall-rows'].map((id) => [
     id,
     document.getElementById(id),
   ]),
@@ -14,6 +14,7 @@ const outputs = Object.fromEntries(
     'ball-density',
     'release-angle',
     'wrecking-gravity',
+    'wall-rows',
     'wrecking-speed',
     'wrecking-mass',
     'wrecking-momentum',
@@ -30,6 +31,12 @@ const mount = () => {
     engine,
     options: { width: 640, height: 360, wireframes: false, background: 'transparent' },
   });
+  const mouse = Matter.Mouse.create(render.canvas);
+  const mouseConstraint = Matter.MouseConstraint.create(engine, {
+    mouse,
+    collisionFilter: { mask: 0x0002 },
+    constraint: { stiffness: 0.2, render: { visible: false } },
+  });
   const controller = new globalThis.AbortController();
   const options = { signal: controller.signal };
   let ball;
@@ -39,12 +46,13 @@ const mount = () => {
     outputs['ball-density'].textContent = Number(inputs['ball-density'].value).toFixed(4);
     outputs['release-angle'].textContent = inputs['release-angle'].value;
     outputs['wrecking-gravity'].textContent = inputs['wrecking-gravity'].value;
+    outputs['wall-rows'].textContent = inputs['wall-rows'].value;
     engine.gravity.y = Number(inputs['wrecking-gravity'].value);
   };
   const reset = () => {
     Matter.Composite.clear(engine.world, false);
     const angle = (Number(inputs['release-angle'].value) * Math.PI) / 180;
-    const pivot = { x: 220, y: 60 };
+    const pivot = { x: 420, y: 60 };
     const radius = 28;
     ball = Matter.Bodies.circle(
       pivot.x + Math.sin(angle) * 185,
@@ -52,6 +60,7 @@ const mount = () => {
       radius,
       {
         density: Number(inputs['ball-density'].value),
+        collisionFilter: { category: 0x0002 },
         restitution: 0.15,
         frictionAir: 0.001,
         render: { fillStyle: '#91351f' },
@@ -64,14 +73,19 @@ const mount = () => {
       stiffness: 0.95,
     });
     const floor = Matter.Bodies.rectangle(320, 350, 640, 24, { isStatic: true });
-    const blocks = Array.from({ length: 12 }, (_, index) =>
-      Matter.Bodies.rectangle(500 + (index % 3) * 34, 320 - Math.floor(index / 3) * 28, 32, 26, {
+    const rows = Number(inputs['wall-rows'].value);
+    const columns = Math.ceil(12 / rows);
+    const wallLeft = 390 - (columns - 1) * 34;
+    const blocks = Array.from({ length: 12 }, (_, index) => {
+      const row = index % rows;
+      const column = Math.floor(index / rows);
+      return Matter.Bodies.rectangle(wallLeft + column * 34, 320 - row * 28, 32, 26, {
         density: 0.001,
         restitution: 0.1,
         render: { fillStyle: '#3b4399' },
-      }),
-    );
-    Matter.Composite.add(engine.world, [ball, tether, floor, ...blocks]);
+      });
+    });
+    Matter.Composite.add(engine.world, [ball, tether, floor, ...blocks, mouseConstraint]);
     updateLabels();
     status.textContent = 'Bereit / Ready';
   };
@@ -96,6 +110,13 @@ const mount = () => {
     outputs['wrecking-speed'].textContent = speed.toFixed(1);
     outputs['wrecking-mass'].textContent = ball.mass.toFixed(2);
     outputs['wrecking-momentum'].textContent = (ball.mass * speed).toFixed(2);
+  });
+  Matter.Events.on(mouseConstraint, 'startdrag', () => {
+    start();
+    status.textContent = 'Ziehen und loslassen / Drag and release';
+  });
+  Matter.Events.on(mouseConstraint, 'enddrag', () => {
+    status.textContent = 'Losgelassen / Released';
   });
   document.getElementById('wrecking-start').addEventListener(
     'click',

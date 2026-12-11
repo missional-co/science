@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "client-side-localization",
-  "branch": "task/client-side-localization",
+  "taskId": "momentum-wrecking-controls",
+  "branch": "task/momentum-wrecking-controls",
   "status": "ready-for-review",
-  "nextEntryPoint": "Push the localization branch and open a draft pull request",
+  "nextEntryPoint": "Push the Momentum 2 interaction branch and open a draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",
