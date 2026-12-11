@@ -62,6 +62,27 @@ export const stageManifest = Object.freeze({
     entry: '/src/stages/stage-04/stage-04.js',
     next: Object.freeze(['stage-04']),
   }),
+  'stage-05': Object.freeze({
+    id: 'stage-05',
+    title: 'Elektrische Leistung / Electric power',
+    page: '/stage-05.html',
+    entry: '/src/stages/stage-05/intro.js',
+    next: Object.freeze(['electric-power-02']),
+  }),
+  'electric-power-02': Object.freeze({
+    id: 'electric-power-02',
+    title: 'Elektrische Leistung: Simulation / Electric power: Simulation',
+    page: '/electric-power-02.html',
+    entry: '/src/stages/stage-05/electric-power-02.js',
+    next: Object.freeze(['electric-power-03']),
+  }),
+  'electric-power-03': Object.freeze({
+    id: 'electric-power-03',
+    title: 'Elektroherd & Test / Electric Stove & Quiz',
+    page: '/electric-power-03.html',
+    entry: '/src/stages/stage-05/electric-power-03.js',
+    next: Object.freeze(['stage-05']),
+  }),
 });
 
 export const stageIds = Object.freeze(Object.keys(stageManifest));

@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "ohms-law-subpages",
-  "branch": "task/ohms-law-subpages",
+  "taskId": "electric-power",
+  "branch": "task/electric-power",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the Ohm's Law 3-page flow and Matter.js simulation",
+  "nextEntryPoint": "Review the Electric Power (Joule heating) lesson and simulation",
   "validation": {
     "format": "passed",
     "lint": "passed",

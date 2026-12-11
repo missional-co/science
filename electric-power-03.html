@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Wie ein Elektroherd mit Joule’scher Wärme funktioniert und Kurztest. / How an electric stove works with Joule heating and quick quiz."
+    />
+    <title>Elektroherd &amp; Test / Electric Stove &amp; Quiz | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Lektion 05.3 / Lesson 05.3</p>
+          <h1 class="intro__title" id="stage-title">
+            Elektroherd &amp; Test / Electric Stove &amp; Quiz
+          </h1>
+          <p class="intro__lead" lang="de">
+            Ein klassischer Elektroherd (keine Induktion) nutzt Joule’sche Wärme: Strom fließt durch
+            Heizdrähte mit unterschiedlichem Widerstand R. Je kleiner R bei fester Spannung, desto
+            größer Stromstärke I und Heizleistung P.
+          </p>
+          <p class="intro__lead" lang="en">
+            A classic electric stove (not induction) uses Joule heating: current flows through
+            heating wires of different resistance R. At a fixed voltage, lower R means higher
+            current I and more heat power P.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="stove-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Simulation / Simulation</p>
+              <h2 class="simulation-card__title" id="stove-title">
+                5 Heizdrähte / 5 Heating Wires (U = 12 V / V = 12 V)
+              </h2>
+            </div>
+          </div>
+          <div class="simulation-card__canvas-wrap">
+            <canvas
+              id="stove-canvas"
+              class="simulation-card__canvas"
+              width="760"
+              height="260"
+              aria-label="Elektroherd-Heizdraht-Simulation / Electric stove heating wire simulation"
+            ></canvas>
+          </div>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control" for="wire-select">
+              <span lang="de">Heizdraht wählen</span> / <span lang="en">Choose heating wire</span>:
+              <select id="wire-select">
+                <option value="1">Draht 1 / Wire 1 (1 Ω — sehr heiß / very hot)</option>
+                <option value="2">Draht 2 / Wire 2 (2 Ω)</option>
+                <option value="4" selected>Draht 3 / Wire 3 (4 Ω)</option>
+                <option value="8">Draht 4 / Wire 4 (8 Ω)</option>
+                <option value="16">Draht 5 / Wire 5 (16 Ω — mild / low heat)</option>
+              </select>
+            </label>
+          </div>
+          <p class="lesson-result" aria-live="polite">
+            <strong id="stove-readout">R: 4 Ω | I: 3,00 A | P: 36,0 W</strong>
+          </p>
+        </section>
+        <section class="lesson-quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Kurztest: Joule’sche Wärme / Quick check: Joule heating</h2>
+          <form id="lesson-quiz">
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Durch einen Heizdraht mit R = 5 Ω fließt ein Strom von I = 2 A. Wie groß ist die
+                  Leistung P?</span
+                >
+                <span lang="en"
+                  >A current of I = 2 A flows through a heating wire with R = 5 Ω. What is the
+                  power P?</span
+                >
+              </legend>
+              <label><input type="radio" name="answer" value="a" /> 10 W</label>
+              <label><input type="radio" name="answer" value="b" /> 20 W</label>
+              <label><input type="radio" name="answer" value="c" /> 50 W</label>
+            </fieldset>
+            <button type="submit">Antwort prüfen / Check answer</button>
+            <p id="quiz-feedback" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p><a href="/electric-power-02.html">Zurück: Simulation / Back: Simulation</a></p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/stage-05/electric-power-03.js"></script>
+  </body>
+</html>
