@@ -189,9 +189,16 @@ const drawScene = () => {
   const heatRatio = (resistance - 1) / 9;
   ctx.fillStyle = `rgba(249, 115, 22, ${0.15 + heatRatio * 0.35})`;
   ctx.fillRect(PIPE_X - halfGap - 16, PIPE_TOP_Y, (halfGap + 16) * 2, PIPE_BOTTOM_Y - PIPE_TOP_Y);
-  ctx.strokeStyle = `rgb(${220 + Math.round(heatRatio * 35)}, ${120 - Math.round(heatRatio * 50)}, 40)`;
+  ctx.strokeStyle = `rgb(${220 + Math.round(heatRatio * 35)}, ${
+    120 - Math.round(heatRatio * 50)
+  }, 40)`;
   ctx.lineWidth = 2;
-  ctx.strokeRect(PIPE_X - halfGap - 16, PIPE_TOP_Y, (halfGap + 16) * 2, PIPE_BOTTOM_Y - PIPE_TOP_Y);
+  ctx.strokeRect(
+    PIPE_X - halfGap - 16,
+    PIPE_TOP_Y,
+    (halfGap + 16) * 2,
+    PIPE_BOTTOM_Y - PIPE_TOP_Y,
+  );
 
   // Atom pegs
   ctx.fillStyle = '#fb923c';
@@ -266,7 +273,11 @@ const step = () => {
       Body.applyForce(e, e.position, { x: (Math.random() - 0.5) * 0.00004, y: 0 });
     }
 
-    if (e.prevY <= EXIT_LINE_Y && e.position.y > EXIT_LINE_Y && Math.abs(e.position.x - PIPE_X) < 60) {
+    if (
+      e.prevY <= EXIT_LINE_Y &&
+      e.position.y > EXIT_LINE_Y &&
+      Math.abs(e.position.x - PIPE_X) < 60
+    ) {
       exitTimestamps.push(now);
     }
     e.prevY = e.position.y;
