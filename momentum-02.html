@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Abrissbirne / Wrecking ball | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite"
+          ><span class="site-header__mark" aria-hidden="true">SL</span><span>Science Lab</span></a
+        ><button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Impuls 2 von 3 / Momentum 2 of 3</p>
+          <h1 class="intro__title" id="stage-title">
+            Abrissbirne gegen Mauer / Wrecking ball vs. wall
+          </h1>
+          <p class="intro__lead" lang="de">
+            Beim Herunterschwingen wird Lageenergie zu Bewegungsenergie. Die schwere Kugel kann mehr
+            Impuls übertragen.
+          </p>
+          <p class="intro__lead" lang="en">
+            As it swings down, potential energy becomes kinetic energy. A heavier ball can transfer
+            more momentum.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="wrecking-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title" id="wrecking-title">
+                Abrissbirne / Wrecking ball
+              </h2>
+            </div>
+          </div>
+          <canvas
+            class="simulation-card__canvas"
+            id="wrecking-canvas"
+            width="640"
+            height="360"
+            aria-label="Abrissbirne trifft eine Blockmauer / Wrecking ball hits a block wall"
+          ></canvas>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control" for="ball-density"
+              >Dichte / Density: <output id="ball-density-value"></output
+              ><input
+                id="ball-density"
+                type="range"
+                min="0.0005"
+                max="0.05"
+                step="0.0005"
+                value="0.05" /></label
+            ><label class="simulation-card__control" for="release-angle"
+              >Winkel / Angle: <output id="release-angle-value"></output>°<input
+                id="release-angle"
+                type="range"
+                min="20"
+                max="70"
+                step="1"
+                value="55" /></label
+            ><label class="simulation-card__control" for="wrecking-gravity"
+              >Schwerkraft / Gravity: <output id="wrecking-gravity-value"></output
+              ><input id="wrecking-gravity" type="range" min="0.4" max="1.4" step="0.1" value="1"
+            /></label>
+            <div class="simulation-card__action">
+              <button id="wrecking-start" type="button">
+                Reset &amp; Start / Zurücksetzen &amp; Start
+              </button>
+              <p
+                class="simulation-card__status"
+                id="wrecking-status"
+                role="status"
+                aria-live="polite"
+              >
+                Bereit / Ready
+              </p>
+            </div>
+            <button id="wrecking-pause" type="button">Pause / Pause</button
+            ><button id="wrecking-reset" type="button">Reset / Zurücksetzen</button>
+          </div>
+          <div class="simulation-card__legend">
+            <p>Heavy ball: 0.05 · Light ball: 0.0005 (Matter.js model density)</p>
+            <button id="preset-heavy" type="button">Heavy ball / Schwere Kugel</button>
+            <button id="preset-light" type="button">Light ball / Leichte Kugel</button>
+            <p>
+              Geschwindigkeit / Speed: <output id="wrecking-speed">0</output> · Masse / Mass:
+              <output id="wrecking-mass">0</output> · Impuls / Momentum:
+              <output id="wrecking-momentum">0</output>
+            </p>
+          </div>
+        </section>
+        <section class="lesson-quiz">
+          <h2>Mini-Quiz / Mini quiz</h2>
+          <form id="wrecking-quiz">
+            <fieldset>
+              <legend>
+                Was passiert bei gleicher Geschwindigkeit mit kleinerer Masse? / What happens with
+                less mass at the same speed?
+              </legend>
+              <label
+                ><input type="radio" name="answer" value="a" /> Der Impuls steigt. / Momentum
+                increases.</label
+              ><label
+                ><input type="radio" name="answer" value="b" /> Der Impuls sinkt. / Momentum
+                decreases.</label
+              ><label
+                ><input type="radio" name="answer" value="c" /> Der Impuls bleibt gleich. / Momentum
+                stays the same.</label
+              >
+            </fieldset>
+            <p role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p><a href="/stage-03.html">Zurück: Impuls verstehen / Back: Understanding momentum</a></p>
+        <p><a href="/momentum-03.html">Weiter: Impulsübertragung / Next: Momentum transfer</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a
+          ><a href="/legal-notice.html">Impressum / Legal notice</a
+          ><a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/momentum/wrecking.js"></script>
+  </body>
+</html>

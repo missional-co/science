@@ -14,6 +14,8 @@ export default defineConfig({
         gravity02: resolve(import.meta.dirname, 'gravity-02.html'),
         stage02: resolve(import.meta.dirname, 'stage-02.html'),
         stage03: resolve(import.meta.dirname, 'stage-03.html'),
+        momentum02: resolve(import.meta.dirname, 'momentum-02.html'),
+        momentum03: resolve(import.meta.dirname, 'momentum-03.html'),
         stage04: resolve(import.meta.dirname, 'stage-04.html'),
       },
     },

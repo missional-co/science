@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Impulsübertragung / Momentum transfer | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/"
+          ><span class="site-header__mark">SL</span><span>Science Lab</span></a
+        ><button
+          class="site-header__theme-toggle"
+          id="theme-toggle"
+          type="button"
+          aria-label="Dunkelmodus / Dark mode"
+          aria-pressed="false"
+        >
+          🌙
+        </button>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro">
+          <p class="intro__eyebrow">Impuls 3 von 3 / Momentum 3 of 3</p>
+          <h1 class="intro__title">Impulsübertragung / Momentum transfer</h1>
+          <p class="intro__lead" lang="de">
+            Bei einem Stoß kann Impuls von einem Körper zum anderen wandern. Ohne äußeren Impuls
+            bleibt die Summe gleich.
+          </p>
+          <p class="intro__lead" lang="en">
+            In a collision, momentum can move between objects. Without an external impulse, the
+            total stays the same.
+          </p>
+        </section>
+        <section class="simulation-card">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Experiment / Experiment</p>
+              <h2 class="simulation-card__title">
+                Stoß auf reibungsfreier Bahn / Collision on a frictionless track
+              </h2>
+            </div>
+          </div>
+          <canvas
+            class="simulation-card__canvas"
+            id="collision-canvas"
+            width="640"
+            height="260"
+          ></canvas>
+          <div class="simulation-card__controls">
+            <label class="simulation-card__control"
+              >m A: <output id="mass-a-value"></output
+              ><input id="mass-a" type="range" min="1" max="8" value="3" /></label
+            ><label class="simulation-card__control"
+              >m B: <output id="mass-b-value"></output
+              ><input id="mass-b" type="range" min="1" max="8" value="2" /></label
+            ><label class="simulation-card__control"
+              >v A: <output id="velocity-a-value"></output
+              ><input id="velocity-a" type="range" min="-6" max="6" value="4" /></label
+            ><label class="simulation-card__control"
+              >v B: <output id="velocity-b-value"></output
+              ><input id="velocity-b" type="range" min="-6" max="6" value="0"
+            /></label>
+            <div class="simulation-card__action">
+              <button id="collision-start" type="button">
+                Reset &amp; Start / Zurücksetzen &amp; Start
+              </button>
+              <p
+                class="simulation-card__status"
+                id="collision-status"
+                role="status"
+                aria-live="polite"
+              >
+                Bereit / Ready
+              </p>
+            </div>
+            <button id="collision-reset" type="button">Reset / Zurücksetzen</button>
+          </div>
+          <p class="lesson-result">
+            p A: <output id="momentum-a"></output> · p B: <output id="momentum-b"></output> · Gesamt
+            vorher / total before: <output id="total-before"></output> · Gesamt nachher / total
+            after: <output id="total-after"></output>
+          </p>
+        </section>
+        <section class="lesson-quiz">
+          <h2>Mini-Quiz / Mini quiz</h2>
+          <form id="collision-quiz">
+            <fieldset>
+              <legend>
+                Welche Größe bleibt bei einem Stoß ohne äußeren Impuls erhalten? / Which quantity is
+                conserved in a collision without external impulse?
+              </legend>
+              <label
+                ><input type="radio" name="answer" value="a" /> Geschwindigkeit / Velocity</label
+              ><label
+                ><input type="radio" name="answer" value="b" /> Gesamtimpuls / Total momentum</label
+              ><label
+                ><input type="radio" name="answer" value="c" /> Bewegungsenergie / Kinetic
+                energy</label
+              >
+            </fieldset>
+            <p role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <p><a href="/momentum-02.html">Zurück: Abrissbirne / Back: Wrecking ball</a></p>
+        <p>
+          <a href="/stage-03.html">Nochmal: Impuls verstehen / Repeat: Understanding momentum</a>
+        </p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Legal">
+          <a href="/privacy.html">Datenschutz / Privacy</a
+          ><a href="/legal-notice.html">Impressum / Legal notice</a
+          ><a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/momentum/collision.js"></script>
+  </body>
+</html>

@@ -100,6 +100,28 @@
         "U=RI",
         "V=IR"
       ]
+    },
+    "momentum-02": {
+      "topic": "momentum",
+      "tags": [
+        "Abrissbirne",
+        "Wrecking ball",
+        "Stoß",
+        "Collision",
+        "Impulsübertragung",
+        "Momentum transfer"
+      ]
+    },
+    "momentum-03": {
+      "topic": "momentum",
+      "tags": [
+        "Impulsübertragung",
+        "Momentum transfer",
+        "Erhaltung",
+        "Conservation",
+        "Stoß",
+        "Collision"
+      ]
     }
   }
 }
