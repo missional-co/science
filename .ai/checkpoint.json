@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "gravity-subpages",
-  "branch": "task/gravity-subpages",
+  "taskId": "momentum-lesson-update",
+  "branch": "task/momentum-lesson-update-pr",
   "status": "ready-for-review",
-  "nextEntryPoint": "Open a pull request for the three-part Gravity lesson",
+  "nextEntryPoint": "Review and publish the Momentum lesson pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",

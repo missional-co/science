@@ -695,6 +695,16 @@ button {
   margin-top: var(--space-8);
 }
 
+.lesson-quiz [role='status'][data-result='correct'] {
+  color: #167043;
+  font-weight: 700;
+}
+
+.lesson-quiz [role='status'][data-result='incorrect'] {
+  color: #a52a1b;
+  font-weight: 700;
+}
+
 .lesson-explanation h2,
 .lesson-worked h2,
 .lesson-quiz h2 {

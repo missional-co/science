@@ -1,4 +1,5 @@
 import '../../scripts/main.js';
+import { mountChoiceQuiz } from '../momentum/quiz.js';
 
 const mass = document.getElementById('mass');
 const velocity = document.getElementById('velocity');
@@ -6,7 +7,6 @@ const massValue = document.getElementById('mass-value');
 const velocityValue = document.getElementById('velocity-value');
 const result = document.getElementById('calculated-result');
 const quiz = document.getElementById('lesson-quiz');
-const feedback = document.getElementById('quiz-feedback');
 const formatNumber = (value) =>
   new Intl.NumberFormat('de-DE', { maximumFractionDigits: 2 }).format(value);
 
@@ -24,26 +24,19 @@ const mount = () => {
   const options = { signal: controller.signal };
   mass.addEventListener('input', update, options);
   velocity.addEventListener('input', update, options);
-  quiz.addEventListener(
-    'submit',
-    (event) => {
-      event.preventDefault();
-      const answer = new globalThis.FormData(quiz).get('answer');
-      if (!answer) {
-        feedback.textContent = 'Bitte wähle eine Antwort. / Please choose an answer.';
-      } else if (answer === 'a') {
-        feedback.textContent =
-          'Richtig: 4 kg · (−2 m/s) = −8 kg·m/s. / Correct: 4 kg · (−2 m/s) = −8 kg·m/s.';
-      } else {
-        feedback.textContent = 'Versuche es noch einmal. / Try again.';
-      }
+  const disposeQuiz = mountChoiceQuiz({
+    form: quiz,
+    correctValue: 'b',
+    messages: {
+      correct: 'Richtig: 4 kg · 3 m/s = 12 kg·m/s. / Correct: 4 kg · 3 m/s = 12 kg·m/s.',
+      incorrect: 'Noch einmal: p = m · v. / Try again: p = m · v.',
     },
-    options,
-  );
+  });
   window.addEventListener(
     'pagehide',
     () => {
       controller.abort();
+      disposeQuiz();
       controller = undefined;
     },
     options,

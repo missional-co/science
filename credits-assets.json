@@ -22,5 +22,21 @@
     "location": "Static hosting",
     "license": "Service attribution — no software license claimed",
     "url": "https://www.netlify.com"
+  },
+  {
+    "name": "Wikipedia: Impuls (Physik)",
+    "role": "Factual reference for Momentum lesson",
+    "creator": "Wikipedia contributors",
+    "location": "German article",
+    "license": "CC BY-SA",
+    "url": "https://de.wikipedia.org/wiki/Impuls_(Physik)"
+  },
+  {
+    "name": "Wikipedia: Momentum",
+    "role": "Factual reference for Momentum lesson",
+    "creator": "Wikipedia contributors",
+    "location": "English article",
+    "license": "CC BY-SA",
+    "url": "https://en.wikipedia.org/wiki/Momentum"
   }
 ]

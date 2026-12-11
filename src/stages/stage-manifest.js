@@ -25,7 +25,21 @@ export const stageManifest = Object.freeze({
     title: 'Impuls / Momentum',
     page: '/stage-03.html',
     entry: '/src/stages/stage-03/stage-03.js',
-    next: Object.freeze([]),
+    next: Object.freeze(['momentum-02']),
+  }),
+  'momentum-02': Object.freeze({
+    id: 'momentum-02',
+    title: 'Abrissbirne / Wrecking ball',
+    page: '/momentum-02.html',
+    entry: '/src/stages/momentum/wrecking.js',
+    next: Object.freeze(['momentum-03']),
+  }),
+  'momentum-03': Object.freeze({
+    id: 'momentum-03',
+    title: 'Impulsübertragung / Momentum transfer',
+    page: '/momentum-03.html',
+    entry: '/src/stages/momentum/collision.js',
+    next: Object.freeze(['stage-03']),
   }),
   'stage-04': Object.freeze({
     id: 'stage-04',
