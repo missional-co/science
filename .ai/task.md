@@ -1,10 +1,10 @@
 # Task handoff
 
-- ID: shared-navigation-styling
-- Branch: task/shared-navigation-styling-rebased
-- Goal: add consistent lesson actions and refine preference controls.
-- Scope: lesson pages, homepage directory, shared styles, localized shell, tests, `.ai/`.
+- ID: cookie-information-table
+- Branch: task/cookie-information-table
+- Goal: explain site cookies simply and list their uses and choices.
+- Scope: `cookie.html`, shared styles, privacy tests, `.ai/`.
 - Status: ready for review
-- Done: lesson action pattern, Gravity submodule sequence, concise titles, a right-aligned cookie-emoji control, and navigation-panel preference controls. The Delete all cookies button has an automated interaction test.
-- Checks: `npm run format`, `npm run lint`, `npm test`, and `npm run build` passed.
-- Next: commit and push the rebased replacement branch, then open a replacement draft PR.
+- Done: bilingual explanation and three-cookie table added.
+- Checks: formatting, lint, tests, and production build passed.
+- Next: run full validation, then commit, push, and open a draft PR.

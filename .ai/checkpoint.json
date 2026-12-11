@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "shared-navigation-styling",
-  "branch": "task/shared-navigation-styling-rebased",
+  "taskId": "cookie-information-table",
+  "branch": "task/cookie-information-table",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the replacement pull request for rebased shared navigation styling",
+  "nextEntryPoint": "Push the cookie information branch and open a draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",
