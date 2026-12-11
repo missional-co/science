@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Wie ein Elektroherd mit Joule’scher Wärme funktioniert und Kurztest. / How an electric stove works with Joule heating and quick quiz."
+    />
+    <title>Elektroherd &amp; Test / Electric Stove &amp; Quiz | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Lektion 05.3 / Lesson 05.3</p>
+          <h1 class="intro__title" id="stage-title">
+            Elektroherd &amp; Test / Electric Stove &amp; Quiz
+          </h1>
+          <p class="intro__lead" lang="de">
+            Ein klassischer Elektroherd (keine Induktion) nutzt Joule’sche Wärme: Strom fließt durch
+            Heizdrähte mit unterschiedlichem Widerstand R. Je kleiner R bei fester Spannung, desto
+            größer Stromstärke I und Heizleistung P.
+          </p>
+          <p class="intro__lead" lang="en">
+            A classic electric stove (not induction) uses Joule heating: current flows through
+            heating wires of different resistance R. At a fixed voltage, lower R means higher
+            current I and more heat power P.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="stove-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="welcome-card__label">Simulation / Simulation</p>
+              <h2 class="simulation-card__title" id="stove-title">
+                5 Heizstufen / 5 Heat Settings (230 V)
+              </h2>
+            </div>
+          </div>
+          <div class="simulation-card__canvas-wrap">
+            <canvas
+              id="stove-canvas"
+              class="simulation-card__canvas"
+              width="760"
+              height="260"
+              aria-label="Elektroherd-Heizdraht-Simulation / Electric stove heating wire simulation"
+            ></canvas>
+          </div>
+          <fieldset
+            class="simulation-card__controls simulation-card__controls--stove"
+            id="cooker-dial"
+          >
+            <legend>
+              <span lang="de">Herdregler (Widerstand R)</span> /
+              <span lang="en">Cooker dial (Resistance R)</span>
+            </legend>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="160"
+              aria-label="Stufe 1, 160 Ω / Setting 1, 160 Ω"
+              aria-pressed="false"
+            >
+              1
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="80"
+              aria-label="Stufe 2, 80 Ω / Setting 2, 80 Ω"
+              aria-pressed="false"
+            >
+              2
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="40"
+              aria-label="Stufe 3, 40 Ω / Setting 3, 40 Ω"
+              aria-pressed="true"
+            >
+              3
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="20"
+              aria-label="Stufe 4, 20 Ω / Setting 4, 20 Ω"
+              aria-pressed="false"
+            >
+              4
+            </button>
+            <button
+              class="stove-switch"
+              type="button"
+              data-resistance="10"
+              aria-label="Stufe 5, 10 Ω / Setting 5, 10 Ω"
+              aria-pressed="false"
+            >
+              5
+            </button>
+          </fieldset>
+          <p class="lesson-result" aria-live="polite">
+            <strong id="stove-readout">R: 40 Ω | I: 5,75 A | P: 1.322,5 W</strong>
+          </p>
+        </section>
+        <section class="lesson-quiz" aria-labelledby="quiz-title">
+          <h2 id="quiz-title">Kurztest: Joule’sche Wärme / Quick check: Joule heating</h2>
+          <form id="lesson-quiz">
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Durch einen Heizdraht mit R = 5 Ω fließt ein Strom von I = 2 A. Wie groß ist die
+                  Leistung P?</span
+                >
+                <span lang="en"
+                  >A current of I = 2 A flows through a heating wire with R = 5 Ω. What is the power
+                  P?</span
+                >
+              </legend>
+              <label><input type="radio" name="answer" value="a" /> 10 W</label>
+              <label><input type="radio" name="answer" value="b" /> 20 W</label>
+              <label><input type="radio" name="answer" value="c" /> 50 W</label>
+            </fieldset>
+            <button type="submit">Antwort prüfen / Check answer</button>
+            <p id="quiz-feedback" role="status" aria-live="polite"></p>
+            <fieldset>
+              <legend>
+                <span lang="de"
+                  >Bei konstanter Spannung: Warum wird der Heizdraht bei kleinerem Widerstand heller
+                  und heißer? Bedeutet ein größerer Widerstand immer mehr Wärme?</span
+                >
+                <span lang="en"
+                  >At a fixed voltage, why does a lower resistance make the heating wire brighter
+                  and hotter? Does higher resistance always mean more heat?</span
+                >
+              </legend>
+              <label for="resistance-answer">
+                <span lang="de">Notiere deine Erklärung.</span> /
+                <span lang="en">Write your explanation.</span>
+              </label>
+              <textarea id="resistance-answer" rows="2"></textarea>
+              <button id="check-resistance-answer" type="button">
+                Antwort absenden / Submit answer
+              </button>
+              <button id="show-resistance-hint" type="button" hidden>
+                Hinweis anzeigen / Show hint
+              </button>
+              <p id="resistance-feedback" role="status" aria-live="polite"></p>
+            </fieldset>
+          </form>
+        </section>
+        <p><a href="/electric-power-02.html">Zurück: Simulation / Back: Simulation</a></p>
+        <p><a href="/">Zur Startseite / Back home</a></p>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/stage-05/electric-power-03.js"></script>
+  </body>
+</html>
