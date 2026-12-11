@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "homepage-card-search",
-  "branch": "task/homepage-card-search",
+  "taskId": "shared-navigation-styling",
+  "branch": "task/shared-navigation-styling",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review unified homepage topic cards and refined fuzzy search in the draft pull request",
+  "nextEntryPoint": "Review the Gravity submodule layout in the existing draft pull request",
   "validation": {
     "format": "passed",
     "lint": "passed",
