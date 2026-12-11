@@ -8,6 +8,7 @@ const stageHtml = readFileSync('stage-01.html', 'utf8');
 const privacyHtml = readFileSync('privacy.html', 'utf8');
 const legalHtml = readFileSync('legal-notice.html', 'utf8');
 const creditsSource = readFileSync('credits.html', 'utf8');
+const cookiePage = readFileSync('cookie.html', 'utf8');
 const themeSource = readFileSync('src/scripts/theme.js', 'utf8');
 const cookieDocumentation = readFileSync('cookie.md', 'utf8');
 
@@ -31,6 +32,11 @@ assert.match(themeSource, /science-lab-theme/);
 assert.match(themeSource, /Path=\//);
 assert.match(themeSource, /SameSite=Lax/);
 assert.match(cookieDocumentation, /science-lab-theme/);
+assert.match(cookiePage, /<table>/);
+assert.match(cookiePage, /science-lab-language/);
+assert.match(cookiePage, /science-lab-cookie-consent/);
+assert.match(cookiePage, /Cookies sind kleine Einstellungen/);
+assert.match(cookiePage, /Cookies are small settings/);
 
 execFileSync(process.execPath, ['scripts/generate-credits.mjs'], { stdio: 'inherit' });
 const creditsHtml = readFileSync('dist/credits.html', 'utf8');
