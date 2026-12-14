@@ -169,6 +169,7 @@ button {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
   border-radius: 50%;
+  color: var(--color-ink);
   cursor: pointer;
   display: inline-flex;
   height: 2.5rem;
@@ -202,10 +203,14 @@ button {
 }
 
 .site-navigation__panel {
-  background: #1a242d;
+  --navigation-background: #1a242d;
+  --navigation-foreground: #f6f1e7;
+  --navigation-muted: #cbd5df;
+  background-color: var(--navigation-background);
   border-left: 0.1rem solid rgb(255 255 255 / 12%);
   bottom: 0;
-  color: #f6f1e7;
+  color: var(--navigation-foreground);
+  color-scheme: dark;
   display: flex;
   flex-direction: column;
   max-width: 24rem;
@@ -216,6 +221,15 @@ button {
   transform: translateX(100%);
   transition: transform 160ms ease-out;
   width: min(86vw, 24rem);
+}
+
+/* Keep every navigation control readable regardless of the page theme. */
+.site-navigation__panel :where(a, button, summary, label, legend) {
+  color: var(--navigation-foreground);
+}
+
+.site-navigation__panel :where(a, button, summary) {
+  background-color: transparent;
 }
 
 .site-navigation__footer {
@@ -321,7 +335,7 @@ button {
 
 .site-navigation__submenu .site-navigation__link {
   border-bottom: 0;
-  color: #cbd5df;
+  color: var(--navigation-muted);
   font-size: 1rem;
   padding: var(--space-2) var(--space-3);
 }
