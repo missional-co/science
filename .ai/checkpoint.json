@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "lesson-learning-sequence",
-  "branch": "task/lesson-learning-sequence",
+  "taskId": "density-lesson-plan",
+  "branch": "task/density-lesson-plan",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the lesson sequence and homepage simplification in the draft pull request",
+  "nextEntryPoint": "Review the completed density lesson implementation and interactive lab",
   "validation": {
     "format": "passed",
     "lint": "passed",
