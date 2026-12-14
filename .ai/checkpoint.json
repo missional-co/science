@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "density-hand-held-ball-comparison",
+  "taskId": "main-lessons-navigation-only",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review that both Density 2 balls are visibly held in line-art hands",
+  "nextEntryPoint": "Review that Lessons navigation shows only main topic entries",
   "validation": {
     "format": "passed",
     "lint": "passed",

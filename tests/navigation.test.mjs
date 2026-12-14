@@ -11,16 +11,8 @@ assert.deepEqual(
   ['Home', 'Lessons / Lektionen', 'Others'],
 );
 assert.deepEqual(
-  navigation[1].items[0].items.map((item) => item.href),
-  ['/stage-01.html', '/gravity-02.html', '/stage-02.html'],
-);
-assert.deepEqual(
-  navigation[1].items.slice(1, 4).map((item) => item.href),
-  ['/stage-03.html', '/stage-04.html', '/stage-05.html'],
-);
-assert.deepEqual(
-  navigation[1].items[4].items.map((item) => item.href),
-  ['/density-01.html', '/density-02.html', '/density-03.html'],
+  navigation[1].items.map((item) => item.href),
+  ['/stage-01.html', '/stage-03.html', '/stage-04.html', '/stage-05.html', '/density-01.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),

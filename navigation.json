@@ -7,21 +7,8 @@
     "label": "Lessons / Lektionen",
     "items": [
       {
-        "label": "Gravity / Gravitation",
-        "items": [
-          {
-            "href": "/stage-01.html",
-            "label": "1. Intro: Free fall / Freier Fall"
-          },
-          {
-            "href": "/gravity-02.html",
-            "label": "2. Orbit / Umlaufbahn"
-          },
-          {
-            "href": "/stage-02.html",
-            "label": "3. F = G·m₁·m₂ / r²"
-          }
-        ]
+        "href": "/stage-01.html",
+        "label": "Gravity / Gravitation"
       },
       {
         "href": "/stage-03.html",
@@ -36,21 +23,8 @@
         "label": "Electric power / Elektrische Leistung"
       },
       {
-        "label": "Density / Dichte",
-        "items": [
-          {
-            "href": "/density-01.html",
-            "label": "1. What is density? / Was ist Dichte?"
-          },
-          {
-            "href": "/density-02.html",
-            "label": "2. Density and weight / Dichte und Gewicht"
-          },
-          {
-            "href": "/density-03.html",
-            "label": "3. Explain density / Dichte erklären"
-          }
-        ]
+        "href": "/density-01.html",
+        "label": "Density / Dichte"
       }
     ]
   },
