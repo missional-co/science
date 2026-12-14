@@ -165,8 +165,12 @@ export const mountNavigation = () => {
     }
   });
 
-  if (preferences) panel.append(close, preferences, list);
-  else panel.append(close, list);
+  if (preferences) {
+    const footer = documentRef.createElement('footer');
+    footer.className = 'site-navigation__footer';
+    footer.append(preferences);
+    panel.append(close, list, footer);
+  } else panel.append(close, list);
   overlay.append(backdrop, panel);
   documentRef.body.append(overlay);
 };

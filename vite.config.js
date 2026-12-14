@@ -16,25 +16,25 @@ const escaped = (value) =>
 const preferenceControls = () => `
   <form class="site-preferences" aria-label="${escaped(common.en.preferences.label)} / ${escaped(common.de.preferences.label)}">
     <fieldset class="site-preferences__group">
-      <legend><span lang="en">${escaped(common.en.preferences.language)}</span><span lang="de">${escaped(common.de.preferences.language)}</span></legend>
+      <legend><i class="fa-solid fa-globe" aria-hidden="true"></i><span lang="en">${escaped(common.en.preferences.language)}</span><span lang="de">${escaped(common.de.preferences.language)}</span></legend>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.english)}">
         <input type="radio" name="language" value="en" />
-        <span aria-hidden="true">🇬🇧</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.english)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.english)}</span>
+        <span class="site-preferences__option-label">EN</span>
       </label>
       <label class="site-preferences__option" title="${escaped(common.de.preferences.german)}">
         <input type="radio" name="language" value="de" />
-        <span aria-hidden="true">🇩🇪</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.german)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.german)}</span>
+        <span class="site-preferences__option-label">DE</span>
       </label>
     </fieldset>
     <fieldset class="site-preferences__group">
-      <legend><span lang="en">${escaped(common.en.preferences.theme)}</span><span lang="de">${escaped(common.de.preferences.theme)}</span></legend>
+      <legend><i class="fa-solid fa-circle-half-stroke" aria-hidden="true"></i><span lang="en">${escaped(common.en.preferences.theme)}</span><span lang="de">${escaped(common.de.preferences.theme)}</span></legend>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.light)}">
         <input type="radio" name="theme" value="light" />
-        <span aria-hidden="true">☀️</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.light)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.light)}</span>
+        <i class="fa-solid fa-sun" aria-hidden="true"></i><span class="site-preferences__option-label"><span lang="en">Light</span><span lang="de">Hell</span></span>
       </label>
       <label class="site-preferences__option" title="${escaped(common.en.preferences.dark)}">
         <input type="radio" name="theme" value="dark" />
-        <span aria-hidden="true">🌙</span><span class="site-preferences__option-label" lang="en">${escaped(common.en.preferences.dark)}</span><span class="site-preferences__option-label" lang="de">${escaped(common.de.preferences.dark)}</span>
+        <i class="fa-solid fa-moon" aria-hidden="true"></i><span class="site-preferences__option-label"><span lang="en">Dark</span><span lang="de">Dunkel</span></span>
       </label>
     </fieldset>
   </form>`;

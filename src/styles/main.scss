@@ -202,9 +202,12 @@ button {
 }
 
 .site-navigation__panel {
-  background: var(--color-surface);
-  border-left: 0.1rem solid var(--color-line);
+  background: #1a242d;
+  border-left: 0.1rem solid rgb(255 255 255 / 12%);
   bottom: 0;
+  color: #f6f1e7;
+  display: flex;
+  flex-direction: column;
   max-width: 24rem;
   padding: var(--space-6);
   position: absolute;
@@ -215,17 +218,16 @@ button {
   width: min(86vw, 24rem);
 }
 
-.site-navigation__panel .site-preferences {
-  border-bottom: 0.1rem solid var(--color-line);
-  clear: both;
+.site-navigation__footer {
+  border-top: 0.1rem solid rgb(255 255 255 / 14%);
+  margin-top: auto;
+  padding-top: var(--space-4);
+}
+
+.site-navigation__footer .site-preferences {
   display: grid;
   gap: var(--space-3);
   margin: 0;
-  padding: var(--space-12) 0 var(--space-4);
-}
-
-.site-navigation__panel .site-preferences__group {
-  flex-wrap: wrap;
 }
 
 .site-navigation--open .site-navigation__panel {
@@ -235,41 +237,55 @@ button {
 .site-navigation__close {
   align-items: center;
   background: transparent;
-  border: 0.1rem solid var(--color-line);
+  border: 0.1rem solid rgb(255 255 255 / 24%);
   border-radius: 50%;
-  color: var(--color-ink);
+  color: #f6f1e7;
   cursor: pointer;
   display: inline-flex;
-  float: right;
+  flex: 0 0 auto;
   height: 2.5rem;
   justify-content: center;
+  margin-left: auto;
   width: 2.5rem;
 }
 
 .site-navigation__list {
   clear: both;
   display: grid;
+  flex: 1;
   gap: var(--space-3);
   list-style: none;
   margin: 0;
-  padding: var(--space-12) 0 0;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--space-6) 0;
 }
 
 .site-navigation__link {
-  border-bottom: 0.1rem solid var(--color-line);
+  border-bottom: 0.1rem solid rgb(255 255 255 / 12%);
+  border-left: 0.2rem solid transparent;
+  color: #f6f1e7;
   display: block;
   font-size: 1.15rem;
-  padding: var(--space-3) 0;
+  padding: var(--space-3);
   text-decoration: none;
 }
 
+.site-navigation__link:hover,
+.site-navigation__link:focus-visible,
+.site-navigation__summary:hover {
+  background: rgb(255 255 255 / 7%);
+}
+
 .site-navigation__link[aria-current='page'] {
-  color: var(--color-accent-deep);
+  background: rgb(255 255 255 / 8%);
+  border-left-color: #d25b38;
+  color: #fff;
   font-weight: 700;
 }
 
 .site-navigation__dropdown {
-  border-bottom: 0.1rem solid var(--color-line);
+  border-bottom: 0.1rem solid rgb(255 255 255 / 12%);
 }
 
 .site-navigation__summary {
@@ -279,7 +295,7 @@ button {
   font-size: 1.15rem;
   justify-content: space-between;
   list-style: none;
-  padding: var(--space-3) 0;
+  padding: var(--space-3);
 }
 
 .site-navigation__summary::-webkit-details-marker {
@@ -295,18 +311,19 @@ button {
 }
 
 .site-navigation__submenu {
-  border-top: 0.1rem solid var(--color-line);
+  border-top: 0.1rem solid rgb(255 255 255 / 12%);
   display: grid;
   gap: var(--space-2);
   list-style: none;
   margin: 0;
-  padding: var(--space-2) 0 var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-2) var(--space-3) var(--space-4);
 }
 
 .site-navigation__submenu .site-navigation__link {
   border-bottom: 0;
+  color: #cbd5df;
   font-size: 1rem;
-  padding: var(--space-2) 0;
+  padding: var(--space-2) var(--space-3);
 }
 
 .site-navigation__submenu .site-navigation__submenu {
@@ -318,6 +335,49 @@ button {
 .site-navigation__submenu .site-navigation__summary {
   font-size: 1rem;
   padding: var(--space-2) 0;
+}
+
+.site-navigation__footer .site-preferences__group {
+  border: 0;
+  display: grid;
+  gap: var(--space-1);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.site-navigation__footer .site-preferences__group legend {
+  align-items: center;
+  color: #aebbc4;
+  display: flex;
+  font-size: 0.7rem;
+  gap: var(--space-1);
+  grid-column: 1 / -1;
+  letter-spacing: 0.08em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.site-navigation__footer .site-preferences__option {
+  background: rgb(255 255 255 / 6%);
+  border: 0.1rem solid transparent;
+  border-radius: 0.45rem;
+  color: #cbd5df;
+  gap: var(--space-1);
+  min-height: 2rem;
+  padding: var(--space-1) var(--space-2);
+}
+
+.site-navigation__footer .site-preferences__option:has(input:checked) {
+  background: rgb(255 255 255 / 13%);
+  border-color: rgb(255 255 255 / 30%);
+  box-shadow: none;
+  color: #fff;
+}
+
+.site-navigation__footer .site-preferences__option-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
 }
 
 .simulation-card__tip {
