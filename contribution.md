@@ -58,6 +58,62 @@ Use this when you or a coding agent can edit the repository.
 8. Explain what changed, list sources, mention image licenses, and include the
    checks you ran. Reviewers may request wording or science corrections.
 
+### How AI-assisted development works
+
+You do not need to tell an AI coding agent how to write every line of code. You
+give it the teaching plan, the sources, the visual requirements, and a clear
+request. The agent reads the repository instructions, changes the files, runs the
+checks, and reports what it did. It is an assistant for implementation, not the
+authority for science, classroom safety, copyright, or accessibility.
+
+#### A practical teacher-to-agent workflow
+
+1. **Prepare the brief.** Write the learning goal, age group, German and English
+   wording, activity steps, expected result, and sources. Use
+   [lessons/density.md](./lessons/density.md) as the example structure.
+2. **Give the agent the right context.** Tell it which brief to read and whether
+   attached images are references or approved assets. Ask it to read `AGENTS.md`,
+   `styleguide.md`, the relevant template, and `docs/site-contract.md` when the
+   lesson is interactive.
+3. **Make a small first request.** For example: “Build Lesson 1 from this brief.
+   Keep the page bilingual, use the existing design system, and ask before
+   guessing any scientific value.” Small steps are easier to review than one huge
+   request.
+4. **Let the agent inspect before editing.** It should identify the files it will
+   change and explain any assumptions. It should not replace unrelated work or
+   add a framework, tracking, remote asset, or unverified claim.
+5. **Review the result as a teacher.** Open the page and check the science,
+   language, age suitability, interaction flow, keyboard use, image meaning, and
+   whether the feedback teaches the intended idea. You do not need to understand
+   the code to review these things.
+6. **Ask for corrections in plain language.** Say “the iron side should be
+   heavier when the volumes match” or “the German wording is too difficult.” The
+   agent can make the code change from that classroom feedback.
+7. **Ask for evidence before sharing.** The agent should report the changed files,
+   sources and licenses used, assumptions, and the results of formatting, lint,
+   tests, and build checks.
+
+#### Example request to an AI coding agent
+
+```text
+Read AGENTS.md, styleguide.md, docs/site-contract.md, and lessons/sound.md.
+Build the proposed sound lesson in the existing bilingual style. Use only the
+sources and facts in the brief, ask me before inventing content, and treat the
+attached picture as a visual reference unless its license is supplied. Keep the
+interaction keyboard-accessible and friendly to low-spec computers. Before
+finishing, run the formatting, lint, test, and build checks and summarize every
+file you changed.
+```
+
+#### What the agent should not decide alone
+
+- whether a scientific statement is correct or safe for students;
+- whether a source, photograph, font, or generated image may be reused;
+- whether an experiment needs a safety warning or adult supervision;
+- whether a simplification changes the intended learning outcome;
+- whether a visual, color, animation, or interaction is accessible;
+- whether unrelated files or existing teacher work should be changed.
+
 GitHub's [Hello World guide](https://docs.github.com/en/get-started/start-your-journey/hello-world)
 explains repositories, branches, commits, and pull requests with screenshots.
 
