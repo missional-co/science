@@ -192,6 +192,93 @@ file you changed.
 - whether a visual, color, animation, or interaction is accessible;
 - whether unrelated files or existing teacher work should be changed.
 
+## If Git or coding is unfamiliar: give this file to your agent
+
+You can start without knowing Git, branches, or code. Save or download this
+`contribution.md` file into the root of the Science Lab repository, then give
+the repository to your coding agent.
+
+1. Download the repository from [GitHub](https://github.com/missional-co/science)
+   using **Code → Download ZIP**, or ask a developer to clone it.
+2. Unzip it and place `contribution.md` at the top level, next to `AGENTS.md`,
+   `package.json`, and `README.md`. Do not rename `AGENTS.md`.
+3. Open or import that repository folder in your coding agent. Do not paste only
+   one lesson file if the agent needs to update the site; it needs the complete
+   repository context.
+4. Attach your lesson brief, sources, and any image references. State clearly
+   whether each image is approved for reuse or inspiration only.
+5. Send this first instruction: “Before editing, read `AGENTS.md`,
+   `contribution.md`, `styleguide.md`, and `docs/site-contract.md`. Follow those
+   rules exactly. Inspect the repository and list the files you propose to
+   change. Do not edit until I approve that list.”
+6. Review the proposed files and the finished page as a teacher. Ask the agent
+   to run the repository checks and explain any failure before sharing the work.
+
+The agent must stop and ask if `AGENTS.md` is missing, if an image licence is
+unclear, or if the request would change shared styles. These instructions are
+for normal `task/*` work; only an explicitly approved maintainer may use the
+separate `break-glass/<reason>` process above.
+
+### Copy-ready instructions for common agents
+
+Each card is minimized so you can open only the instructions for the tool you
+use. The wording is intentionally similar: every agent must follow `AGENTS.md`
+and must ask before using an attached image.
+
+<details>
+<summary>Claude</summary>
+
+Open the complete Science Lab repository as the project. Add this
+`contribution.md` file at the repository root if it is missing. Before any edit,
+read `AGENTS.md`, `contribution.md`, `styleguide.md`, and
+`docs/site-contract.md`; follow `AGENTS.md` exactly. Inspect first, list proposed
+files, and wait for approval. Preserve the existing design system. Treat every
+attached image as inspiration unless I explicitly provide reuse permission and
+licence details. Create a `task/<kebab-case>` branch, run all required checks,
+and report changed files and failures.
+
+</details>
+
+<details>
+<summary>ChatGPT / Codex</summary>
+
+Import or open the complete Science Lab repository folder. Add this
+`contribution.md` file at the repository root if it is missing. First read
+`AGENTS.md`, `contribution.md`, `styleguide.md`, and `docs/site-contract.md`,
+then follow `AGENTS.md` exactly. Do not edit until you list the proposed files
+and I approve. Do not change shared styles or use an attached image without
+explicit permission and licence information. Use a `task/<kebab-case>` branch,
+run the repository checks, and summarize the result.
+
+</details>
+
+<details>
+<summary>Antigravity</summary>
+
+Open the repository workspace, not a single file. Ensure this `contribution.md`
+file is at the repository root. Before planning or editing, read and obey
+`AGENTS.md`, then read `contribution.md`, `styleguide.md`, and
+`docs/site-contract.md`. Show the proposed files and assumptions first. Ask me
+to confirm image rights before adding any attachment; otherwise use it only as
+inspiration. Keep normal work on `task/<kebab-case>`, preserve the design
+system, and run every required check before reporting completion.
+
+</details>
+
+<details>
+<summary>OpenCode</summary>
+
+Open the full Science Lab repository as the working directory and place this
+`contribution.md` file at its root. Your first action must be to read
+`AGENTS.md`, `contribution.md`, `styleguide.md`, and `docs/site-contract.md` and
+follow `AGENTS.md`. Do not edit until you show the planned files and receive
+approval. Do not copy attached images without explicit rights information; use
+uncleared images only as references for a new approved visual. Use a
+`task/<kebab-case>` branch, keep the existing Sass design system, run all checks,
+and report any failure.
+
+</details>
+
 GitHub's [Hello World guide](https://docs.github.com/en/get-started/start-your-journey/hello-world)
 explains repositories, branches, commits, and pull requests with screenshots.
 

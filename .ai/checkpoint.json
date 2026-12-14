@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "navigation-top-level-accordion",
+  "taskId": "contribution-agent-import-guides",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review that Lessons and Others behave as one top-level accordion",
+  "nextEntryPoint": "Review the repository import steps and minimized agent instruction cards",
   "validation": {
     "format": "passed",
     "lint": "passed",
