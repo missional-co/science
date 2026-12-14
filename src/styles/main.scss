@@ -304,12 +304,20 @@ button {
 
 .site-navigation__summary {
   align-items: center;
+  border-left: 0.2rem solid transparent;
   cursor: pointer;
   display: flex;
   font-size: 1.15rem;
   justify-content: space-between;
   list-style: none;
   padding: var(--space-3);
+}
+
+.site-navigation__dropdown[open] > .site-navigation__summary {
+  background: rgb(255 255 255 / 8%);
+  border-left-color: #d25b38;
+  color: #fff;
+  font-weight: 700;
 }
 
 .site-navigation__summary::-webkit-details-marker {
@@ -2058,7 +2066,7 @@ button {
   }
 
   .density-sample__box {
-    min-height: 12rem;
+    min-height: 20rem;
   }
 }
 
