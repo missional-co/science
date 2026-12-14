@@ -75,6 +75,14 @@ for (const lesson of ['stage-02.html', 'stage-03.html']) {
   assert.equal((source.match(/<script\b/g) ?? []).length, 1);
   assert.equal((source.match(/<form id="lesson-quiz"/g) ?? []).length, 1);
 }
+
+for (const densityLesson of ['density-01.html', 'density-02.html', 'density-03.html']) {
+  const source = readFileSync(densityLesson, 'utf8');
+  assert.match(source, /id="density-quiz"/);
+  assert.match(source, /id="quiz-feedback"/);
+  assert.match(source, /type="radio"/);
+}
+
 const orbitSource = readFileSync('gravity-02.html', 'utf8');
 assert.equal((orbitSource.match(/<script\b/g) ?? []).length, 1);
 assert.equal((orbitSource.match(/<form id="lesson-quiz"/g) ?? []).length, 0);
