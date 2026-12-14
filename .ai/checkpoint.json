@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "navigation-accordion-active-style",
+  "taskId": "contribution-rules-and-asset-gate",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review navigation accordions and orange active indicators",
+  "nextEntryPoint": "Review contributor rules, image decision gate, and breaking-glass process",
   "validation": {
     "format": "passed",
     "lint": "passed",
