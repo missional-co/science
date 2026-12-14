@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "teacher-ai-development-guide",
+  "taskId": "navigation-contrast-rules",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the AI-assisted development section in contribution.md",
+  "nextEntryPoint": "Review navigation contrast in light and dark themes",
   "validation": {
     "format": "passed",
     "lint": "passed",
