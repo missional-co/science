@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "navigation-drawer-redesign",
+  "taskId": "teacher-ai-development-guide",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the redesigned navigation drawer and utility footer",
+  "nextEntryPoint": "Review the AI-assisted development section in contribution.md",
   "validation": {
     "format": "passed",
     "lint": "passed",
