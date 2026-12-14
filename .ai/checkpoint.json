@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "density-lesson-plan",
-  "branch": "task/density-lesson-plan",
+  "taskId": "teacher-lesson-guide",
+  "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the completed density lesson implementation and interactive lab",
+  "nextEntryPoint": "Review the teacher contribution card and contribution guide",
   "validation": {
     "format": "passed",
     "lint": "passed",
