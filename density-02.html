@@ -168,18 +168,50 @@
               aria-label="Vergleich einer kleinen Eisenkugel und eines größeren silbernen Aluminiumfolienballs mit jeweils 1 kg / Comparison of a small iron ball and a larger silver aluminum-foil ball, each weighing 1 kg"
             >
               <figure class="density-ball-comparison__item">
-                <span
-                  class="density-ball-comparison__ball density-ball-comparison__ball--iron"
-                ></span>
+                <svg
+                  class="density-ball-comparison__hand"
+                  viewBox="0 0 120 130"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="density-iron-ball-gradient" cx="30%" cy="25%">
+                      <stop offset="0" stop-color="#6b7280" />
+                      <stop offset="0.68" stop-color="#374151" />
+                      <stop offset="1" stop-color="#111827" />
+                    </radialGradient>
+                  </defs>
+                  <circle class="density-ball-comparison__ball--iron" cx="60" cy="47" r="24" />
+                  <path
+                    class="density-ball-comparison__hand-line"
+                    d="M18 112c1-25 13-43 31-49 8-3 13 2 13 10l-1 13 5-43c1-8 11-8 11 1l-1 42 5-55c1-8 11-7 11 1l-2 57 6-37c1-8 11-6 10 2l-2 41c-1 17-13 28-29 31H35c-10 0-17-4-17-14Z"
+                  />
+                </svg>
                 <figcaption>
                   <strong><span lang="de">Eisenkugel</span><span lang="en">Iron ball</span></strong>
                   <span>1 kg</span>
                 </figcaption>
               </figure>
               <figure class="density-ball-comparison__item">
-                <span
-                  class="density-ball-comparison__ball density-ball-comparison__ball--aluminum"
-                ></span>
+                <svg
+                  class="density-ball-comparison__hand"
+                  viewBox="0 0 120 130"
+                  role="presentation"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <radialGradient id="density-aluminum-ball-gradient" cx="30%" cy="25%">
+                      <stop offset="0" stop-color="#f8fafc" />
+                      <stop offset="0.58" stop-color="#cbd5e1" />
+                      <stop offset="1" stop-color="#64748b" />
+                    </radialGradient>
+                  </defs>
+                  <circle class="density-ball-comparison__ball--aluminum" cx="60" cy="45" r="39" />
+                  <path
+                    class="density-ball-comparison__hand-line"
+                    d="M12 112c1-25 14-43 34-49 8-3 14 2 14 11l-1 13 5-43c1-8 11-8 11 1l-1 42 5-55c1-8 11-7 11 1l-2 57 6-37c1-8 11-6 10 2l-2 41c-1 17-13 28-29 31H29c-10 0-17-4-17-14Z"
+                  />
+                </svg>
                 <figcaption>
                   <strong
                     ><span lang="de">Aluminiumfolienball</span

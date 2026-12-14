@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "density-two-ball-comparison",
+  "taskId": "density-hand-held-ball-comparison",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the Density 2 iron and silver aluminum-foil ball comparison",
+  "nextEntryPoint": "Review that both Density 2 balls are visibly held in line-art hands",
   "validation": {
     "format": "passed",
     "lint": "passed",
