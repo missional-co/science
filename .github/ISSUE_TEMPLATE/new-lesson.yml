@@ -1,0 +1,146 @@
+name: New lesson proposal
+description: Propose a bilingual lesson using the Science Lab teacher guide.
+title: '[Lesson] '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping improve Science Lab. Please complete the fields you can.
+        You do not need to know Git or coding. Read the [teacher contribution guide](https://github.com/missional-co/science/blob/main/contribution.md)
+        before submitting. A developer or coding agent will ask follow-up questions
+        before changing the repository.
+
+        Normal lesson work must follow [AGENTS.md](https://github.com/missional-co/science/blob/main/AGENTS.md),
+        the [style guide](https://github.com/missional-co/science/blob/main/styleguide.md),
+        and the [site contract](https://github.com/missional-co/science/blob/main/docs/site-contract.md).
+
+  - type: dropdown
+    id: lesson-type
+    attributes:
+      label: Lesson type
+      description: Choose the closest type. You can select the main type and explain a mixed lesson below.
+      options:
+        - Concept or explanation
+        - Guided experiment
+        - Interactive simulation
+        - Quick check or quiz
+        - Review sequence with several stages
+        - Other
+    validations:
+      required: true
+
+  - type: input
+    id: topic
+    attributes:
+      label: Topic and proposed title
+      description: What should students learn? Include a bilingual title if you have one.
+      placeholder: 'Sound / Schall — How vibrations make sound / Wie Schwingungen Schall erzeugen'
+    validations:
+      required: true
+
+  - type: input
+    id: learners
+    attributes:
+      label: Learners and lesson time
+      description: Give an approximate age or school level and the expected time.
+      placeholder: 'Ages 10–12; 20 minutes'
+    validations:
+      required: true
+
+  - type: textarea
+    id: learning-goal
+    attributes:
+      label: Learning goal
+      description: Finish the sentence “After this lesson, students can…” with one observable outcome.
+      placeholder: 'After this lesson, students can explain that ...'
+    validations:
+      required: true
+
+  - type: textarea
+    id: lesson-guide
+    attributes:
+      label: Teacher and student guide
+      description: Describe the sequence from introduction to conclusion. Include what the teacher says, what students do, and what they should notice.
+      placeholder: |
+        1. Introduce ...
+        2. Students ...
+        3. Ask ...
+        4. Conclude ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: materials
+    attributes:
+      label: Materials and setup
+      description: List physical materials, measurements, starting values, controls, and any classroom or safety setup.
+      placeholder: "Materials: ...\nStarting values: ...\nSafety or adult supervision: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: diagrams
+    attributes:
+      label: Diagrams, images, and visual direction
+      description: Describe every needed visual, its purpose, approximate size, and German/English alt text. State whether each attachment is approved for reuse or inspiration only.
+      placeholder: |
+        Visual: ...
+        Purpose: ...
+        Alt text (DE / EN): ...
+        Attachment status: approved asset / inspiration only
+        Creator, source URL, and licence or permission: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: bilingual-content
+    attributes:
+      label: German and English content
+      description: Add wording you have already prepared, or say which language needs translation. Include labels, prompts, feedback, and key explanation text.
+      placeholder: "Deutsch: ...\nEnglish: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: science-sources
+    attributes:
+      label: Science sources and values
+      description: Link each important fact, equation, unit, or approximate value to a source. Note disagreements or facts that need expert review.
+      placeholder: "Fact or value: ...\nSource: ...\nWhat it supports: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: misconceptions
+    attributes:
+      label: Misconceptions, safety, and accessibility
+      description: What might students misunderstand? Include safety warnings, adult supervision, keyboard and touch needs, reduced motion, and low-spec constraints.
+      placeholder: "Misconception: ...\nSafety: ...\nAccessibility: ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: How should we know it works?
+      description: List observable acceptance criteria for the lesson, interaction, explanation, and feedback.
+      placeholder: |
+        - Students can ...
+        - The interaction shows ...
+        - Correct feedback explains ...
+        - The page remains usable with keyboard and reduced motion.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: contribution-rules
+    attributes:
+      label: Contribution rules
+      description: Please confirm before submitting.
+      options:
+        - label: I have read the teacher contribution guide and understand that normal contributions reuse the existing design system.
+          required: true
+        - label: I have identified the source, licence, or permission for every attached image, or marked it as inspiration only.
+          required: true
+        - label: I understand that a developer or coding agent must read AGENTS.md and may ask questions before editing.
+          required: true
