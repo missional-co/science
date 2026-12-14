@@ -134,6 +134,17 @@ export const mountNavigation = () => {
   for (const item of navigationItems) {
     list.append(createNavigationItem(documentRef, item, currentPath, closeNavigation));
   }
+  const topLevelAccordions = [...list.children]
+    .map((item) => item.querySelector(':scope > .site-navigation__dropdown'))
+    .filter(Boolean);
+  for (const accordion of topLevelAccordions) {
+    accordion.addEventListener('toggle', () => {
+      if (!accordion.open) return;
+      for (const otherAccordion of topLevelAccordions) {
+        if (otherAccordion !== accordion) otherAccordion.open = false;
+      }
+    });
+  }
   const preferences = header.querySelector('.site-preferences');
 
   toggle.addEventListener('click', () => {

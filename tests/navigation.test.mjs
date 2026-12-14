@@ -34,6 +34,8 @@ assert.match(navigationSource, /createElement\('details'\)/);
 assert.match(navigationSource, /createNavigationItem/);
 assert.match(navigationSource, /containsCurrentPath/);
 assert.match(navigationSource, /site-navigation--open/);
+assert.match(navigationSource, /topLevelAccordions/);
+assert.match(navigationSource, /otherAccordion\.open = false/);
 assert.match(navigationSource, /previousFocusedElement/);
 assert.match(navigationSource, /focusable/);
 assert.match(navigationSource, /inert/);

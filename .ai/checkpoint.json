@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "density-page-quick-quizzes",
+  "taskId": "navigation-top-level-accordion",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the bilingual quick checks on density-01, density-02, and density-03",
+  "nextEntryPoint": "Review that Lessons and Others behave as one top-level accordion",
   "validation": {
     "format": "passed",
     "lint": "passed",
