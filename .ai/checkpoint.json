@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "teacher-lesson-guide",
+  "taskId": "navigation-drawer-redesign",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the teacher contribution card and contribution guide",
+  "nextEntryPoint": "Review the redesigned navigation drawer and utility footer",
   "validation": {
     "format": "passed",
     "lint": "passed",
