@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Vergleiche gleich große Eisen- und Schwefelproben und unterscheide Masse und Gewichtskraft."
+    />
+    <title>Dichte und Gewicht | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite"
+          ><span class="site-header__mark" aria-hidden="true">SL</span><span>Science Lab</span></a
+        >
+      </header>
+      <main class="site-main" id="main-content">
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Dichte 2 von 3 / Density 2 of 3</p>
+          <h1 class="intro__title" id="stage-title">
+            <span lang="de">Dichte und Gewicht</span><span lang="en">Density and weight</span>
+          </h1>
+          <p class="intro__lead" lang="de">
+            Fülle gleiche Volumen und beobachte, welche Seite der Waage schwerer wird.
+          </p>
+          <p class="intro__lead" lang="en">
+            Fill equal volumes and observe which side of the balance becomes heavier.
+          </p>
+        </section>
+        <section class="simulation-card density-activity" aria-labelledby="activity-title">
+          <div class="simulation-card__header">
+            <div>
+              <p class="density-activity__eyebrow">DENSITY / DICHTE</p>
+              <h2 class="simulation-card__title" id="activity-title">
+                Fülle die gleichen Volumen / Fill equal volumes
+              </h2>
+            </div>
+          </div>
+          <div
+            class="density-balance"
+            id="density-balance"
+            aria-label="Waage mit leerem Eisen- und Schwefelbehälter / Balance with empty iron and sulfur containers"
+          >
+            <div class="density-balance__pointer" aria-hidden="true"></div>
+            <div class="density-balance__stand" aria-hidden="true"></div>
+            <div class="density-balance__beam" aria-hidden="true"></div>
+            <div class="density-balance__pan density-balance__pan--iron">
+              <div
+                class="density-target"
+                id="iron-target"
+                data-material="iron"
+                tabindex="0"
+                role="group"
+                aria-labelledby="iron-target-label"
+              >
+                <strong id="iron-target-label">Eisen / Iron</strong>
+                <span class="density-target__count">0 / 8 Einheiten / units (0.00 g)</span>
+                <span class="density-target__grid" aria-label="Eiseneinheiten / Iron units"></span>
+              </div>
+            </div>
+            <div class="density-balance__pan density-balance__pan--sulfur">
+              <div
+                class="density-target"
+                id="sulfur-target"
+                data-material="sulfur"
+                tabindex="0"
+                role="group"
+                aria-labelledby="sulfur-target-label"
+              >
+                <strong id="sulfur-target-label">Schwefel / Sulfur</strong>
+                <span class="density-target__count">0 / 20 Einheiten / units (0.00 g)</span>
+                <span
+                  class="density-target__grid"
+                  aria-label="Schwefeleinheiten / Sulfur units"
+                ></span>
+              </div>
+            </div>
+          </div>
+          <p class="density-activity__status" id="density-status" role="status" aria-live="polite">
+            Ziehe die kleinen Kästchen in den passenden Behälter. / Drag the small boxes into the
+            matching container.
+          </p>
+          <button type="button" class="density-reset" id="density-reset">
+            Zurücksetzen / Reset
+          </button>
+          <div class="density-pieces" aria-label="Materialstücke / Material pieces">
+            <div class="density-pieces__group">
+              <strong>7,87 g/cm³ — Eisen / Iron</strong>
+              <div id="iron-pieces" class="density-pieces__list"></div>
+              <button type="button" class="density-add" data-material="iron">
+                Eins hinzufügen / Add one
+              </button>
+            </div>
+            <div class="density-pieces__group">
+              <strong>2,078 g/cm³ — Schwefel / Sulfur</strong>
+              <div id="sulfur-pieces" class="density-pieces__list"></div>
+              <button type="button" class="density-add" data-material="sulfur">
+                Eins hinzufügen / Add one
+              </button>
+            </div>
+          </div>
+          <p class="simulation-card__tip">
+            Die Behälter haben dasselbe Volumen. / The containers have the same volume.
+          </p>
+        </section>
+        <details class="language-note density-explanation" open>
+          <summary>Erklärung / Explanation</summary>
+          <div class="language-note__content">
+            <div lang="de">
+              <h2 class="language-note__title">Auf Deutsch</h2>
+              <p>
+                Bei gleicher lokaler Schwerkraft zeigt die Waage die Gewichtskraft. Die Eisenseite
+                wird bei gleichem Volumen stärker nach unten gezogen, weil dieses Volumen mehr Masse
+                enthält. Dichte und Gewichtskraft sind nicht dasselbe.
+              </p>
+              <p>
+                Jeder Block ist 10 cm × 10 cm × 10 cm groß. Sein Volumen beträgt also 1.000 cm³. Ein
+                gleich großer Eisenblock hat ungefähr 7,87 kg Masse, ein gleich großer Schwefelblock
+                ungefähr 2,078 kg. Von weitem sehen die Blöcke gleich groß aus, aber der Eisenblock
+                wäre deutlich schwerer zu tragen. Stell dir ein 1-kg-Eisengewicht in deiner Hand
+                vor: Ein gleich großer, hohler Ball aus Aluminiumfolie kann sich viel leichter
+                anfühlen, weil Aluminium weniger dicht ist und der Ball außerdem Luft enthält. Wenn
+                beide Gegenstände genau 1 kg wiegen, müssen ihre Volumen nicht gleich sein.
+              </p>
+            </div>
+            <div lang="en">
+              <h2 class="language-note__title">In English</h2>
+              <p>
+                Under the same local gravity, the balance shows weight force. The iron side moves
+                down farther for the same volume because that volume contains more mass. Density and
+                weight force are not the same thing.
+              </p>
+              <p>
+                Each block is 10 cm × 10 cm × 10 cm, so its volume is 1,000 cm³. An equal-sized iron
+                block has a mass of about 7.87 kg, while an equal-sized sulfur block has a mass of
+                about 2.078 kg. From far away the blocks look the same size, but the iron block
+                would be much heavier to carry. Imagine a 1 kg iron weight in your palm: a
+                same-sized hollow ball made from aluminum foil can feel much lighter because
+                aluminum is less dense and the ball also contains air. If both objects weigh exactly
+                1 kg, their volumes do not have to be equal.
+              </p>
+            </div>
+            <div class="density-explanation__illustration">
+              <img
+                src="/assets/density-hand-ball.png"
+                alt="Line drawing of a hand holding a ball / Strichzeichnung einer Hand mit einem Ball"
+                width="512"
+                height="512"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </details>
+        <nav class="lesson-actions" aria-label="Lektionsnavigation / Lesson navigation">
+          <a class="lesson-actions__home" href="/density-01.html"
+            ><span lang="de">Zurück: Dichte</span><span lang="en">Back: What is density?</span></a
+          ><a class="lesson-actions__next" href="/density-03.html"
+            ><span lang="de">Weiter: Dichte erklären</span
+            ><span lang="en">Next: Explain density</span></a
+          >
+        </nav>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a
+          ><a href="/legal-notice.html">Impressum / Legal notice</a
+          ><a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/density/density-02.js"></script>
+  </body>
+</html>

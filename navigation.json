@@ -34,6 +34,23 @@
       {
         "href": "/stage-05.html",
         "label": "Electric power / Elektrische Leistung"
+      },
+      {
+        "label": "Density / Dichte",
+        "items": [
+          {
+            "href": "/density-01.html",
+            "label": "1. What is density? / Was ist Dichte?"
+          },
+          {
+            "href": "/density-02.html",
+            "label": "2. Density and weight / Dichte und Gewicht"
+          },
+          {
+            "href": "/density-03.html",
+            "label": "3. Explain density / Dichte erklären"
+          }
+        ]
       }
     ]
   },

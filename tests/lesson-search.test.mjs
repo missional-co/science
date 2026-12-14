@@ -38,8 +38,8 @@ assert.deepEqual(ids('zzzzzzzz'), []);
 
 const home = readFileSync('index.html', 'utf8');
 const styles = readFileSync('src/styles/main.scss', 'utf8');
-assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 6);
-assert.equal((home.match(/<details class="lesson-topic(?: [^"]*)?"/g) ?? []).length, 3);
+assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 9);
+assert.equal((home.match(/<details class="lesson-topic(?: [^"]*)?"/g) ?? []).length, 4);
 assert.equal((home.match(/<script\b/g) ?? []).length, 1);
 assert.match(styles, /\.lesson-topic \{[\s\S]*background: var\(--color-surface\);/);
 assert.match(styles, /\.lesson-topic \{[\s\S]*display: flex;/);

@@ -83,6 +83,27 @@ export const stageManifest = Object.freeze({
     entry: '/src/stages/stage-05/electric-power-03.js',
     next: Object.freeze(['stage-05']),
   }),
+  'density-01': Object.freeze({
+    id: 'density-01',
+    title: 'Was ist Dichte? / What is density?',
+    page: '/density-01.html',
+    entry: '/src/stages/density/density-01.js',
+    next: Object.freeze(['density-02']),
+  }),
+  'density-02': Object.freeze({
+    id: 'density-02',
+    title: 'Dichte und Gewicht / Density and weight',
+    page: '/density-02.html',
+    entry: '/src/stages/density/density-02.js',
+    next: Object.freeze(['density-03']),
+  }),
+  'density-03': Object.freeze({
+    id: 'density-03',
+    title: 'Dichte erklären / Explain density',
+    page: '/density-03.html',
+    entry: '/src/stages/density/density-03.js',
+    next: Object.freeze([]),
+  }),
 });
 
 export const stageIds = Object.freeze(Object.keys(stageManifest));

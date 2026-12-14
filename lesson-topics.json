@@ -14,6 +14,11 @@
       "label": "Elektrizität / Electricity",
       "light": "#875300",
       "dark": "#ffd18a"
+    },
+    "density": {
+      "label": "Dichte / Density",
+      "light": "#8a3d62",
+      "dark": "#f2a9c8"
     }
   },
   "lessons": {
@@ -167,6 +172,48 @@
         "Joule heating",
         "Test",
         "Quiz"
+      ]
+    },
+    "density-01": {
+      "topic": "density",
+      "tags": [
+        "Dichte",
+        "Density",
+        "Masse",
+        "Mass",
+        "Volumen",
+        "Volume",
+        "Eisen",
+        "Iron",
+        "Schwefel",
+        "Sulfur"
+      ]
+    },
+    "density-02": {
+      "topic": "density",
+      "tags": [
+        "Dichte",
+        "Density",
+        "Gewichtskraft",
+        "Weight",
+        "Masse",
+        "Mass",
+        "Waage",
+        "Balance",
+        "Eisen",
+        "Iron",
+        "Schwefel",
+        "Sulfur"
+      ]
+    },
+    "density-03": {
+      "topic": "density",
+      "tags": [
+        "Dichte erklären",
+        "Explain density",
+        "ρ=m/V",
+        "mass per volume",
+        "Masse pro Volumen"
       ]
     },
     "momentum-02": {

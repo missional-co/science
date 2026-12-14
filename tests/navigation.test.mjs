@@ -15,8 +15,12 @@ assert.deepEqual(
   ['/stage-01.html', '/gravity-02.html', '/stage-02.html'],
 );
 assert.deepEqual(
-  navigation[1].items.slice(1).map((item) => item.href),
+  navigation[1].items.slice(1, 4).map((item) => item.href),
   ['/stage-03.html', '/stage-04.html', '/stage-05.html'],
+);
+assert.deepEqual(
+  navigation[1].items[4].items.map((item) => item.href),
+  ['/density-01.html', '/density-02.html', '/density-03.html'],
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
@@ -52,7 +56,7 @@ assert.match(homeSource, /href="\/stage-05\.html"/);
 assert.deepEqual(
   [
     ...homeSource.matchAll(
-      /class="lesson-card" data-stage-id="(stage-\d+|gravity-02)" href="([^"]+)"/g,
+      /class="lesson-card" data-stage-id="(stage-\d+|gravity-02|density-0[1-3])" href="([^"]+)"/g,
     ),
   ].map((match) => [match[1], match[2]]),
   [
@@ -62,6 +66,9 @@ assert.deepEqual(
     ['stage-03', '/stage-03.html'],
     ['stage-04', '/stage-04.html'],
     ['stage-05', '/stage-05.html'],
+    ['density-01', '/density-01.html'],
+    ['density-02', '/density-02.html'],
+    ['density-03', '/density-03.html'],
   ],
 );
 for (const lesson of ['stage-02.html', 'stage-03.html']) {
@@ -80,6 +87,9 @@ for (const page of [
   'stage-02.html',
   'stage-03.html',
   'stage-04.html',
+  'density-01.html',
+  'density-02.html',
+  'density-03.html',
   'privacy.html',
   'legal-notice.html',
   'credits.html',
@@ -100,9 +110,15 @@ for (const page of [
               ? /stage-03\.js/
               : page === 'stage-04.html'
                 ? /stage-04\/intro\.js/
-                : page === 'cookie.html'
-                  ? /cookie\.js/
-                  : /main\.js/,
+                : page === 'density-01.html'
+                  ? /density-01\.js/
+                  : page === 'density-02.html'
+                    ? /density-02\.js/
+                    : page === 'density-03.html'
+                      ? /density-03\.js/
+                      : page === 'cookie.html'
+                        ? /cookie\.js/
+                        : /main\.js/,
   );
 }
 
