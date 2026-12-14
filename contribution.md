@@ -61,13 +61,17 @@ background, text, and intended use.
 Use this when you have an idea, correction, source, image reference, or question.
 
 1. Create a free account at [GitHub sign up](https://github.com/signup), if needed.
-2. Open the [new issue form](https://github.com/missional-co/science/issues/new).
-3. Give the issue a useful title, such as `Lesson idea: sound and vibration`.
-4. Describe the age group, learning goal, classroom activity, German/English
-   wording, and sources.
+2. Open the [new lesson proposal form](https://github.com/missional-co/science/issues/new?template=new-lesson.yml).
+3. Choose the lesson type: concept, guided experiment, interactive simulation,
+   quick check, or review sequence.
+4. Complete the teacher guide, learning goal, materials, diagrams or image
+   direction, German/English content, sources, safety, accessibility, and
+   acceptance criteria.
 5. Attach a reference image or Markdown file if you have one. Explain whether the
-   image may be reused and include its creator or license.
-6. Submit the issue. A developer can ask follow-up questions before building it.
+   image may be reused and include its creator or license. An attachment marked
+   “inspiration only” will not be copied into the site.
+6. Submit the issue. A developer or coding agent must read `AGENTS.md` and can
+   ask follow-up questions before building it.
 
 ## Path 2: write a Markdown lesson brief (about 20–45 minutes)
 

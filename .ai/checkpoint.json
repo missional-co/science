@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "main-lessons-navigation-only",
+  "taskId": "new-lesson-issue-template",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review that Lessons navigation shows only main topic entries",
+  "nextEntryPoint": "Review the GitHub new lesson issue form and teacher-guide link",
   "validation": {
     "format": "passed",
     "lint": "passed",
