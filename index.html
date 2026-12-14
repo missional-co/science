@@ -155,15 +155,12 @@
           </div>
         </details>
 
-        <section class="teacher-contribution-card" aria-labelledby="teacher-contribution-title">
-          <div class="teacher-contribution-card__header">
+        <details class="teacher-contribution-card">
+          <summary class="teacher-contribution-card__header">
             <p class="welcome-card__label">Für Lehrkräfte / For teachers</p>
             <h2 id="teacher-contribution-title">Mitmachen / Contribute</h2>
-            <p>
-              Teile eine Idee, einen Lernplan oder Code. / Share an idea, lesson plan, or code.
-              Choose the path that feels comfortable.
-            </p>
-          </div>
+            <span class="teacher-contribution-card__prompt" aria-hidden="true">+</span>
+          </summary>
           <div class="teacher-contribution-card__paths">
             <article class="teacher-contribution-card__path">
               <div class="teacher-contribution-card__path-heading">
@@ -292,6 +289,16 @@
               </ol>
             </article>
           </div>
+          <div class="teacher-contribution-card__content">
+            <p lang="de">
+              Lehrkräfte und Eltern: Habt ihr eine Idee für eine neue Lernstation? Teilt sie mit
+              uns.
+            </p>
+            <p lang="en">
+              Teachers and parents: do you have an idea for a new learning station? Share it with
+              us.
+            </p>
+          </div>
           <p class="teacher-contribution-card__guide">
             <a
               href="https://github.com/missional-co/science/blob/main/contribution.md"
@@ -300,7 +307,7 @@
               >Vollständige Anleitung / Full contribution guide</a
             >
           </p>
-        </section>
+        </details>
       </main>
 
       <footer class="site-footer">
