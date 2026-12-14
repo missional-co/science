@@ -1,4 +1,5 @@
 import '../../scripts/main.js';
+import { mountChoiceQuiz } from '../momentum/quiz.js';
 
 const CAPACITIES = { iron: 8, sulfur: 20 };
 const BALANCE_TOLERANCE = 0.1;
@@ -147,3 +148,14 @@ for (const material of Object.keys(MATERIALS)) {
 
 resetBtn?.addEventListener('click', resetAll);
 updateBalance();
+
+mountChoiceQuiz({
+  form: document.querySelector('#density-quiz'),
+  correctValue: 'iron',
+  messages: {
+    correct:
+      'Richtig: Gleich große Eisenblöcke enthalten mehr Masse und sind deshalb schwerer. / Correct: equal-sized iron blocks contain more mass, so they are heavier.',
+    incorrect:
+      'Noch einmal: Bei gleicher Größe ist der dichtere Block schwerer. / Try again: at the same size, the denser block is heavier.',
+  },
+});

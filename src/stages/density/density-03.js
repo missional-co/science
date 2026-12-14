@@ -1,5 +1,6 @@
 import '../../scripts/main.js';
 import * as Matter from 'matter-js';
+import { mountChoiceQuiz } from '../momentum/quiz.js';
 
 let waterDensity = 1;
 const specimens = [
@@ -195,6 +196,17 @@ const updateInspector = () => {
 };
 let countdownTimer;
 const specimenButtons = [];
+
+mountChoiceQuiz({
+  form: document.querySelector('#density-quiz'),
+  correctValue: 'sink',
+  messages: {
+    correct:
+      'Richtig: Ein dichterer Gegenstand wiegt für sein Volumen mehr als die Flüssigkeit verdrängen kann, deshalb sinkt er. / Correct: a denser object has more mass for its volume than the liquid can support, so it sinks.',
+    incorrect:
+      'Noch einmal: Ist der Gegenstand dichter als die Flüssigkeit, sinkt er. / Try again: if the object is denser than the liquid, it sinks.',
+  },
+});
 
 const startCountdown = (item) => {
   globalThis.clearTimeout(countdownTimer);

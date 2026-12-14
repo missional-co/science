@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "contribution-rules-and-asset-gate",
+  "taskId": "density-page-quick-quizzes",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review contributor rules, image decision gate, and breaking-glass process",
+  "nextEntryPoint": "Review the bilingual quick checks on density-01, density-02, and density-03",
   "validation": {
     "format": "passed",
     "lint": "passed",
