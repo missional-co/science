@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "navigation-contrast-rules",
+  "taskId": "navigation-accordion-active-style",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review navigation contrast in light and dark themes",
+  "nextEntryPoint": "Review navigation accordions and orange active indicators",
   "validation": {
     "format": "passed",
     "lint": "passed",

@@ -31,11 +31,16 @@ const createNavigationItem = (documentRef, item, currentPath, closeNavigation) =
 
   const details = documentRef.createElement('details');
   details.className = 'site-navigation__dropdown';
-  details.open = containsCurrentPath(item, currentPath);
+  const isCurrentSection = containsCurrentPath(item, currentPath);
+  details.open = isCurrentSection;
   const summary = documentRef.createElement('summary');
   summary.className = 'site-navigation__summary';
+  summary.setAttribute('aria-expanded', String(isCurrentSection));
   summary.textContent = item.label;
   summary.append(createIcon(documentRef, 'fa-chevron-down'));
+  details.addEventListener('toggle', () => {
+    summary.setAttribute('aria-expanded', String(details.open));
+  });
   const submenu = documentRef.createElement('ul');
   submenu.className = 'site-navigation__submenu';
   for (const child of item.items) {
