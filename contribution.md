@@ -14,6 +14,48 @@ time and comfort; teachers do not need to be programmers.
 - Read the existing [density lesson brief](./lessons/density.md) as a complete
   example.
 
+## Rules every contribution must follow
+
+Normal contributions must preserve the project rules. A lesson contribution is
+not permission to redesign the site.
+
+- Use semantic HTML, vanilla JavaScript, Vite, Sass, and the existing design
+  system. Do not add a framework, package, remote asset, service, analytics, or
+  optional tracking.
+- Reuse the existing Sass tokens, components, navigation, typography, spacing,
+  cards, controls, focus styles, reduced-motion behavior, and responsive layout.
+  Do not change shared styles, tokens, templates, or navigation merely to make a
+  new lesson look different.
+- Keep the site bilingual, keyboard-accessible, low-spec friendly, and within
+  WCAG 2.2 AA contrast expectations. Use native controls and full-page
+  navigation.
+- Do not invent scientific facts, lesson copy, sources, licenses, safety advice,
+  or image credits. Mark approximate values as approximate.
+- Keep changes limited to the agreed lesson and its required manifest, locale,
+  navigation, homepage, test, and asset files. Do not reformat unrelated files.
+- Use a `task/<kebab-case>` branch created from the latest `origin/main`, use a
+  Conventional Commit, and keep the normal Husky hooks enabled.
+
+The repository checks this work with Prettier, ESLint, Stylelint, checkpoint and
+dependency validation, tests, and the Vite build. A contribution is not ready
+until the relevant checks pass.
+
+### Image and attachment decision gate
+
+An attached image is not automatically approved for use. Before an agent copies
+or publishes it, the teacher or rights holder must explicitly answer:
+
+1. Is this image an approved asset, or is it only a visual reference?
+2. If it is approved, who created it, where did it come from, and what license
+   or permission allows reuse?
+3. What exact filename, alt text, credit, and source URL should be recorded?
+
+If the answer is missing, the agent must not add the image to the repository. It
+may use the attachment only as inspiration and create a new original diagram or
+illustration with code or an image tool. The agent must ask before generating or
+adding that replacement too, including the requested style, aspect ratio,
+background, text, and intended use.
+
 ## Path 1: open a GitHub issue (about 5–15 minutes)
 
 Use this when you have an idea, correction, source, image reference, or question.
@@ -49,14 +91,50 @@ Use this when you or a coding agent can edit the repository.
    and choose **Fork**. A fork is your personal copy of the project.
 3. Clone your fork to your computer. A developer or coding agent can help with
    this step if the words “terminal” and “clone” are unfamiliar.
-4. Read `AGENTS.md`, `styleguide.md`, the relevant template, and the lesson brief.
-5. Create a new branch, make the lesson changes, and keep images local to the
-   project. Do not add analytics, remote assets, or unverified scientific claims.
-6. Run `npm run format:check`, `npm run lint`, `npm test`, and `npm run build`.
-7. Push the branch to your fork and open a **Pull request** back to
+4. Update your local copy from `origin/main`, then create a branch named
+   `task/<kebab-case>`. Never work directly on `main`.
+5. Read `AGENTS.md`, `styleguide.md`, `docs/site-contract.md`, the relevant
+   template, and the lesson brief. Inspect the existing closest lesson before
+   editing.
+6. Make only the agreed lesson changes. Reuse the existing design system; do
+   not change shared styles, tokens, templates, or navigation to create a custom
+   look. Keep images local and approved. Do not add analytics, remote assets,
+   packages, or unverified scientific claims.
+7. Let the normal Husky hooks run. The pre-commit hook formats and lints staged
+   files; the commit-message hook checks Conventional Commits; the pre-push hook
+   runs checkpoint and dependency validation, formatting, lint, tests, and the
+   build. You can run the commands yourself with:
+
+   ```text
+   npm run validate:checkpoint
+   npm run validate:dependencies
+   npm run format:check
+   npm run lint
+   npm test
+   npm run build
+   ```
+
+8. Push the branch to your fork and open a **Pull request** back to
    `missional-co/science`.
-8. Explain what changed, list sources, mention image licenses, and include the
-   checks you ran. Reviewers may request wording or science corrections.
+9. Explain what changed, list sources, mention image licenses, and include the
+   checks you ran. Reviewers may request wording or science corrections. Do not
+   merge or push to the main repository unless a maintainer authorizes it.
+
+### Maintainer-only breaking-glass work
+
+Sometimes a maintainer may need to test a deliberate design-system, dependency,
+or architecture change. That is an exception, not a contributor shortcut.
+
+- A maintainer must explicitly approve the exception before work starts.
+- Use a clearly named `break-glass/<reason>` branch, never `main` and never a
+  normal `task/*` branch.
+- Write down which rule is being suspended, why it is necessary, affected paths,
+  risks, rollback steps, and who approved it.
+- Keep the change isolated and temporary. Do not combine it with ordinary lesson
+  content, and do not present it as a normal contribution path.
+- Run all available checks anyway, label any expected failures, and obtain
+  maintainer review before merge. Restore the normal design system before the
+  change reaches a release branch unless the project rules are formally updated.
 
 ### How AI-assisted development works
 
@@ -140,6 +218,12 @@ Example prompt:
 > Create an original classroom science illustration of a hand holding a round
 > ball, clean dark line art, transparent background, no text, no logo, readable at
 > 180 pixels wide, suitable for a low-spec bilingual school website.
+
+An AI agent must not silently turn an attached image into a site asset. The
+teacher must first say whether the attachment is approved for reuse or only
+inspiration. If it is inspiration, ask the teacher to approve a new generated or
+code-made visual before adding it, then record the prompt, tool, output choice,
+alt text, and credit or rights note.
 
 ### Code-made diagrams
 
