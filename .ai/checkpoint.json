@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "contribution-agent-import-guides",
+  "taskId": "density-explanation-copy-update",
   "branch": "task/teacher-lesson-guide",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the repository import steps and minimized agent instruction cards",
+  "nextEntryPoint": "Review the simplified density introduction and bilingual density explanation",
   "validation": {
     "format": "passed",
     "lint": "passed",
