@@ -18,6 +18,11 @@
   --space-8: 2rem;
   --space-12: 3rem;
   --space-16: 4rem;
+  --radius-control: 0.5rem;
+  --radius-card: 1rem;
+  --radius-2: var(--radius-card);
+  --radius-pill: 999px;
+  --shadow-card: 0 0.35rem 1rem rgb(23 33 43 / 8%);
   --content-width: 72rem;
   --font-body: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-display: Georgia, 'Times New Roman', serif;

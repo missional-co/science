@@ -445,11 +445,264 @@ button {
   max-width: 38rem;
 }
 
+/* Shared component reference styles. Keep lesson-specific content inside these patterns. */
+.component-card {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  padding: var(--space-6);
+}
+
+.component-card--accent {
+  border-left: 0.35rem solid var(--color-accent);
+}
+
+.component-card--quiet {
+  background: var(--color-paper);
+}
+
+.component-label {
+  color: var(--color-accent-deep);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin: 0 0 var(--space-2);
+  text-transform: uppercase;
+}
+
+.component-muted {
+  color: var(--color-muted);
+}
+
+.component-card h3,
+.component-quiz h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 400;
+  margin: 0 0 var(--space-3);
+}
+
+.component-card p:last-child {
+  margin-bottom: 0;
+}
+
+.component-link {
+  color: var(--color-accent-deep);
+  font-weight: 700;
+}
+
+.component-grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.component-grid--three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.component-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.component-pill {
+  background: var(--color-sky);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-pill);
+  color: var(--color-ink);
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.2;
+  padding: var(--space-2) var(--space-3);
+}
+
+.component-pill--accent {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #fff;
+}
+
+.component-pill--quiet {
+  background: var(--color-paper);
+}
+
+.component-pill--success {
+  background: #d7eadf;
+  border-color: #9ac7ae;
+  color: #145c38;
+}
+
+.kitchen-sink__intro {
+  align-items: center;
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.kitchen-sink__intro h2,
+.kitchen-sink__heading h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 400;
+  margin: 0 0 var(--space-3);
+}
+
+.kitchen-sink__intro p:last-child,
+.kitchen-sink__heading p:last-child {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.kitchen-sink__section {
+  margin-top: var(--space-12);
+}
+
+.kitchen-sink__heading {
+  margin-bottom: var(--space-6);
+  max-width: 44rem;
+}
+
+.component-form {
+  display: grid;
+  gap: var(--space-6);
+}
+
+.component-form__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.component-form label,
+.component-form fieldset {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.component-form label > span,
+.component-form legend {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.component-form input:not([type='radio']):not([type='checkbox']),
+.component-form select,
+.component-form textarea {
+  background: var(--color-paper);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-control);
+  color: var(--color-ink);
+  font: inherit;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  width: 100%;
+}
+
+.component-form textarea {
+  resize: vertical;
+}
+
+.component-form input[type='range'] {
+  accent-color: var(--color-accent);
+  min-height: 2.75rem;
+  width: 100%;
+}
+
+.component-form fieldset {
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-control);
+  margin: 0;
+  padding: var(--space-3);
+}
+
+.component-form fieldset label,
+.component-check {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
+.component-form__wide {
+  grid-column: 1 / -1;
+}
+
+.component-form__actions,
+.component-detail-row {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+}
+
+.component-button,
+.component-quiz button {
+  background: var(--color-ink);
+  border: 0.1rem solid var(--color-ink);
+  border-radius: var(--radius-pill);
+  color: var(--color-paper);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+  padding: var(--space-2) var(--space-4);
+}
+
+.component-button:hover,
+.component-quiz button:hover {
+  background: var(--color-accent-deep);
+  border-color: var(--color-accent-deep);
+}
+
+.component-quiz {
+  margin-top: 0;
+}
+
+.component-quiz fieldset {
+  background: var(--color-paper);
+  margin: 0;
+}
+
+.component-quiz button {
+  margin-top: var(--space-4);
+}
+
+.component-feedback {
+  background: var(--color-paper);
+  border-left: 0.25rem solid var(--color-accent);
+  color: var(--color-muted);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
+}
+
+.component-details {
+  flex: 1 1 18rem;
+}
+
+.component-details summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.component-details p {
+  color: var(--color-muted);
+  margin-bottom: 0;
+}
+
+.component-language {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
 .welcome-card {
   align-items: stretch;
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(12rem, 0.8fr);
   overflow: hidden;
@@ -526,7 +779,8 @@ button {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
   border-left: 0.5rem solid var(--topic-color);
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   display: flex;
   flex-direction: column;
   min-height: 100%;
@@ -700,7 +954,8 @@ button {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
   border-left: 0.35rem solid var(--color-accent);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   margin-top: var(--space-8);
   padding: var(--space-6);
 }
@@ -877,7 +1132,8 @@ button {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
   border-left: 0.35rem solid var(--color-accent);
-  border-radius: var(--radius-2);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   margin-top: var(--space-6);
   max-width: 42rem;
   padding: var(--space-4);
@@ -1102,7 +1358,8 @@ button {
 .simulation-card {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
-  border-radius: 1.25rem;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
   margin-top: var(--space-8);
   overflow: hidden;
 }
@@ -1376,7 +1633,7 @@ button {
 .lesson-formula {
   background: var(--color-surface);
   border: 0.1rem solid var(--color-line);
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   font-size: clamp(1.3rem, 4vw, 2rem);
   padding: var(--space-6);
 }
@@ -1391,7 +1648,7 @@ button {
 
 .lesson-quiz fieldset {
   border: 0.1rem solid var(--color-line);
-  border-radius: 1rem;
+  border-radius: var(--radius-card);
   display: grid;
   gap: var(--space-3);
   padding: var(--space-6);
@@ -2570,6 +2827,27 @@ button {
 }
 
 @media (max-width: 42rem) {
+  .kitchen-sink__intro,
+  .component-grid--three,
+  .component-form__grid,
+  .component-language {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .component-form__wide {
+    grid-column: auto;
+  }
+
+  .component-form__actions,
+  .component-detail-row {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .component-button {
+    width: 100%;
+  }
+
   .density-lab__floating-controls {
     align-items: stretch;
     flex-direction: column;

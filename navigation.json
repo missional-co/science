@@ -46,6 +46,10 @@
       {
         "href": "/privacy.html",
         "label": "Datenschutz / Privacy"
+      },
+      {
+        "href": "/kitchen-sink.html",
+        "label": "Kitchen sink / Komponenten"
       }
     ]
   }
