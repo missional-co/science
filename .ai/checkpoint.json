@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "credits-library-table",
+  "taskId": "footer-cookie-link",
   "branch": "task/kitchen-sink",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the credits library table and generated dependency details",
+  "nextEntryPoint": "Review the shared footer cookie-information link",
   "validation": {
     "format": "passed",
     "lint": "passed",

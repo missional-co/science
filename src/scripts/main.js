@@ -53,6 +53,12 @@ const initializeFooter = () => {
       english: 'Privacy',
     }),
     footerLink({
+      href: '/cookie.html',
+      icon: 'fa-cookie-bite',
+      german: 'Cookies',
+      english: 'Cookies',
+    }),
+    footerLink({
       href: '/legal-notice.html',
       icon: 'fa-scale-balanced',
       german: 'Impressum',
