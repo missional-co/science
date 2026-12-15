@@ -1330,6 +1330,41 @@ button {
   overflow-wrap: anywhere;
 }
 
+.credits-table-wrap {
+  margin-top: var(--space-4);
+  overflow-x: auto;
+}
+
+.credits-table {
+  border-collapse: collapse;
+  min-width: 42rem;
+  text-align: left;
+  width: 100%;
+}
+
+.credits-table th,
+.credits-table td {
+  border-bottom: 0.1rem solid var(--color-line);
+  padding: var(--space-3);
+  vertical-align: top;
+}
+
+.credits-table thead {
+  background: var(--color-surface);
+}
+
+.credits-table tbody tr:last-child th,
+.credits-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.credits-table pre {
+  max-height: 20rem;
+  max-width: 24rem;
+  overflow: auto;
+  white-space: pre-wrap;
+}
+
 .site-footer {
   align-items: flex-start;
   border-top: 0.1rem solid var(--color-line);
