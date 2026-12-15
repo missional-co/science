@@ -1,3 +1,5 @@
+import { localizedPair } from '../../scripts/localization.js';
+
 export const createGravitySimulation = ({
   Matter,
   canvas,
@@ -97,7 +99,7 @@ export const createGravitySimulation = ({
     Matter.Runner.run(runner, engine);
     Matter.Render.run(render);
     running = true;
-    setStatus('Läuft / Running');
+    setStatus(localizedPair('Läuft / Running'));
   };
 
   const clearCountdown = () => {
@@ -110,14 +112,14 @@ export const createGravitySimulation = ({
     if (disposed) return;
     if (countdownTimer !== null) {
       clearCountdown();
-      setStatus('Pausiert / Paused');
+      setStatus(localizedPair('Pausiert / Paused'));
       return;
     }
     if (!running) return;
     Matter.Runner.stop(runner);
     Matter.Render.stop(render);
     running = false;
-    setStatus('Pausiert / Paused');
+    setStatus(localizedPair('Pausiert / Paused'));
   };
 
   const resetAndStart = () => {
@@ -134,7 +136,9 @@ export const createGravitySimulation = ({
         start();
         return;
       }
-      setStatus(`Start in ${countdownRemaining} / Starting in ${countdownRemaining}`);
+      setStatus(
+        localizedPair(`Start in ${countdownRemaining} / Starting in ${countdownRemaining}`),
+      );
       countdownRemaining -= 1;
       countdownTimer = windowRef.setTimeout(countdown, 1000);
     };
@@ -178,7 +182,7 @@ export const createGravitySimulation = ({
   engine.gravity.y = Number(gravityInput.value);
   createWorld();
   resize();
-  setStatus('Bereit / Ready');
+  setStatus(localizedPair('Bereit / Ready'));
 
   return Object.freeze({
     start,

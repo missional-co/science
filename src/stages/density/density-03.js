@@ -1,6 +1,7 @@
 import '../../scripts/main.js';
 import * as Matter from 'matter-js';
 import { mountChoiceQuiz } from '../momentum/quiz.js';
+import { localizedPair, localizedText } from '../../scripts/localization.js';
 
 let waterDensity = 1;
 const specimens = [
@@ -213,7 +214,7 @@ const startCountdown = (item) => {
   feedback.parentElement.classList.remove('density-lab__floating-controls--result');
   let seconds = 3;
   const showCountdown = () => {
-    feedback.textContent = 'Sinkt oder schwimmt es? / Sink or float?\n' + seconds;
+    feedback.textContent = `${localizedText('Sinkt oder schwimmt es?', 'Sink or float?')}\n${seconds}`;
     feedback.classList.remove('density-feedback--flash');
     feedback.classList.add('density-feedback--countdown');
     void feedback.offsetWidth;
@@ -233,7 +234,7 @@ const startCountdown = (item) => {
     Matter.Body.setVelocity(state.object.body, { x: 0, y: 1.2 });
     const result = getResult(item);
     setFeedback(
-      result === 'float' ? '🛟 Schwimmt! / Floats!' : '⚓ Sinkt! / Sinks!',
+      localizedPair(result === 'float' ? '🛟 Schwimmt! / Floats!' : '⚓ Sinkt! / Sinks!'),
       result === 'float' ? 'correct' : 'incorrect',
     );
   };
@@ -258,7 +259,7 @@ for (const item of specimens) {
   button.setAttribute('role', 'listitem');
   button.setAttribute('aria-pressed', 'false');
   const name = document.createElement('strong');
-  name.textContent = item.label;
+  name.textContent = localizedPair(item.label);
   const icon = document.createElement('span');
   icon.setAttribute('aria-hidden', 'true');
   icon.textContent = item.icon;
@@ -339,7 +340,7 @@ canvas.addEventListener('pointerup', (event) => {
     y: Math.max(1.2, Math.abs(state.object.y - 90) * 0.015),
   });
   canvas.releasePointerCapture(event.pointerId);
-  setFeedback('Platsch! Beobachte die Bewegung. / Splash! Watch the motion.');
+  setFeedback(localizedPair('Platsch! Beobachte die Bewegung. / Splash! Watch the motion.'));
 });
 
 const addSplash = (x, y, strength) => {

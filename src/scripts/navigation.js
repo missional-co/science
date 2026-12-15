@@ -1,4 +1,5 @@
 import navigationItems from '../../navigation.json';
+import { localizedPair } from './localization.js';
 
 const getCurrentPath = () => `${window.location.pathname.replace(/\/$/, '') || '/'}`;
 
@@ -13,7 +14,7 @@ const createNavigationLink = (documentRef, item, currentPath, closeNavigation) =
   const link = documentRef.createElement('a');
   link.className = 'site-navigation__link';
   link.href = item.href;
-  link.textContent = item.label;
+  link.textContent = localizedPair(item.label);
   if (item.href === currentPath) link.setAttribute('aria-current', 'page');
   link.addEventListener('click', closeNavigation);
   return link;
@@ -36,7 +37,7 @@ const createNavigationItem = (documentRef, item, currentPath, closeNavigation) =
   const summary = documentRef.createElement('summary');
   summary.className = 'site-navigation__summary';
   summary.setAttribute('aria-expanded', String(isCurrentSection));
-  summary.textContent = item.label;
+  summary.textContent = localizedPair(item.label);
   summary.append(createIcon(documentRef, 'fa-chevron-down'));
   details.addEventListener('toggle', () => {
     summary.setAttribute('aria-expanded', String(details.open));
@@ -60,7 +61,7 @@ export const mountNavigation = () => {
   const toggle = documentRef.createElement('button');
   toggle.className = 'site-header__navigation-toggle';
   toggle.type = 'button';
-  toggle.setAttribute('aria-label', 'Menü öffnen / Open menu');
+  toggle.setAttribute('aria-label', localizedPair('Menü öffnen / Open menu'));
   toggle.setAttribute('aria-controls', 'site-navigation');
   toggle.setAttribute('aria-expanded', 'false');
   toggle.append(createIcon(documentRef, 'fa-bars'));
@@ -74,16 +75,16 @@ export const mountNavigation = () => {
   const backdrop = documentRef.createElement('button');
   backdrop.className = 'site-navigation__backdrop';
   backdrop.type = 'button';
-  backdrop.setAttribute('aria-label', 'Menü schließen / Close menu');
+  backdrop.setAttribute('aria-label', localizedPair('Menü schließen / Close menu'));
 
   const panel = documentRef.createElement('aside');
   panel.className = 'site-navigation__panel';
-  panel.setAttribute('aria-label', 'Navigation / Navigation');
+  panel.setAttribute('aria-label', localizedPair('Navigation / Navigation'));
 
   const close = documentRef.createElement('button');
   close.className = 'site-navigation__close';
   close.type = 'button';
-  close.setAttribute('aria-label', 'Menü schließen / Close menu');
+  close.setAttribute('aria-label', localizedPair('Menü schließen / Close menu'));
   close.append(createIcon(documentRef, 'fa-xmark'));
 
   const siteShell = documentRef.querySelector('.site-shell');

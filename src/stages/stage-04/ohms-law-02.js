@@ -1,5 +1,6 @@
 import Matter from 'matter-js';
 import '../../scripts/main.js';
+import { localizedText } from '../../scripts/localization.js';
 
 const { Engine, World, Bodies, Body } = Matter;
 
@@ -251,7 +252,7 @@ const drawReturnLoop = (lang) => {
   );
 };
 
-const drawPipeAndPiston = (resistance, lang) => {
+const drawPipeAndPiston = (resistance) => {
   const topY = getPipeTopY(resistance);
   const pipeH = PIPE_BOTTOM_Y - topY;
   const heatRatio = (resistance - 1) / 9;
@@ -293,9 +294,10 @@ const drawPipeAndPiston = (resistance, lang) => {
   ctx.font = 'bold 12px sans-serif';
   ctx.textAlign = 'center';
   ctx.fillText(
-    lang === 'en'
-      ? `↕ Pull / Push: R = ${formatNumber(resistance, 0)} Ω`
-      : `↕ Ziehen / Drücken: R = ${formatNumber(resistance, 0)} Ω`,
+    localizedText(
+      `↕ Ziehen / Drücken: R = ${formatNumber(resistance, 0)} Ω`,
+      `↕ Pull / Push: R = ${formatNumber(resistance, 0)} Ω`,
+    ),
     PISTON_X,
     42,
   );
@@ -307,7 +309,7 @@ const drawScene = (voltage, resistance, current, lang) => {
   ctx.fillRect(0, 0, W, H);
 
   drawReturnLoop(lang);
-  drawPipeAndPiston(resistance, lang);
+  drawPipeAndPiston(resistance);
   drawBattery(voltage, lang);
   drawBulb(current);
 

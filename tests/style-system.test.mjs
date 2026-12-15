@@ -34,6 +34,7 @@ for (const page of htmlPages) {
 
 const theme = readFileSync('src/styles/tokens/_theme.scss', 'utf8');
 const styles = readFileSync('src/styles/main.scss', 'utf8');
+const themeScript = readFileSync('src/scripts/theme.js', 'utf8');
 
 for (const token of [
   '--color-on-paper',
@@ -50,5 +51,7 @@ for (const token of [
 assert.match(styles, /Theme-owned surfaces keep readable foreground\/background pairs/);
 assert.match(styles, /\.lesson-readout--voltage/);
 assert.match(styles, /\.lesson-quiz\s*\{/);
+assert.match(themeScript, /querySelectorAll\('\[lang\]'\)/);
+assert.match(themeScript, /element\.hidden = element\.getAttribute\('lang'\) !== language/);
 
 console.log('HTML and theme style-system checks passed.');

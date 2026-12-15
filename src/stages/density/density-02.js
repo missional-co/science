@@ -1,5 +1,6 @@
 import '../../scripts/main.js';
 import { mountChoiceQuiz } from '../momentum/quiz.js';
+import { localizedPair, localizedText } from '../../scripts/localization.js';
 
 const CAPACITIES = { iron: 8, sulfur: 20 };
 const BALANCE_TOLERANCE = 0.1;
@@ -42,22 +43,29 @@ const updateBalance = () => {
   for (const [key, material] of Object.entries(MATERIALS)) {
     const target = targets[key];
     const mass = (counts[key] * material.density).toFixed(2);
-    target.querySelector('.density-target__count').textContent =
-      `${counts[key]} / ${CAPACITIES[key]} Einheiten / units (${mass} g)`;
+    target.querySelector('.density-target__count').textContent = localizedPair(
+      `${counts[key]} / ${CAPACITIES[key]} Einheiten / units (${mass} g)`,
+    );
   }
 
   if (counts.iron === CAPACITIES.iron && counts.sulfur === CAPACITIES.sulfur) {
-    status.textContent =
-      'Gleiches Volumen (8 cm³), aber Eisen hat deutlich mehr Masse (62,96 g vs. 16,62 g). / Same volume, but iron has much more mass.';
+    status.textContent = localizedPair(
+      'Gleiches Volumen (8 cm³), aber Eisen hat deutlich mehr Masse (62,96 g vs. 16,62 g). / Same volume, but iron has much more mass.',
+    );
   } else if (counts.iron === 0 && counts.sulfur === 0) {
-    status.textContent =
-      'Ziehe oder klicke die Kästchen in den passenden Behälter. / Drag or click the boxes into the matching container.';
+    status.textContent = localizedPair(
+      'Ziehe oder klicke die Kästchen in den passenden Behälter. / Drag or click the boxes into the matching container.',
+    );
   } else if (isBalanced) {
-    status.textContent =
-      'Innerhalb der 10%-Toleranz: 19 Schwefelblöcke entsprechen ungefähr 5 Eisenblöcken. / Within the 10% tolerance: 19 sulfur blocks are approximately equal to 5 iron blocks.';
+    status.textContent = localizedPair(
+      'Innerhalb der 10%-Toleranz: 19 Schwefelblöcke entsprechen ungefähr 5 Eisenblöcken. / Within the 10% tolerance: 19 sulfur blocks are approximately equal to 5 iron blocks.',
+    );
   } else {
-    const heavier = ironMass > sulfurMass ? 'Eisen / Iron' : 'Schwefel / Sulfur';
-    status.textContent = `${heavier} ist aktuell schwerer. Fülle beide Behälter auf 8/8 auf. / ${heavier} is currently heavier. Fill both to 8/8.`;
+    const heavier = ironMass > sulfurMass ? ['Eisen', 'Iron'] : ['Schwefel', 'Sulfur'];
+    status.textContent = localizedText(
+      `${heavier[0]} ist aktuell schwerer. Fülle beide Behälter auf 8/8 auf.`,
+      `${heavier[1]} is currently heavier. Fill both to 8/8.`,
+    );
   }
 };
 
@@ -85,7 +93,7 @@ const addUnit = (material) => {
   const grid = targets[material].querySelector('.density-target__grid');
   const unit = document.createElement('span');
   unit.className = `density-target__unit ${MATERIALS[material].colorClass}`;
-  unit.title = 'Klicken zum Entfernen / Click to remove';
+  unit.title = localizedPair('Klicken zum Entfernen / Click to remove');
   unit.addEventListener('click', () => removeUnit(material));
   grid.append(unit);
   counts[material] += 1;
@@ -108,9 +116,13 @@ const createPiece = (material, index) => {
   piece.className = `density-piece ${MATERIALS[material].colorClass}`;
   piece.draggable = true;
   piece.dataset.material = material;
+  const [germanLabel, englishLabel] = MATERIALS[material].label.split(' / ');
   piece.setAttribute(
     'aria-label',
-    `${MATERIALS[material].label} Einheit ${index + 1} hinzufügen / add`,
+    localizedText(
+      `${germanLabel} Einheit ${index + 1} hinzufügen`,
+      `${englishLabel} unit ${index + 1} add`,
+    ),
   );
   piece.addEventListener('click', () => addUnit(material));
   piece.addEventListener('dragstart', (event) => {

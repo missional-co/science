@@ -52,6 +52,10 @@ export const applySavedTheme = () => {
 const applyLanguage = (language) => {
   document.documentElement.dataset.language = language;
   document.documentElement.lang = language;
+  document.querySelectorAll('[lang]').forEach((element) => {
+    if (element === document.documentElement) return;
+    element.hidden = element.getAttribute('lang') !== language;
+  });
 };
 
 const currentTheme = () => readThemeCookie() ?? document.documentElement.dataset.theme ?? 'light';

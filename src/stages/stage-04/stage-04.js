@@ -1,4 +1,5 @@
 import '../../scripts/main.js';
+import { localizedPair } from '../../scripts/localization.js';
 
 const resistance = document.getElementById('resistance');
 const current = document.getElementById('current');
@@ -30,12 +31,15 @@ const mount = () => {
       event.preventDefault();
       const answer = new globalThis.FormData(quiz).get('answer');
       if (!answer) {
-        feedback.textContent = 'Bitte wähle eine Antwort. / Please choose an answer.';
+        feedback.textContent = localizedPair(
+          'Bitte wähle eine Antwort. / Please choose an answer.',
+        );
       } else if (answer === 'c') {
-        feedback.textContent =
-          'Richtig: U = R · I = 3 Ω · 2 A = 6 V. / Correct: V = I · R = 2 A · 3 Ω = 6 V.';
+        feedback.textContent = localizedPair(
+          'Richtig: U = R · I = 3 Ω · 2 A = 6 V. / Correct: V = I · R = 2 A · 3 Ω = 6 V.',
+        );
       } else {
-        feedback.textContent = 'Versuche es noch einmal. / Try again.';
+        feedback.textContent = localizedPair('Versuche es noch einmal. / Try again.');
       }
     },
     options,

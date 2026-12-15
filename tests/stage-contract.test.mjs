@@ -64,7 +64,7 @@ assert.equal(canTransition('stage-01', 'stage-02'), false);
 lifecycle.mount();
 lifecycle.mount();
 assert.equal(lifecycle.isMounted(), true);
-assert.equal(stageElement.textContent, 'Bereit / Ready');
+assert.equal(stageElement.textContent, 'Bereit');
 assert.equal(windowRef.listenerCount('pagehide'), 1);
 assert.equal(windowRef.listenerCount('pageshow'), 1);
 
