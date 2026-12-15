@@ -1,4 +1,5 @@
 import './main.js';
+import { localizedText } from './localization.js';
 import catalog from '../../lesson-topics.json';
 import { searchLessons } from '../lessons/search.js';
 
@@ -47,7 +48,10 @@ const update = () => {
     group.hidden = !isVisible;
     if (query.value.trim() || topicSelect.value !== 'all') group.open = isVisible;
   }
-  count.textContent = `${found.length} / ${lessons.length} Lektionen / lessons`;
+  count.textContent = localizedText(
+    `${found.length} / ${lessons.length} Lektionen`,
+    `${found.length} / ${lessons.length} lessons`,
+  );
   empty.hidden = found.length !== 0;
 };
 

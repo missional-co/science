@@ -1,4 +1,5 @@
 import '../../scripts/main.js';
+import { localizedPair } from '../../scripts/localization.js';
 
 const mass = document.getElementById('mass');
 const distance = document.getElementById('distance');
@@ -51,12 +52,15 @@ const mount = () => {
       event.preventDefault();
       const answer = new globalThis.FormData(quiz).get('answer');
       if (!answer) {
-        feedback.textContent = 'Bitte wähle eine Antwort. / Please choose an answer.';
+        feedback.textContent = localizedPair(
+          'Bitte wähle eine Antwort. / Please choose an answer.',
+        );
       } else if (answer === 'c') {
-        feedback.textContent =
-          'Richtig: Der Abstand steht im Quadrat im Nenner. / Correct: distance is squared in the denominator.';
+        feedback.textContent = localizedPair(
+          'Richtig: Der Abstand steht im Quadrat im Nenner. / Correct: distance is squared in the denominator.',
+        );
       } else {
-        feedback.textContent = 'Versuche es noch einmal. / Try again.';
+        feedback.textContent = localizedPair('Versuche es noch einmal. / Try again.');
       }
     },
     options,

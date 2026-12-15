@@ -1,5 +1,6 @@
 import '../../scripts/main.js';
 import * as Matter from 'matter-js';
+import { localizedPair } from '../../scripts/localization.js';
 import { mountChoiceQuiz } from './quiz.js';
 
 const canvas = document.querySelector('#wrecking-canvas');
@@ -87,7 +88,7 @@ const mount = () => {
     });
     Matter.Composite.add(engine.world, [ball, tether, floor, ...blocks, mouseConstraint]);
     updateLabels();
-    status.textContent = 'Bereit / Ready';
+    status.textContent = localizedPair('Bereit / Ready');
   };
   const start = () => {
     if (!running) {
@@ -95,13 +96,13 @@ const mount = () => {
       Matter.Render.run(render);
       running = true;
     }
-    status.textContent = 'Läuft / Running';
+    status.textContent = localizedPair('Läuft / Running');
   };
   const pause = () => {
     if (running) {
       Matter.Runner.stop(runner);
       running = false;
-      status.textContent = 'Pausiert / Paused';
+      status.textContent = localizedPair('Pausiert / Paused');
     }
   };
   Matter.Events.on(engine, 'afterUpdate', () => {
@@ -113,10 +114,10 @@ const mount = () => {
   });
   Matter.Events.on(mouseConstraint, 'startdrag', () => {
     start();
-    status.textContent = 'Ziehen und loslassen / Drag and release';
+    status.textContent = localizedPair('Ziehen und loslassen / Drag and release');
   });
   Matter.Events.on(mouseConstraint, 'enddrag', () => {
-    status.textContent = 'Losgelassen / Released';
+    status.textContent = localizedPair('Losgelassen / Released');
   });
   document.getElementById('wrecking-start').addEventListener(
     'click',

@@ -1,4 +1,5 @@
 import '../../scripts/main.js';
+import { localizedPair } from '../../scripts/localization.js';
 
 const canvas = document.getElementById('stove-canvas');
 const ctx = canvas.getContext('2d');
@@ -115,12 +116,15 @@ const mount = () => {
       event.preventDefault();
       const answer = new globalThis.FormData(quiz).get('answer');
       if (!answer) {
-        feedback.textContent = 'Bitte wähle eine Antwort. / Please choose an answer.';
+        feedback.textContent = localizedPair(
+          'Bitte wähle eine Antwort. / Please choose an answer.',
+        );
       } else if (answer === 'b') {
-        feedback.textContent =
-          'Richtig: P = I² · R = (2 A)² · 5 Ω = 20 W. / Correct: P = I² · R = (2 A)² · 5 Ω = 20 W.';
+        feedback.textContent = localizedPair(
+          'Richtig: P = I² · R = (2 A)² · 5 Ω = 20 W. / Correct: P = I² · R = (2 A)² · 5 Ω = 20 W.',
+        );
       } else {
-        feedback.textContent = 'Versuche es noch einmal. / Try again.';
+        feedback.textContent = localizedPair('Versuche es noch einmal. / Try again.');
       }
     },
     options,

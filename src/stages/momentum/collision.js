@@ -1,6 +1,7 @@
 import '../../scripts/main.js';
 import * as Matter from 'matter-js';
 import { mountChoiceQuiz } from './quiz.js';
+import { localizedPair } from '../../scripts/localization.js';
 const canvas = document.getElementById('collision-canvas');
 const ids = ['mass-a', 'mass-b', 'velocity-a', 'velocity-b'];
 const inputs = Object.fromEntries(ids.map((id) => [id, document.getElementById(id)]));
@@ -59,7 +60,7 @@ const mount = () => {
     Matter.Composite.add(engine.world, [a, b]);
     update();
     output('total-after', ma * va + mb * vb);
-    document.getElementById('collision-status').textContent = 'Bereit / Ready';
+    document.getElementById('collision-status').textContent = localizedPair('Bereit / Ready');
   };
   const start = () => {
     if (!running) {
@@ -67,7 +68,7 @@ const mount = () => {
       Matter.Render.run(render);
       running = true;
     }
-    document.getElementById('collision-status').textContent = 'Läuft / Running';
+    document.getElementById('collision-status').textContent = localizedPair('Läuft / Running');
   };
   Matter.Events.on(engine, 'afterUpdate', () => {
     if (a && b) output('total-after', a.mass * a.velocity.x + b.mass * b.velocity.x);

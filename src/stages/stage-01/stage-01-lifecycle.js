@@ -1,3 +1,5 @@
+import { localizedPair } from '../../scripts/localization.js';
+
 export const createStageLifecycle = ({
   documentRef = document,
   windowRef = globalThis.window,
@@ -25,7 +27,7 @@ export const createStageLifecycle = ({
     const statusElement = documentRef.querySelector('#stage-status');
     if (!statusElement) return;
 
-    statusElement.textContent = 'Bereit / Ready';
+    statusElement.textContent = localizedPair('Bereit / Ready');
     if (!pagehideHandler) pagehideHandler = () => dispose({ preservePageShow: true });
     if (!pageshowHandler) {
       pageshowHandler = (event) => {

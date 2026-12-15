@@ -1,5 +1,6 @@
 import '../../scripts/main.js';
 import * as Matter from 'matter-js';
+import { localizedPair } from '../../scripts/localization.js';
 
 const canvas = document.getElementById('orbit-canvas');
 const centralMassInput = document.getElementById('central-mass');
@@ -75,14 +76,14 @@ const mount = () => {
     if (!running) return;
     Matter.Runner.stop(runner);
     running = false;
-    status.textContent = 'Pausiert / Paused';
+    status.textContent = localizedPair('Pausiert / Paused');
   };
 
   const startRunner = () => {
     if (running) return;
     Matter.Runner.run(runner, engine);
     running = true;
-    status.textContent = 'Läuft / Running';
+    status.textContent = localizedPair('Läuft / Running');
   };
 
   const createWorld = () => {
@@ -297,7 +298,7 @@ const mount = () => {
     dragging = true;
     dragPoint = point;
     canvas.setPointerCapture(event.pointerId);
-    status.textContent = 'Richtung wählen / Choose direction';
+    status.textContent = localizedPair('Richtung wählen / Choose direction');
   };
 
   const moveDrag = (event) => {
@@ -366,8 +367,9 @@ const mount = () => {
     () => {
       view = view === 'top' ? 'isometric' : 'top';
       viewButton.setAttribute('aria-pressed', String(view === 'isometric'));
-      viewButton.textContent =
-        view === 'isometric' ? 'Draufsicht / Top view' : 'Isometrische Ansicht / Isometric view';
+      viewButton.textContent = localizedPair(
+        view === 'isometric' ? 'Draufsicht / Top view' : 'Isometrische Ansicht / Isometric view',
+      );
     },
     options,
   );
@@ -380,7 +382,7 @@ const mount = () => {
   createWorld();
   Matter.Render.run(render);
   if (globalThis.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    status.textContent = 'Start mit Taste / Press Launch to start';
+    status.textContent = localizedPair('Start mit Taste / Press Launch to start');
   } else {
     startRunner();
   }
