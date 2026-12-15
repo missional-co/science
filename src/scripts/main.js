@@ -71,6 +71,13 @@ const initializeFooter = () => {
       english: 'Credits',
     }),
     footerLink({
+      href: 'https://creativecommons.org/licenses/by/4.0/',
+      icon: 'fa-scale-balanced',
+      german: 'CC BY 4.0',
+      english: 'CC BY 4.0',
+      external: true,
+    }),
+    footerLink({
       href: 'https://github.com/missional-co/science',
       icon: 'fa-code-branch',
       german: 'Quellcode',
