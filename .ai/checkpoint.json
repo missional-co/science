@@ -1,9 +1,9 @@
 {
   "schemaVersion": 1,
-  "taskId": "kitchen-sink-component-reference",
+  "taskId": "footer-icons-and-attribution",
   "branch": "task/kitchen-sink",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review the GitHub new lesson issue form and teacher-guide link",
+  "nextEntryPoint": "Review the shared icon footer and attribution links",
   "validation": {
     "format": "passed",
     "lint": "passed",
