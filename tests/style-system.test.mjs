@@ -57,6 +57,8 @@ assert.match(themeScript, /element\.hidden = element\.getAttribute\('lang'\) !==
 assert.match(mainScript, /initializeFooter/);
 assert.match(mainScript, /fa-copyright/);
 assert.match(mainScript, /fa-code-branch/);
+assert.match(mainScript, /fa-cookie-bite/);
+assert.match(mainScript, /\/cookie\.html/);
 assert.match(mainScript, /https:\/\/github\.com\/missional-co\/science/);
 assert.match(mainScript, /getFullYear/);
 
