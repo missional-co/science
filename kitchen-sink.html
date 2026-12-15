@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Komponentenübersicht für Science Lab." />
+    <title>Komponentenübersicht | Science Lab</title>
+  </head>
+  <body>
+    <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/" aria-label="Science Lab Startseite">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+      </header>
+
+      <main class="site-main" id="main-content">
+        <section class="intro" aria-labelledby="page-title">
+          <p class="intro__eyebrow">Design reference / Designreferenz</p>
+          <h1 class="intro__title" id="page-title">Kitchen sink</h1>
+          <p class="intro__lead">
+            <span lang="de">Bausteine für klare, zweisprachige Lernseiten.</span>
+            <span lang="en">Building blocks for clear, bilingual lesson pages.</span>
+          </p>
+        </section>
+
+        <section class="kitchen-sink__intro component-card" aria-labelledby="use-title">
+          <div>
+            <p class="component-label">How to use / Verwendung</p>
+            <h2 id="use-title">Choose a pattern, then add the lesson content.</h2>
+            <p>
+              <span lang="de">Die Komponenten geben Form, Abstand und Zustände vor.</span>
+              <span lang="en">Components provide the structure, spacing, and states.</span>
+            </p>
+          </div>
+          <div
+            class="component-pill-list"
+            aria-label="Component principles / Komponentenprinzipien"
+          >
+            <span class="component-pill">Keyboard ready / Tastatur</span>
+            <span class="component-pill">Light + dark / Hell + dunkel</span>
+            <span class="component-pill">Low-spec / Wenig Ressourcen</span>
+          </div>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="cards-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">01 / Cards</p>
+            <h2 id="cards-title">Cards group one idea.</h2>
+            <p>Use a card for one concept, activity, explanation, or route.</p>
+          </div>
+          <div class="component-grid component-grid--three">
+            <article class="component-card component-card--accent">
+              <p class="component-label">Lesson card / Lernkarte</p>
+              <h3>One clear next step</h3>
+              <p class="component-muted">Short title, short context, one action.</p>
+              <a class="component-link" href="/stage-01.html">Open lesson / Lektion öffnen</a>
+            </article>
+            <article class="component-card">
+              <p class="component-label">Note card / Merkkarte</p>
+              <h3>Explain the pattern</h3>
+              <p class="component-muted">Use for a definition, safety note, or key idea.</p>
+            </article>
+            <article class="component-card component-card--quiet">
+              <p class="component-label">Simulation card / Simulationskarte</p>
+              <h3>Make the action visible</h3>
+              <p class="component-muted">Keep controls beside status and feedback.</p>
+            </article>
+          </div>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="forms-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">02 / Forms</p>
+            <h2 id="forms-title">Forms make the next action obvious.</h2>
+            <p>Use native controls with visible labels and a short prompt.</p>
+          </div>
+          <form class="component-card component-form" action="#form-result">
+            <div class="component-form__grid">
+              <label>
+                <span>Topic / Thema</span>
+                <input type="text" name="topic" placeholder="e.g. density / z. B. Dichte" />
+              </label>
+              <label>
+                <span>Lesson type / Lektionsart</span>
+                <select name="lesson-type">
+                  <option>Concept / Konzept</option>
+                  <option>Experiment / Experiment</option>
+                  <option>Quiz / Kurztest</option>
+                </select>
+              </label>
+              <label class="component-form__wide">
+                <span>Learning goal / Lernziel</span>
+                <textarea
+                  name="goal"
+                  rows="3"
+                  placeholder="Students can… / Lernende können …"
+                ></textarea>
+              </label>
+              <label>
+                <span>Difficulty / Schwierigkeit</span>
+                <input type="range" min="1" max="3" value="2" />
+              </label>
+              <fieldset>
+                <legend>Format / Format</legend>
+                <label
+                  ><input type="radio" name="format" value="screen" checked /> Screen /
+                  Bildschirm</label
+                >
+                <label><input type="radio" name="format" value="print" /> Print / Druck</label>
+              </fieldset>
+            </div>
+            <div class="component-form__actions">
+              <label class="component-check"
+                ><input type="checkbox" /> Needs a diagram / Diagramm nötig</label
+              >
+              <button class="component-button" type="submit">
+                Save pattern / Muster speichern
+              </button>
+            </div>
+            <p id="form-result" class="component-muted">Example only / Nur ein Beispiel.</p>
+          </form>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="quiz-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">03 / Quiz</p>
+            <h2 id="quiz-title">Quiz boxes check one observable idea.</h2>
+            <p>Use one question, clear choices, and feedback that explains why.</p>
+          </div>
+          <form class="lesson-quiz component-quiz" action="#quiz-feedback">
+            <h3>Which material has the greater density?</h3>
+            <fieldset>
+              <legend>Choose one / Wähle eine Antwort</legend>
+              <label><input type="radio" name="density" value="iron" /> Iron / Eisen</label>
+              <label><input type="radio" name="density" value="cork" /> Cork / Kork</label>
+            </fieldset>
+            <button type="submit">Check answer / Antwort prüfen</button>
+            <p id="quiz-feedback" class="component-feedback" role="status">
+              Feedback appears here / Hier erscheint Feedback.
+            </p>
+          </form>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="details-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">04 / Pills and details</p>
+            <h2 id="details-title">Small signals label state and context.</h2>
+          </div>
+          <div class="component-card component-detail-row">
+            <div class="component-pill-list" aria-label="Status examples / Statusbeispiele">
+              <span class="component-pill component-pill--accent">Required / Pflicht</span>
+              <span class="component-pill component-pill--quiet">Optional / Optional</span>
+              <span class="component-pill component-pill--success">Ready / Bereit</span>
+            </div>
+            <details class="component-details">
+              <summary>Show explanation / Erklärung anzeigen</summary>
+              <p>
+                <span lang="de">Details halten Zusatzinformationen aus dem Hauptfluss heraus.</span>
+                <span lang="en">Details keep supporting information out of the main flow.</span>
+              </p>
+            </details>
+          </div>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="language-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">05 / Bilingual content</p>
+            <h2 id="language-title">Keep translations paired.</h2>
+          </div>
+          <div class="language-note__content component-card component-language">
+            <div lang="de">
+              <h3 class="language-note__title">Auf Deutsch</h3>
+              <p>Eine kurze Erklärung steht neben ihrer englischen Fassung.</p>
+            </div>
+            <div lang="en">
+              <h3 class="language-note__title">In English</h3>
+              <p>A short explanation sits beside its English counterpart.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/scripts/main.js"></script>
+  </body>
+</html>

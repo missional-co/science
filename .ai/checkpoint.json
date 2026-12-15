@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "taskId": "new-lesson-issue-template",
-  "branch": "task/teacher-lesson-guide",
+  "branch": "task/kitchen-sink",
   "status": "ready-for-review",
   "nextEntryPoint": "Review the GitHub new lesson issue form and teacher-guide link",
   "validation": {

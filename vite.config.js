@@ -85,6 +85,7 @@ export default defineConfig({
         cookie: resolve(import.meta.dirname, 'cookie.html'),
         legalNotice: resolve(import.meta.dirname, 'legal-notice.html'),
         privacy: resolve(import.meta.dirname, 'privacy.html'),
+        kitchenSink: resolve(import.meta.dirname, 'kitchen-sink.html'),
         stage01: resolve(import.meta.dirname, 'stage-01.html'),
         gravity02: resolve(import.meta.dirname, 'gravity-02.html'),
         stage02: resolve(import.meta.dirname, 'stage-02.html'),

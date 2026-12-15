@@ -16,7 +16,7 @@ assert.deepEqual(
 );
 assert.deepEqual(
   navigation[2].items.map((item) => item.href),
-  ['/legal-notice.html', '/credits.html', '/cookie.html', '/privacy.html'],
+  ['/legal-notice.html', '/credits.html', '/cookie.html', '/privacy.html', '/kitchen-sink.html'],
 );
 assert.match(navigationSource, /navigation\.json/);
 assert.match(navigationSource, /fa-bars/);
@@ -95,6 +95,7 @@ for (const page of [
   'legal-notice.html',
   'credits.html',
   'cookie.html',
+  'kitchen-sink.html',
 ]) {
   const source = readFileSync(page, 'utf8');
   assert.match(
