@@ -451,6 +451,7 @@ button {
   border: 0.1rem solid var(--color-line);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
+  color: var(--color-on-surface);
   padding: var(--space-6);
 }
 
@@ -511,7 +512,7 @@ button {
   background: var(--color-sky);
   border: 0.1rem solid var(--color-line);
   border-radius: var(--radius-pill);
-  color: var(--color-ink);
+  color: var(--color-on-sky);
   display: inline-flex;
   font-size: 0.8rem;
   font-weight: 700;
@@ -522,7 +523,7 @@ button {
 .component-pill--accent {
   background: var(--color-accent);
   border-color: var(--color-accent);
-  color: #fff;
+  color: var(--color-on-accent);
 }
 
 .component-pill--quiet {
@@ -530,9 +531,38 @@ button {
 }
 
 .component-pill--success {
-  background: #d7eadf;
-  border-color: #9ac7ae;
-  color: #145c38;
+  background: var(--color-success-surface);
+  border-color: var(--color-success-ink);
+  color: var(--color-success-ink);
+}
+
+/* Theme-owned surfaces keep readable foreground/background pairs on every page. */
+:where(
+  .welcome-card,
+  .lesson-topic,
+  .lesson-card,
+  .simulation-card,
+  .lesson-note-card,
+  .lesson-quiz,
+  .lesson-formula,
+  .component-card
+) {
+  background: var(--color-surface);
+  color: var(--color-on-surface);
+}
+
+:where(
+  .lesson-search__field input,
+  .lesson-search__field select,
+  .lesson-quiz textarea,
+  .component-form input,
+  .component-form select,
+  .component-form textarea,
+  .component-form fieldset,
+  .component-quiz fieldset
+) {
+  background: var(--color-paper);
+  color: var(--color-on-paper);
 }
 
 .kitchen-sink__intro {
@@ -1613,12 +1643,12 @@ button {
 }
 
 .lesson-quiz [role='status'][data-result='correct'] {
-  color: #167043;
+  color: var(--color-success-ink);
   font-weight: 700;
 }
 
 .lesson-quiz [role='status'][data-result='incorrect'] {
-  color: #a52a1b;
+  color: var(--color-warning-ink);
   font-weight: 700;
 }
 
@@ -1652,6 +1682,35 @@ button {
   display: grid;
   gap: var(--space-3);
   padding: var(--space-6);
+}
+
+.lesson-quiz {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  color: var(--color-on-surface);
+  padding: var(--space-6);
+}
+
+.lesson-readout {
+  font-weight: 700;
+}
+
+.lesson-readout--voltage {
+  color: var(--color-voltage);
+}
+
+.lesson-readout--current {
+  color: var(--color-current);
+}
+
+.lesson-readout--resistance {
+  color: var(--color-resistance);
+}
+
+.lesson-readout--power {
+  color: var(--color-power);
 }
 
 .lesson-quiz label {
