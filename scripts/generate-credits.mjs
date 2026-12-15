@@ -78,11 +78,11 @@ const readMetadata = ({ name, key, lockEntry }) => {
 
 const renderPackage = (item) => {
   const displayName = item.name === 'matter-js' ? 'Matter.js' : item.name;
-  return `<li><strong>${escapeHtml(displayName)}</strong> ${escapeHtml(item.version)} — ${escapeHtml(item.license ?? 'Unknown license — human review required')} — ${item.homepage ? `<a href="${escapeHtml(item.homepage)}">Project</a>` : 'Project URL unavailable — human review required'}${item.notice ? `<details><summary>License notice</summary><pre>${escapeHtml(item.notice)}</pre></details>` : ''}</li>`;
+  return `<tr><th scope="row">${escapeHtml(displayName)}</th><td>${escapeHtml(item.version)}</td><td>${escapeHtml(item.license ?? 'Unknown license — human review required')}</td><td>${item.homepage ? `<a href="${escapeHtml(item.homepage)}">Project</a>` : 'Project URL unavailable — human review required'}</td><td>${item.notice ? `<details><summary>License notice</summary><pre>${escapeHtml(item.notice)}</pre></details>` : '—'}</td></tr>`;
 };
 
 const renderSection = (title, items) =>
-  `<section><h2>${escapeHtml(title)}</h2><ul>${items.map(renderPackage).join('')}</ul></section>`;
+  `<section><h2>${escapeHtml(title)}</h2><div class="credits-table-wrap"><table class="credits-table"><caption class="visually-hidden">${escapeHtml(title)}</caption><thead><tr><th scope="col">Library</th><th scope="col">Version</th><th scope="col">License</th><th scope="col">Project</th><th scope="col">Notice</th></tr></thead><tbody>${items.map(renderPackage).join('')}</tbody></table></div></section>`;
 const production = collectPackages(Object.keys(packageJson.dependencies ?? {})).map(
   ({ name, key, lockEntry }) => readMetadata({ name, key, lockEntry }),
 );
