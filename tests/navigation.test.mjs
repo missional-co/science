@@ -118,9 +118,11 @@ for (const page of [
                     ? /density-02\.js/
                     : page === 'density-03.html'
                       ? /density-03\.js/
-                      : page === 'cookie.html'
-                        ? /cookie\.js/
-                        : /main\.js/,
+                      : page === 'kitchen-sink.html'
+                        ? /pages\/kitchen-sink\.js/
+                        : page === 'cookie.html'
+                          ? /cookie\.js/
+                          : /main\.js/,
   );
 }
 
