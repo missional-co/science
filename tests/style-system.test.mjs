@@ -59,6 +59,7 @@ assert.match(mainScript, /fa-copyright/);
 assert.match(mainScript, /fa-code-branch/);
 assert.match(mainScript, /fa-cookie-bite/);
 assert.match(mainScript, /\/cookie\.html/);
+assert.match(mainScript, /creativecommons\.org\/licenses\/by\/4\.0/);
 assert.match(mainScript, /https:\/\/github\.com\/missional-co\/science/);
 assert.match(mainScript, /getFullYear/);
 
