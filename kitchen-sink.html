@@ -45,9 +45,74 @@
           </div>
         </section>
 
+        <section class="kitchen-sink__section" aria-labelledby="theme-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">00 / Page theme</p>
+            <h2 id="theme-title">Preview this page in light or dark mode.</h2>
+            <p>This preview changes only this page and does not save a cookie.</p>
+          </div>
+          <fieldset class="component-card component-theme-toggle">
+            <legend>Appearance / Darstellung</legend>
+            <label class="component-theme-toggle__option">
+              <input type="radio" name="kitchen-theme" value="light" />
+              <span>Light / Hell</span>
+            </label>
+            <label class="component-theme-toggle__option">
+              <input type="radio" name="kitchen-theme" value="dark" />
+              <span>Dark / Dunkel</span>
+            </label>
+          </fieldset>
+        </section>
+
+        <section class="kitchen-sink__section" aria-labelledby="buttons-title">
+          <div class="kitchen-sink__heading">
+            <p class="component-label">01 / Buttons</p>
+            <h2 id="buttons-title">Buttons show one clear action.</h2>
+            <p>Choose the emphasis that matches the consequence of the action.</p>
+          </div>
+          <div class="component-card component-button-showcase">
+            <div class="component-button-group" aria-label="Button variations / Buttonvarianten">
+              <button class="component-button" type="button">Primary / Primär</button>
+              <button class="component-button component-button--secondary" type="button">
+                Secondary / Sekundär
+              </button>
+              <button class="component-button component-button--outline" type="button">
+                Outline / Kontur
+              </button>
+              <button class="component-button component-button--quiet" type="button">
+                Quiet / Zurückhaltend
+              </button>
+              <button class="component-button component-button--success" type="button">
+                Success / Erfolg
+              </button>
+              <button class="component-button component-button--danger" type="button">
+                Destructive / Löschen
+              </button>
+              <button
+                class="component-button component-button--pressed"
+                type="button"
+                aria-pressed="true"
+              >
+                Pressed / Aktiv
+              </button>
+              <button class="component-button" type="button" disabled>
+                Disabled / Deaktiviert
+              </button>
+              <button
+                class="component-button component-button--icon"
+                type="button"
+                aria-label="Add / Hinzufügen"
+              >
+                +
+              </button>
+            </div>
+            <p class="component-muted">Use one primary action per group.</p>
+          </div>
+        </section>
+
         <section class="kitchen-sink__section" aria-labelledby="cards-title">
           <div class="kitchen-sink__heading">
-            <p class="component-label">01 / Cards</p>
+            <p class="component-label">02 / Cards</p>
             <h2 id="cards-title">Cards group one idea.</h2>
             <p>Use a card for one concept, activity, explanation, or route.</p>
           </div>
@@ -73,7 +138,7 @@
 
         <section class="kitchen-sink__section" aria-labelledby="forms-title">
           <div class="kitchen-sink__heading">
-            <p class="component-label">02 / Forms</p>
+            <p class="component-label">03 / Forms</p>
             <h2 id="forms-title">Forms make the next action obvious.</h2>
             <p>Use native controls with visible labels and a short prompt.</p>
           </div>
@@ -126,7 +191,7 @@
 
         <section class="kitchen-sink__section" aria-labelledby="quiz-title">
           <div class="kitchen-sink__heading">
-            <p class="component-label">03 / Quiz</p>
+            <p class="component-label">04 / Quiz</p>
             <h2 id="quiz-title">Quiz boxes check one observable idea.</h2>
             <p>Use one question, clear choices, and feedback that explains why.</p>
           </div>
@@ -146,7 +211,7 @@
 
         <section class="kitchen-sink__section" aria-labelledby="details-title">
           <div class="kitchen-sink__heading">
-            <p class="component-label">04 / Pills and details</p>
+            <p class="component-label">05 / Pills and details</p>
             <h2 id="details-title">Small signals label state and context.</h2>
           </div>
           <div class="component-card component-detail-row">
@@ -167,7 +232,7 @@
 
         <section class="kitchen-sink__section" aria-labelledby="language-title">
           <div class="kitchen-sink__heading">
-            <p class="component-label">05 / Bilingual content</p>
+            <p class="component-label">06 / Bilingual content</p>
             <h2 id="language-title">Keep translations paired.</h2>
           </div>
           <div class="language-note__content component-card component-language">
@@ -191,6 +256,6 @@
         </nav>
       </footer>
     </div>
-    <script type="module" src="/src/scripts/main.js"></script>
+    <script type="module" src="/src/pages/kitchen-sink.js"></script>
   </body>
 </html>
