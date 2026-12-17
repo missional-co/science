@@ -19,6 +19,11 @@
       "label": "Dichte / Density",
       "light": "#8a3d62",
       "dark": "#f2a9c8"
+    },
+    "friction": {
+      "label": "Reibung / Friction",
+      "light": "#7b4b2a",
+      "dark": "#e4ad77"
     }
   },
   "lessons": {
@@ -215,6 +220,26 @@
         "mass per volume",
         "Masse pro Volumen"
       ]
+    },
+    "friction-01": {
+      "topic": "friction",
+      "tags": ["Reibung", "Friction", "Wärme", "Heat", "Handschuhe", "Gloves", "Matter.js"]
+    },
+    "friction-02": {
+      "topic": "friction",
+      "tags": ["Reibung", "Friction", "Unebene Flächen", "Rough surfaces", "Haftreibung", "Static friction", "Matter.js"]
+    },
+    "friction-03": {
+      "topic": "friction",
+      "tags": ["Schmierung", "Lubrication", "Wasser", "Water", "Öl", "Oil", "Fett", "Grease", "Verschleiß", "Wear"]
+    },
+    "friction-04": {
+      "topic": "friction",
+      "tags": ["Statische Reibung", "Static friction", "Normalkraft", "Normal force", "μs", "F_N", "Berechnung", "Calculation"]
+    },
+    "friction-05": {
+      "topic": "friction",
+      "tags": ["Gleitreibung", "Kinetic friction", "Reibungskraft", "Friction force", "μk", "F_k", "Beschleunigung", "Acceleration"]
     },
     "momentum-02": {
       "topic": "momentum",

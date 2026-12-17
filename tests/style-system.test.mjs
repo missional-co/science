@@ -24,6 +24,11 @@ const htmlPages = [
   'stage-03.html',
   'stage-04.html',
   'stage-05.html',
+  'friction-01.html',
+  'friction-02.html',
+  'friction-03.html',
+  'friction-04.html',
+  'friction-05.html',
 ];
 
 for (const page of htmlPages) {

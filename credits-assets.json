@@ -38,5 +38,13 @@
     "location": "English article",
     "license": "CC BY-SA",
     "url": "https://en.wikipedia.org/wiki/Momentum"
+  },
+  {
+    "name": "Wikipedia: Friction",
+    "role": "Factual reference for Friction lesson",
+    "creator": "Wikipedia contributors",
+    "location": "English article",
+    "license": "CC BY-SA",
+    "url": "https://en.wikipedia.org/wiki/Friction"
   }
 ]

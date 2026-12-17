@@ -104,6 +104,41 @@ export const stageManifest = Object.freeze({
     entry: '/src/stages/density/density-03.js',
     next: Object.freeze([]),
   }),
+  'friction-01': Object.freeze({
+    id: 'friction-01',
+    title: 'Was ist Reibung? / What is friction?',
+    page: '/friction-01.html',
+    entry: '/src/stages/friction/friction-01.js',
+    next: Object.freeze(['friction-02']),
+  }),
+  'friction-02': Object.freeze({
+    id: 'friction-02',
+    title: 'Unebene Flächen / Uneven surfaces',
+    page: '/friction-02.html',
+    entry: '/src/stages/friction/friction-02.js',
+    next: Object.freeze(['friction-03']),
+  }),
+  'friction-03': Object.freeze({
+    id: 'friction-03',
+    title: 'Schmierung / Lubrication',
+    page: '/friction-03.html',
+    entry: '/src/stages/friction/friction-03.js',
+    next: Object.freeze(['friction-04']),
+  }),
+  'friction-04': Object.freeze({
+    id: 'friction-04',
+    title: 'Statische Reibung / Static friction',
+    page: '/friction-04.html',
+    entry: '/src/stages/friction/friction-04.js',
+    next: Object.freeze(['friction-05']),
+  }),
+  'friction-05': Object.freeze({
+    id: 'friction-05',
+    title: 'Gleitreibung / Kinetic friction',
+    page: '/friction-05.html',
+    entry: '/src/stages/friction/friction-05.js',
+    next: Object.freeze(['friction-01']),
+  }),
 });
 
 export const stageIds = Object.freeze(Object.keys(stageManifest));

@@ -1819,6 +1819,39 @@ button {
   padding: var(--space-4) var(--space-6);
 }
 
+.friction-levels__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.friction-levels__grid article {
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-control);
+  padding: var(--space-4);
+}
+
+.friction-levels__grid h3 {
+  color: var(--color-accent-deep);
+  margin-top: 0;
+}
+
+.friction-levels__grid p:last-child {
+  margin-bottom: 0;
+}
+
+.lesson-source {
+  color: var(--color-muted);
+  margin-top: var(--space-6);
+}
+
+@media (max-width: 42rem) {
+  .friction-levels__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 .lesson-quiz fieldset {
   border: 0.1rem solid var(--color-line);
   border-radius: var(--radius-card);

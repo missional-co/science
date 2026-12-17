@@ -21,6 +21,7 @@ assert.equal(ids('ohms law electricity resistance')[0], 'stage-04');
 assert.ok(ids('ohm law').includes('stage-04'));
 assert.equal(ids('Widerstand')[0], 'stage-04');
 assert.deepEqual(ids('momentm'), ['momentum-02', 'momentum-03', 'stage-03']);
+assert.equal(ids('lubrication')[0], 'friction-03');
 assert.deepEqual(ids('gravitational force'), ['stage-02']);
 assert.deepEqual(
   [...ids('', 'electricity')].sort(),
@@ -38,8 +39,8 @@ assert.deepEqual(ids('zzzzzzzz'), []);
 
 const home = readFileSync('index.html', 'utf8');
 const styles = readFileSync('src/styles/main.scss', 'utf8');
-assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 9);
-assert.equal((home.match(/<details class="lesson-topic(?: [^"]*)?"/g) ?? []).length, 4);
+assert.equal((home.match(/class="lesson-card"/g) ?? []).length, 14);
+assert.equal((home.match(/<details class="lesson-topic(?: [^"]*)?"/g) ?? []).length, 5);
 assert.equal((home.match(/<script\b/g) ?? []).length, 1);
 assert.match(styles, /\.lesson-topic \{[\s\S]*background: var\(--color-surface\);/);
 assert.match(styles, /\.lesson-topic \{[\s\S]*display: flex;/);

@@ -47,6 +47,11 @@ assert.deepEqual(stageIds, [
   'density-01',
   'density-02',
   'density-03',
+  'friction-01',
+  'friction-02',
+  'friction-03',
+  'friction-04',
+  'friction-05',
 ]);
 assert.equal(stageManifest['gravity-02'].page, '/gravity-02.html');
 assert.equal(stageManifest['stage-02'].page, '/stage-02.html');
@@ -58,6 +63,8 @@ assert.equal(stageManifest['stage-01'].page, '/stage-01.html');
 assert.equal(stageManifest['density-01'].page, '/density-01.html');
 assert.equal(stageManifest['density-02'].page, '/density-02.html');
 assert.equal(stageManifest['density-03'].page, '/density-03.html');
+assert.equal(stageManifest['friction-01'].page, '/friction-01.html');
+assert.equal(stageManifest['friction-05'].next[0], 'friction-01');
 assert.equal(canTransition('stage-01', 'stage-01'), false);
 assert.equal(canTransition('stage-01', 'stage-02'), false);
 
