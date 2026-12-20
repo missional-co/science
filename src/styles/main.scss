@@ -1592,6 +1592,206 @@ button {
   padding: var(--space-2) var(--space-4);
 }
 
+.friction-stage {
+  --friction-surface-top: var(--color-accent);
+  --friction-surface-bottom: var(--color-sky);
+  --friction-track-color: var(--color-line);
+
+  background: var(--color-paper);
+  padding: var(--space-4);
+}
+
+.friction-stage__svg {
+  display: block;
+  height: auto;
+  max-width: 100%;
+  overflow: visible;
+  touch-action: none;
+  width: 100%;
+}
+
+.friction-stage__track {
+  stroke: var(--friction-track-color);
+  stroke-linecap: round;
+  stroke-width: 6;
+}
+
+.friction-stage__stop {
+  fill: var(--color-muted);
+}
+
+.friction-stage__bottom {
+  fill: var(--friction-surface-bottom);
+  stroke: var(--color-line);
+  stroke-width: 2;
+}
+
+.friction-stage__upper rect {
+  fill: var(--friction-surface-top);
+  stroke: var(--color-accent-deep);
+  stroke-width: 2;
+}
+
+.friction-stage__upper {
+  cursor: grab;
+  touch-action: none;
+}
+
+.friction-stage__upper:active {
+  cursor: grabbing;
+}
+
+.friction-stage__upper:focus-visible rect {
+  stroke: var(--color-ink);
+  stroke-width: 5;
+}
+
+.friction-stage__seam,
+.friction-stage__seam-glow {
+  fill: var(--color-heat-cool);
+  pointer-events: none;
+  transition:
+    fill 180ms linear,
+    opacity 180ms linear;
+}
+
+.friction-stage__seam-glow {
+  opacity: 0.35;
+}
+
+.friction-stage__arrows {
+  display: none;
+}
+
+.friction-stage__arrows.is-moving {
+  display: block;
+}
+
+.friction-stage__motion-arrow,
+.friction-stage__friction-arrow {
+  fill: none;
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+.friction-stage__motion-arrow {
+  stroke: var(--color-accent);
+}
+
+.friction-stage__friction-arrow {
+  stroke: var(--color-power);
+}
+
+.friction-stage__arrow-label {
+  fill: var(--color-ink);
+  font-size: 15px;
+  font-weight: 700;
+  text-anchor: middle;
+}
+
+.friction-stage__controls {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-4) 0;
+}
+
+.friction-stage__surface-options {
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+}
+
+.friction-stage__option {
+  align-items: center;
+  background: var(--color-surface);
+  border: 0.1rem solid var(--color-line);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+  display: inline-flex;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+}
+
+.friction-stage__option:has(input:checked) {
+  border-color: var(--color-accent);
+  box-shadow: inset 0 0 0 0.05rem var(--color-accent);
+}
+
+.friction-stage__option input {
+  accent-color: var(--color-accent);
+  margin: 0;
+}
+
+.friction-stage__reset {
+  background: var(--color-ink);
+  border: 0;
+  border-radius: var(--radius-pill);
+  color: var(--color-paper);
+  cursor: pointer;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+}
+
+.friction-stage__hint,
+.friction-stage__readout {
+  color: var(--color-muted);
+  margin: 0;
+}
+
+.friction-stage__heat {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-4) 0;
+}
+
+.friction-stage__heat-bar {
+  accent-color: var(--friction-heat-color, var(--color-heat-cool));
+  display: block;
+  height: 0.8rem;
+  width: 100%;
+}
+
+.friction-stage__heat-bar::-webkit-progress-bar {
+  background: var(--color-line);
+  border-radius: var(--radius-pill);
+}
+
+.friction-stage__heat-bar::-webkit-progress-value {
+  background: var(--friction-heat-color, var(--color-heat-cool));
+  border-radius: var(--radius-pill);
+  transition: width 180ms linear;
+}
+
+.friction-stage__heat-bar::-moz-progress-bar {
+  background: var(--friction-heat-color, var(--color-heat-cool));
+  border-radius: var(--radius-pill);
+}
+
+.friction-stage__heat-labels {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.friction-stage__heat-arrow {
+  color: var(--color-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .friction-stage__seam,
+  .friction-stage__seam-glow,
+  .friction-stage__heat-bar::-webkit-progress-value {
+    transition: none;
+  }
+}
+
 .simulation-card__controls .stove-switch {
   background: linear-gradient(180deg, var(--color-surface), var(--color-line));
   border: 0.1rem solid var(--color-line);

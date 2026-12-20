@@ -1,4 +1,4 @@
 import '../../scripts/main.js';
-import { mountGloves } from './friction.js';
+import { mountRubbingSurfaces } from './friction-01-stage.js';
 
-mountGloves();
+mountRubbingSurfaces();

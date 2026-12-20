@@ -8,13 +8,216 @@
   </head>
   <body>
     <a class="site-shell__skip-link" href="#main-content">Zum Inhalt springen / Skip to content</a>
-    <div class="site-shell"><header class="site-header"><a class="site-header__brand" href="/"><span class="site-header__mark" aria-hidden="true">SL</span><span>Science Lab</span></a></header>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="site-header__brand" href="/">
+          <span class="site-header__mark" aria-hidden="true">SL</span>
+          <span>Science Lab</span>
+        </a>
+      </header>
       <main class="site-main" id="main-content">
-        <section class="stage-intro" aria-labelledby="stage-title"><p class="intro__eyebrow">Reibung 1 von 5 / Friction 1 of 5</p><h1 class="intro__title" id="stage-title"><span lang="de">Was ist Reibung?</span><span lang="en">What is friction?</span></h1><p class="intro__lead" lang="de">Reibung ist eine Kraft, die zurückdrückt und Bewegung bremst, wenn Oberflächen aneinander reiben oder aneinander vorbeigleiten.</p><p class="intro__lead" lang="en">Friction is a force that pushes back and slows things down when surfaces rub or try to slide past each other.</p></section>
-        <section class="lesson-explanation" aria-labelledby="explanation-title"><h2 id="explanation-title">Reibung / Friction</h2><p>Reibung ist eine Kraft, die entsteht, wenn sich zwei Oberflächen berühren. Sie bremst ihre Bewegung, hilft deinen Füßen, nicht wegzurutschen, und kann dabei Wärme erzeugen. Ein Teil der Bewegungsenergie wird in Wärme umgewandelt.</p><p lang="en">Friction is a force that appears when two surfaces touch. It slows their movement, helps keep your feet from sliding, and can produce heat. Some of the energy of motion is changed into heat.</p></section>
-        <section class="simulation-card" aria-labelledby="activity-title"><div class="simulation-card__header"><div><p class="welcome-card__label">Experiment / Experiment</p><h2 class="simulation-card__title" id="activity-title">Hände und Handschuhe / Hands and gloves</h2><p lang="de">Reibe deine Hände. Werden sie warm? Ziehe dann einen Handschuh und beobachte die Wärmelinien.</p><p lang="en">Rub your hands. Do they get warm? Then drag one glove and watch the heat lines.</p></div></div><canvas class="simulation-card__canvas simulation-card__canvas--interactive" id="friction-canvas" width="640" height="320" aria-label="Zwei Handschuhe, die aneinander reiben / Two gloves rubbing together"></canvas><div class="simulation-card__controls"><button id="friction-mode" type="button" aria-pressed="false">Stäbe zeigen / Show sticks</button><button id="friction-reset" type="button">Reset / Zurücksetzen</button><p class="simulation-card__status" id="friction-status" role="status" aria-live="polite">Ziehe einen Handschuh / Drag one glove</p></div><p class="simulation-card__tip">Mehr Weg an der Kontaktfläche bedeutet in diesem Modell mehr Wärmelinien. / More travel at the contact surface means more heat lines in this model.</p></section>
-        <details class="language-note" open><summary>Warum wird es warm? / Why does it get warm?</summary><div class="language-note__content"><div lang="de"><h2 class="language-note__title">Auf Deutsch</h2><p>Beim Reiben wird ein Teil der Bewegungsenergie in Wärme umgewandelt. Das Modell zeigt Wärme nur als Linien und Emojis.</p></div><div lang="en"><h2 class="language-note__title">In English</h2><p>When surfaces rub, some mechanical energy changes into heat. The model shows heat only as lines and emojis.</p></div></div></details>
-        <nav class="lesson-actions" aria-label="Lektionsnavigation / Lesson navigation"><a class="lesson-actions__home" href="/"><span lang="de">Zur Startseite</span><span lang="en">Back home</span></a><a class="lesson-actions__next" href="/friction-02.html"><span lang="de">Weiter: Unebene Flächen</span><span lang="en">Next: Uneven surfaces</span></a></nav>
-      </main><footer class="site-footer"><nav><a href="/privacy.html">Datenschutz / Privacy</a><a href="/legal-notice.html">Impressum / Legal notice</a><a href="/credits.html">Quellen / Credits</a></nav></footer></div><script type="module" src="/src/stages/friction/friction-01.js"></script>
+        <section class="stage-intro" aria-labelledby="stage-title">
+          <p class="intro__eyebrow">Reibung 1 von 5 / Friction 1 of 5</p>
+          <h1 class="intro__title" id="stage-title">
+            <span lang="de">Was ist Reibung?</span>
+            <span lang="en">What is friction?</span>
+          </h1>
+          <p class="intro__lead" lang="de">
+            Wenn zwei Oberflächen aneinander reiben, bremst etwas die Bewegung ab und die Stelle
+            wird wärmer. Diese Kraft heißt Reibung. Sie wirkt immer entgegen der Bewegungsrichtung
+            und wandelt einen Teil der Bewegungsenergie in Wärme um. Je stärker und länger die
+            Flächen aneinander reiben, desto mehr Bewegungsenergie wird dabei als Wärme abgegeben.
+            Im Alltag ist sie oft nützlich: Schuhsohlen geben Halt auf dem Boden, und Fahrradbremsen
+            stoppen das Rad. In Maschinen kann sie aber auch stören, weil reibende Teile sich
+            erwärmen und Energie verlieren. Warum überhaupt Widerstand entsteht, zeigt sich erst
+            unter der Lupe: Selbst glatte Oberflächen haben winzige Unebenheiten.
+          </p>
+          <p class="intro__lead" lang="en">
+            When two surfaces rub together, something slows the motion down and the spot gets
+            warmer. This force is called friction. It always acts opposite to the direction of
+            motion and changes part of the energy of motion into heat. The harder and longer the
+            surfaces rub against each other, the more energy of motion is released as heat. In
+            everyday life, it is often useful: shoe soles grip the ground, and bicycle brakes stop
+            the wheel. In machines, however, it can be unwanted because rubbing parts heat up and
+            lose energy. Why resistance happens at all only becomes clear up close: even smooth
+            surfaces have tiny bumps.
+          </p>
+        </section>
+        <section class="simulation-card" aria-labelledby="stage-title">
+          <div class="friction-stage">
+            <svg
+              class="friction-stage__svg"
+              id="friction-stage"
+              viewBox="0 0 640 280"
+              role="group"
+              aria-labelledby="friction-stage-title"
+            >
+              <title id="friction-stage-title">Reibende Flächen / Rubbing surfaces</title>
+              <defs>
+                <filter id="contact-glow" x="-10%" y="-100%" width="120%" height="300%">
+                  <feGaussianBlur stdDeviation="4" />
+                </filter>
+                <marker
+                  id="motion-arrowhead"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="6"
+                  refY="4"
+                  orient="auto"
+                  markerUnits="strokeWidth"
+                >
+                  <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-accent)" />
+                </marker>
+                <marker
+                  id="friction-arrowhead"
+                  markerWidth="8"
+                  markerHeight="8"
+                  refX="6"
+                  refY="4"
+                  orient="auto"
+                  markerUnits="strokeWidth"
+                >
+                  <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-power)" />
+                </marker>
+              </defs>
+              <line class="friction-stage__track" x1="70" y1="248" x2="570" y2="248" />
+              <circle class="friction-stage__stop" cx="70" cy="248" r="8" />
+              <circle class="friction-stage__stop" cx="570" cy="248" r="8" />
+              <rect class="friction-stage__bottom" x="70" y="176" width="500" height="64" rx="8" />
+              <rect
+                class="friction-stage__seam-glow"
+                id="contact-seam-glow"
+                x="200"
+                y="166"
+                width="240"
+                height="12"
+                filter="url(#contact-glow)"
+              />
+              <rect
+                class="friction-stage__seam"
+                id="contact-seam"
+                x="200"
+                y="169"
+                width="240"
+                height="6"
+                rx="3"
+                fill="var(--color-heat-cool)"
+              />
+              <g
+                class="friction-stage__upper"
+                id="upper-surface"
+                transform="translate(200 0)"
+                tabindex="0"
+                role="slider"
+                aria-label="Obere Fläche / Upper surface"
+                aria-orientation="horizontal"
+                aria-valuemin="110"
+                aria-valuemax="410"
+                aria-valuenow="200"
+              >
+                <rect x="0" y="102" width="240" height="64" rx="8" />
+              </g>
+              <g class="friction-stage__arrows" id="force-arrows" aria-hidden="true">
+                <line
+                  class="friction-stage__motion-arrow"
+                  id="motion-arrow"
+                  x1="320"
+                  y1="72"
+                  x2="392"
+                  y2="72"
+                  marker-end="url(#motion-arrowhead)"
+                />
+                <text class="friction-stage__arrow-label" id="motion-label" x="360" y="52">
+                  <tspan lang="de">Bewegung</tspan>
+                  <tspan lang="en">Motion</tspan>
+                </text>
+                <line
+                  class="friction-stage__friction-arrow"
+                  id="friction-arrow"
+                  x1="320"
+                  y1="88"
+                  x2="230"
+                  y2="88"
+                  marker-end="url(#friction-arrowhead)"
+                />
+                <text class="friction-stage__arrow-label" id="friction-label" x="275" y="112">
+                  <tspan lang="de">Reibung</tspan>
+                  <tspan lang="en">Friction</tspan>
+                </text>
+              </g>
+            </svg>
+            <div class="friction-stage__controls">
+              <fieldset class="friction-stage__surface-options">
+                <legend class="visually-hidden">Oberfläche / Surface</legend>
+                <label class="friction-stage__option">
+                  <input type="radio" name="surface" value="rough" checked />
+                  <span lang="de">Trocken / Rau</span>
+                  <span lang="en">Dry / Rough</span>
+                </label>
+                <label class="friction-stage__option">
+                  <input type="radio" name="surface" value="smooth" />
+                  <span lang="de">Glatt / Handschuhe</span>
+                  <span lang="en">Smooth / Gloves</span>
+                </label>
+              </fieldset>
+              <button class="friction-stage__reset" id="friction-reset" type="button">
+                <span lang="de">Zurücksetzen</span>
+                <span lang="en">Reset</span>
+              </button>
+            </div>
+            <p class="friction-stage__hint">
+              <span lang="de">Ziehe die obere Fläche hin und her (oder nutze ← / →).</span>
+              <span lang="en">Drag the upper surface back and forth (or use ← / →).</span>
+            </p>
+            <div class="friction-stage__heat">
+              <progress
+                class="friction-stage__heat-bar"
+                id="friction-heat"
+                max="100"
+                value="0"
+                aria-label="Wärme / Heat"
+              ></progress>
+              <div class="friction-stage__heat-labels" aria-hidden="true">
+                <span lang="de">Kühl</span>
+                <span lang="en">Cool</span>
+                <span class="friction-stage__heat-arrow">→</span>
+                <span lang="de">Warm</span>
+                <span lang="en">Warm</span>
+                <span class="friction-stage__heat-arrow">→</span>
+                <span lang="de">Heiß</span>
+                <span lang="en">Hot</span>
+              </div>
+            </div>
+            <p class="friction-stage__readout">
+              <span lang="de">
+                Mehr Bewegung an der Kontaktfläche erzeugt mehr Wärme. Im Stillstand kühlt sie
+                langsam ab.
+              </span>
+              <span lang="en">
+                More motion at the contact surface creates more heat. When stopped, it cools slowly.
+              </span>
+            </p>
+          </div>
+        </section>
+        <nav class="lesson-actions" aria-label="Lektionsnavigation / Lesson navigation">
+          <a class="lesson-actions__home" href="/">
+            <span lang="de">Zur Startseite</span>
+            <span lang="en">Back home</span>
+          </a>
+          <a class="lesson-actions__next" href="/friction-02.html">
+            <span lang="de">Weiter: Unebene Flächen</span>
+            <span lang="en">Next: Uneven surfaces</span>
+          </a>
+        </nav>
+      </main>
+      <footer class="site-footer">
+        <nav aria-label="Rechtliche Informationen / Legal information">
+          <a href="/privacy.html">Datenschutz / Privacy</a>
+          <a href="/legal-notice.html">Impressum / Legal notice</a>
+          <a href="/credits.html">Quellen / Credits</a>
+        </nav>
+      </footer>
+    </div>
+    <script type="module" src="/src/stages/friction/friction-01.js"></script>
   </body>
 </html>

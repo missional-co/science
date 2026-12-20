@@ -10,6 +10,9 @@
   --color-sky: #{colors.$color-sky};
   --color-line: #{colors.$color-line};
   --color-muted: #{colors.$color-muted};
+  --color-heat-cool: #{colors.$color-heat-cool};
+  --color-heat-warm: #{colors.$color-heat-warm};
+  --color-heat-hot: #{colors.$color-heat-hot};
   --color-on-paper: #{colors.$color-ink};
   --color-on-surface: #{colors.$color-ink};
   --color-on-sky: #{colors.$color-ink};
@@ -49,6 +52,9 @@
     --color-accent-deep: #{colors.$color-dark-accent-deep};
     --color-line: #{colors.$color-dark-line};
     --color-muted: #c6d0d2;
+    --color-heat-cool: #{colors.$color-dark-heat-cool};
+    --color-heat-warm: #{colors.$color-dark-heat-warm};
+    --color-heat-hot: #{colors.$color-dark-heat-hot};
     --color-on-paper: #{colors.$color-dark-ink};
     --color-on-surface: #{colors.$color-dark-ink};
     --color-on-sky: #{colors.$color-dark-ink};
@@ -71,6 +77,9 @@
   --color-accent-deep: #{colors.$color-dark-accent-deep};
   --color-line: #{colors.$color-dark-line};
   --color-muted: #c6d0d2;
+  --color-heat-cool: #{colors.$color-dark-heat-cool};
+  --color-heat-warm: #{colors.$color-dark-heat-warm};
+  --color-heat-hot: #{colors.$color-dark-heat-hot};
   --color-on-paper: #{colors.$color-dark-ink};
   --color-on-surface: #{colors.$color-dark-ink};
   --color-on-sky: #{colors.$color-dark-ink};
