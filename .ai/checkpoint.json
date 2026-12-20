@@ -1,12 +1,12 @@
 {
   "schemaVersion": 1,
-  "taskId": "cc-by-attribution-license",
-  "branch": "task/kitchen-sink",
+  "taskId": "friction-01-rubbing-surfaces",
+  "branch": "agents/make-a-new-mark-down-in-lessons-the",
   "status": "ready-for-review",
-  "nextEntryPoint": "Review CC BY attribution and licence links",
+  "nextEntryPoint": "Review the friction-01 rubbing-surfaces stage",
   "validation": {
-    "format": "passed",
-    "lint": "passed",
+    "format": "passed for changed files; repository check reports 13 untouched files",
+    "lint": "passed for changed files; repository check reports existing friction.js globals",
     "test": "passed",
     "build": "passed"
   }
